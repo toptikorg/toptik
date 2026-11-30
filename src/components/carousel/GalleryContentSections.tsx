@@ -8,7 +8,7 @@ const features = [
     slug: "mandarina-hunter-moire-qht08-qht25",
     category: "תיקים ליום יום",
     title: "Hunter Moire: תיק גב או תיק צד?",
-    summary: "תמונות ומבנה של QHT08 ו־QHT25 בהדפס מוארה, עם קישורים לרכישה.",
+    summary: "תמונות ומבנה של QHT02, QHT08 ו־QHT25 בהדפס מוארה, עם קישורים לרכישה.",
   },
   {
     slug: "samsonite-carry-on-55-sku-dimensions",

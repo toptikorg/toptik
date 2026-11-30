@@ -4,9 +4,9 @@ import { EditorialProductLink } from "@/components/editorial/EditorialProductRef
 export const hunterMoireArticles: readonly GalleryArticle[] = [{
   slug: "mandarina-hunter-moire-qht08-qht25",
   category: "תיקים ליום יום",
-  title: "Hunter Moire: מבט מקרוב על תיק הגב QHT08 ותיק הצד QHT25",
-  description: "השוואה חזותית בין שני תיקי מנדרינה דאק בהדפס מוארה A92: מבנה, אופן נשיאה, תמונות מקור וקישורים לדגמים בטופ תיק.",
-  standfirst: "אותו הדפס גלי בגוון כהה ולבן, בשני מבנים שונים. התמונות מאפשרות לראות מה משתנה כשעוברים מתיק גב לתיק צד.",
+  title: "Hunter Moire: שלושה תיקי מנדרינה דאק בהדפס מוארה",
+  description: "השוואה חזותית בין QHT02, QHT08 ו־QHT25 של מנדרינה דאק בהדפס מוארה A92: תיק צד קטן, תיק גב ותיק צד מעוגל, עם קישורים לרכישה.",
+  standfirst: "אותו הדפס גלי בגוון כהה ולבן, בשלושה מבנים שונים. מבט על תיק הצד הקטן QHT02, תיק הגב QHT08 ותיק הצד המעוגל QHT25.",
   publishedAt: "2026-11-30",
   updatedAt: "2026-11-30",
   readingMinutes: 3,
@@ -16,6 +16,9 @@ export const hunterMoireArticles: readonly GalleryArticle[] = [{
   content: <>
     <h2>מה רואים בהדפס מוארה?</h2>
     <p>במקום משטח בצבע אחיד, דגמי Hunter Moire משלבים צורות גליות בהירות על רקע כהה. רצועות ופרטי רוכסן כהים יוצרים המשכיות בין ההדפס לחלקים השימושיים של התיק. כדאי לבחון כמה זוויות, משום שהדוגמה נראית אחרת על מבנה ישר ועל מבנה מעוגל.</p>
+    <h2>QHT02: תיק צד קטן במבנה מלבני</h2>
+    <p>דגם QHT02 מציג מבנה מלבני קומפקטי עם רצועת נשיאה ורוכסן בחלק העליון. בתמונות אפשר לראות את החזית, הרצועה וצדי התיק. זו אפשרות למי שמעדיף תיק קטן לצד הגוף, לעומת אופן הנשיאה של תיק גב.</p>
+    <p><EditorialProductLink href="https://www.toptik.co.il/products/%D7%AA%D7%99%D7%A7-%D7%A6%D7%93-%D7%A7%D7%98%D7%9F-%D7%9E%D7%A0%D7%93%D7%A8%D7%99%D7%A0%D7%94-%D7%93%D7%90%D7%A7-hunter-moire-qht02-%D7%91%D7%94%D7%93%D7%A4%D7%A1-%D7%9E%D7%95%D7%90%D7%A8%D7%94">לתמונות ולרכישת תיק הצד הקטן QHT02A92</EditorialProductLink></p>
     <h2>QHT08: מבנה של תיק גב</h2>
     <p>התמונה הקדמית מציגה מבנה מאורך, ידית נשיאה עליונה וכיס קדמי עם רוכסן. בתמונות הנוספות אפשר לבחון את הצדדים ואת הגב. הבחירה בתיק גב מתאימה למי שמעדיף שהידיים יישארו פנויות בזמן ההליכה.</p>
     <p><EditorialProductLink href="https://www.toptik.co.il/products/%D7%AA%D7%99%D7%A7-%D7%92%D7%91-%D7%9E%D7%A0%D7%93%D7%A8%D7%99%D7%A0%D7%94-%D7%93%D7%90%D7%A7-hunter-moire-qht08-%D7%91%D7%94%D7%93%D7%A4%D7%A1-%D7%9E%D7%95%D7%90%D7%A8%D7%94">לתמונות ולרכישת תיק הגב QHT08A92</EditorialProductLink></p>
