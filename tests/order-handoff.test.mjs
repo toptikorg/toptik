@@ -99,9 +99,11 @@ test('unknown method, missing SKU, pagination and on-hold fulfillment fail close
 test('database claims are unique and inaccessible to anonymous and authenticated roles',async()=>{
   const db=new PGlite();try{
     await db.exec('create role anon; create role authenticated; create role service_role bypassrls; grant usage on schema public to anon, authenticated, service_role;');
+    await db.exec('alter default privileges in schema public grant all on tables to service_role;');
     await db.exec(await readFile(new URL('../supabase/migrations/20261130092052_order_shipped_confirmation.sql',import.meta.url),'utf8'));
     await db.exec("set role service_role; insert into public.toptik_order_handoffs(shop_domain,order_gid,claim_id) values ('qa.myshopify.com','gid://shopify/Order/123','00000000-0000-0000-0000-000000000001');");
     await assert.rejects(()=>db.exec("insert into public.toptik_order_handoffs(shop_domain,order_gid,claim_id) values ('qa.myshopify.com','gid://shopify/Order/123','00000000-0000-0000-0000-000000000002');"),/duplicate key/);
+    await assert.rejects(()=>db.exec('delete from public.toptik_order_handoffs'),/permission denied/);
     for(const role of ['anon','authenticated']){await db.exec(`reset role; set role ${role};`);await assert.rejects(()=>db.exec('select * from public.toptik_order_handoffs'),/permission denied/);}
   }finally{await db.close();}
 });

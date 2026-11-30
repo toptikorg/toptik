@@ -43,6 +43,7 @@ export function parseHandoffOrder(o: HandoffSnapshot): HandoffOrder {
     if (method === "PICK_UP") continue;
     const physical = fo.lineItems.nodes.filter(l => l.requiresShipping);
     if (physical.length) hasShipping = true;
+    if (physical.length && fo.status !== "OPEN" && fo.status !== "CLOSED") blocked = true;
     if (physical.some(l => !Number.isSafeInteger(l.remainingQuantity) || l.remainingQuantity < 0)) blocked = true;
     const lines = physical.filter(l => l.remainingQuantity > 0);
     if (!lines.length) continue;
