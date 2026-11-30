@@ -5,6 +5,12 @@ import styles from "@/components/editorial/Journal.module.css";
 // live at crawlable, independently addressable URLs in the Gallery journal.
 const features = [
   {
+    slug: "mandarina-revival-moire-uxt08",
+    category: "תיקים ליום יום",
+    title: "Revival Moire: תיק גב מתקפל",
+    summary: "מבט על UXT08 בהדפס מוארה, ידיות הנשיאה ורצועות הגב, עם קישור לרכישה.",
+  },
+  {
     slug: "mandarina-hunter-moire-qht08-qht25",
     category: "תיקים ליום יום",
     title: "Hunter Moire: תיק גב או תיק צד?",
