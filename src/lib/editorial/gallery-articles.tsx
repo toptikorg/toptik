@@ -1,4 +1,5 @@
 import { knirpsArticles } from "./knirps-articles";
+import { sjt03Articles } from "./sjt03-articles";
 import { productGuideArticles } from "./product-guide-articles";
 import { mandarinaHubArticles } from "./mandarina-hub-articles";
 import type { ReactNode } from "react";
@@ -267,6 +268,7 @@ const samsoniteRespark79MaterialsContent: ReactNode = <>
 </>;
 
 export const galleryArticles: readonly GalleryArticle[] = [
+  ...sjt03Articles,
   ...comparisonArticles,
   ...suitcaseArticles,
   ...productGuideArticles,

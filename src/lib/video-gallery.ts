@@ -12,10 +12,27 @@ export type GalleryVideo = {
   durationSeconds?: number;
   firstPublishedOn: string;
   collection?: { name: string; url: string };
+  guide?: { name: string; url: string };
   products: readonly VideoProduct[];
 };
 
 export const galleryVideos: readonly GalleryVideo[] = [
+  {
+    slug: "sjt03-soldier-city",
+    file: "05-sjt03-soldier",
+    firstPublishedOn: "2026-11-30",
+    durationSeconds: 18,
+    title: "תיק סלינג Mandarina Duck SJT03 בצבע Soldier",
+    seoTitle: "תיק סלינג מנדרינה דאק SJT03 ירוק זית: סרטון מוצר",
+    seoDescription: "צפו בתיק הסלינג Mandarina Duck MD Urban SJT03 בצבע Soldier. תמונות מקוריות, רצועה וגב מרופדים וקישור למחיר ולרכישה בטופ תיק.",
+    liveCopy: ["תיק סלינג מסדרת MD Urban בגוון ירוק זית.", "מק״ט P10SJT0306I, למחיר ולזמינות העדכניים בחנות."],
+    eyebrow: "תיקי צד וסלינג",
+    description: "סרטון מוצר של תיק הסלינג SJT03 בצבע Soldier, עם תמונות חזית, צד וגב. למידות, לפרטים, למחיר ולזמינות העדכניים ממשיכים לעמוד המוצר בטופ תיק.",
+    transcript: "קונים באתר טופ תיק, או מגיעים לגן העיר, אבן גבירול שבעים ואחת.",
+    collection: { name: "למבחר תיקי הצד והסלינג", url: "https://www.toptik.co.il/collections/side-bags" },
+    guide: { name: "איך בוחרים תיק סלינג ליום בעיר?", url: "/journal/mandarina-duck-sjt03-soldier-daily-sling" },
+    products: [{ name: "SJT03 בצבע ירוק זית Soldier", url: "https://www.toptik.co.il/products/%D7%AA%D7%99%D7%A7-%D7%A1%D7%9C%D7%99%D7%A0%D7%92-mandarina-duck-md-urban-sjt03-%D7%91%D7%A6%D7%91%D7%A2-%D7%99%D7%A8%D7%95%D7%A7-%D7%96%D7%99%D7%AA-soldier" }],
+  },
   {
     slug: "knirps-umbrella-in-the-city",
     file: "04-knirps-city",

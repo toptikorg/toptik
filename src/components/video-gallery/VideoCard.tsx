@@ -19,6 +19,7 @@ export function VideoCard({ video, detail = false }: { video: GalleryVideo; deta
         {detail && video.collection && (
           <p><a href={video.collection.url}>{video.collection.name}</a></p>
         )}
+        {detail && video.guide && <p><Link href={video.guide.url}>{video.guide.name}</Link></p>}
         <div className={styles.actions} aria-label="קישורי רכישה">
           {video.products.map((product) => (
             <a key={product.url} href={product.url} data-product-name={product.name} data-video-id={video.slug} className={styles.buy}>
