@@ -47,7 +47,7 @@ function invoiceType(type: string) {
   return ({ IR: "חשבונית מס/קבלה", I: "חשבונית מס", R: "קבלה" } as Record<string, string>)[type] || type;
 }
 
-export function orderEmailHtml(order: PaidOrder, invoice: InvoiceDocument | null) {
+export function orderEmailHtml(order: PaidOrder, invoice: InvoiceDocument | null, handoffUrl?: string | null) {
   const isPickup = order.deliveryType === "PICK_UP" || !order.requiresShipping;
   const missing = [
     !order.email && "מייל לקוח", !order.phone && "טלפון לקוח",
@@ -55,6 +55,12 @@ export function orderEmailHtml(order: PaidOrder, invoice: InvoiceDocument | null
     isPickup && !order.pickupLocation && "כתובת נקודת האיסוף",
     order.items.some(item => !item.sku) && "מק״ט באחד הפריטים",
   ].filter(Boolean);
+  let handoffButton = "";
+  if (!isPickup && !missing.length && handoffUrl) {
+    const link = new URL(handoffUrl);
+    if (link.origin !== "https://landing.toptik.co.il" || link.pathname !== "/shipped" || link.username || link.password) throw new Error("HANDOFF_EMAIL_URL_INVALID");
+    handoffButton = `<div style="margin:24px 0;padding:20px;background:#f5f2eb;border-radius:12px"><p>אחרי שמסרת את כל הפריטים שבמשלוח לדואר, לחץ כאן ואשר בעמוד שייפתח. אין צורך להיכנס למערכת.</p><a href="${escapeHtml(link.href)}" style="display:block;background:#222;color:white;text-decoration:none;text-align:center;padding:24px;font-size:28px;font-weight:bold;border-radius:12px">מסרתי לדואר</a><p>לחץ רק אחרי המסירה בפועל. פריטי איסוף עצמי אינם נכללים.</p></div>`;
+  }
   const items = order.items.map(item => `<div style="border:1px solid #d7dde3;border-radius:8px;padding:14px;margin:10px 0">
     <div style="font-size:20px;font-weight:700">${escapeHtml(item.title)}</div>
     <div><strong>דגם, צבע או גרסה:</strong> ${escapeHtml(colorOrVariant(item))}</div>
@@ -78,7 +84,7 @@ export function orderEmailHtml(order: PaidOrder, invoice: InvoiceDocument | null
   <h2>למי מוסרים</h2>
   <p><strong>שם הלקוח:</strong> ${escapeHtml(order.customerName)}<br><strong>מייל:</strong> ${escapeHtml(order.email || "חסר")}<br><strong>טלפון:</strong> ${escapeHtml(order.phone || "חסר")}</p>
   ${destination}
-  <h2>מה להכין</h2>${items}
+  ${handoffButton}<h2>מה להכין</h2>${items}
   <h2>תשלום</h2>
   <p><strong>מצב:</strong> שולם ואושר<br><strong>סכום ששולם:</strong> ${escapeHtml(money(order.total.amount, order.total.currencyCode))}<br><strong>אופן תשלום:</strong> ${escapeHtml(order.payment.formattedGateway || order.payment.gateway)}<br><strong>מועד אישור התשלום:</strong> ${escapeHtml(formatDate(order.payment.processedAt))}<br><strong>תנאי תשלום:</strong> ${escapeHtml(terms)}<br><strong>תאריך ההזמנה:</strong> ${escapeHtml(formatDate(order.createdAt))}</p>
   <h2>חשבונית</h2>${invoiceBlock}
