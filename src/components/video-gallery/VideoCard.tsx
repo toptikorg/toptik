@@ -27,8 +27,20 @@ export function VideoCard({ video, detail = false }: { video: GalleryVideo; deta
           ))}
         </div>
         {!detail && <Link className={styles.watch} href={`/videos/${video.slug}`}>לצפייה בסרטון</Link>}
+        {detail && video.editorial?.map((section) => (
+          <section key={section.heading}>
+            <h2>{section.heading}</h2>
+            <p>{section.text}</p>
+          </section>
+        ))}
+        {detail && video.relatedLinks && (
+          <nav aria-label="להמשך קריאה">
+            <h2>להמשך קריאה</h2>
+            <ul>{video.relatedLinks.map((link) => <li key={link.url}><a href={link.url}>{link.name}</a></li>)}</ul>
+          </nav>
+        )}
         <details className={styles.transcript} open>
-          <summary>תמלול הסרטון</summary>
+          <summary>{video.transcriptLabel ?? "תמלול הסרטון"}</summary>
           <p>{video.transcript}</p>
         </details>
       </div>
