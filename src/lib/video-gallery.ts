@@ -9,6 +9,9 @@ export type GalleryVideo = {
   eyebrow: string;
   description: string;
   transcript: string;
+  transcriptLabel?: string;
+  editorial?: readonly { heading: string; text: string }[];
+  relatedLinks?: readonly { name: string; url: string }[];
   durationSeconds?: number;
   firstPublishedOn: string;
   collection?: { name: string; url: string };
@@ -16,6 +19,61 @@ export type GalleryVideo = {
 };
 
 export const galleryVideos: readonly GalleryVideo[] = [
+  {
+  "slug": "mandarina-duck-florence-store",
+  "file": "05-mandarina-florence",
+  "firstPublishedOn": "2026-12-04",
+  "durationSeconds": 21.7,
+  "title": "מנדרינה דאק בפירנצה: סיור בחנות והשראה לבחירת תיק",
+  "seoTitle": "מנדרינה דאק בפירנצה: סיור וידאו בחנות ותיקים בישראל",
+  "seoDescription": "צפו בסיור בחנות Mandarina Duck בפירנצה: תיקים צבעוניים, תיקי גב ומזוודות. קבלו רעיונות לבחירת תיק ועברו למבחר מנדרינה דאק בחנות טופ תיק בישראל.",
+  "liveCopy": [
+    "סיור קצר בין תיקים ומזוודות בחנות Mandarina Duck בפירנצה.",
+    "להשראה מהחנות באיטליה ולבחירת תיק מתוך המבחר בישראל."
+  ],
+  "eyebrow": "Mandarina Duck, פירנצה וישראל",
+  "description": "תיקים בגוונים בהירים וכהים, תיקי גב ומזוודות מסודרים זה לצד זה בסיור המצולם בחנות מנדרינה דאק בפירנצה. הסרטון מאפשר להתרשם מהצבעוניות ומהתצוגה לפני המעבר למבחר המותג בחנות טופ תיק. הדגמים שבסרטון אינם מעידים על המלאי בישראל.",
+  "transcript": "סיור בחנות מנדרינה דאק בפירנצה. על המדפים תיקים בצבעים שונים, תיקי גב ומזוודות. המצלמה עוברת בין אזורי התצוגה ומראה את חלל החנות.",
+  "transcriptLabel": "תיאור חזותי של הסרטון",
+  "collection": {
+    "name": "למבחר מנדרינה דאק בטופ תיק בישראל",
+    "url": "https://www.toptik.co.il/collections/mandarina-duck"
+  },
+  "products": [
+    {
+      "name": "טרולי Mandarina Duck Logoduck+ צהוב",
+      "url": "https://www.toptik.co.il/products/logoduck-i-%D7%98%D7%A8%D7%95%D7%9C%D7%99"
+    }
+  ],
+  "editorial": [
+    {
+      "heading": "מה רואים בסיור בחנות בפירנצה?",
+      "text": "במשך כ־22 שניות המצלמה עוברת בין מדפים של תיקי יד, תיקי גב ומזוודות. הצבעים, מאפור ושחור ועד צהוב, ירוק וורוד, מדגישים עד כמה הצבע משנה את מראה התיק. זהו סיור בחלל החנות, ולא סקירת מפרט של דגם מסוים."
+    },
+    {
+      "heading": "איך הופכים השראה לבחירת תיק מתאים?",
+      "text": "כדאי להתחיל במה שנושאים בכל יום: טלפון וארנק, בקבוק, מסמכים או מחשב. לאחר מכן בודקים בעמוד המוצר את המידות, החלוקה הפנימית ודרך הנשיאה. תיק צד, תיק יד ותיק גב נותנים מענה שונה; הצבע הוא חלק מהבחירה, לצד המבנה והנוחות."
+    },
+    {
+      "heading": "מנדרינה דאק בישראל: לבדוק דגם, צבע וזמינות",
+      "text": "אפשר לעבור למבחר Mandarina Duck בטופ תיק ולבחון את תמונות הדגם מכמה זוויות. המחיר, המפרט והזמינות העדכניים מופיעים בחנות. הסרטון צולם בחנות בפירנצה; המבחר בטופ תיק נפרד, ואין להסיק שכל תיק שנראה בסיור מוצע בישראל. קישור הטרולי כאן הוא הצעה מתוך המבחר המקומי, ולא זיהוי של דגם מסוים בסרטון."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "name": "מדריך תיק הגב המתקפל Revival Moire UXT08",
+      "url": "/journal/mandarina-revival-moire-uxt08"
+    },
+    {
+      "name": "מדריך Revival Moire בחנות טופ תיק",
+      "url": "https://www.toptik.co.il/blogs/מדריכים/mandarina-revival-moire-foldable-backpack"
+    },
+    {
+      "name": "חנות Firenze במאתר החנויות הרשמי של Mandarina Duck",
+      "url": "https://mandarinaduck.com/it/a/store-locator/mandarina-duck-firenze-via-port-santa-maria.html"
+    }
+  ]
+},
   {
     slug: "knirps-umbrella-in-the-city",
     file: "04-knirps-city",
