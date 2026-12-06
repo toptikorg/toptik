@@ -1,0 +1,156 @@
+[
+  {
+    "sku": "BXL42192101",
+    "id": "gid://shopify/Product/15630630781178",
+    "handle": "bxl42192101",
+    "variantId": "68637344399610",
+    "imageSha256": "41e47422b21439e5025311041d7f6782107a209fe68d3472a429ea4f2264f997"
+  },
+  {
+    "sku": "BXL42192078",
+    "id": "gid://shopify/Product/15630630748410",
+    "handle": "bxl42192078",
+    "variantId": "68637344366842",
+    "imageSha256": "c9a1bd44fb2390ea4bb65831edf4ec1dd578ae2e53c1c5713373ec5decf5c6dd"
+  },
+  {
+    "sku": "BXL42192050",
+    "id": "gid://shopify/Product/15630630682874",
+    "handle": "bxl42192050",
+    "variantId": "68637344301306",
+    "imageSha256": "90d79758a9f6164a93ab5f203ae0b44095e4d123ce49e56a54dacb2b39a86877"
+  },
+  {
+    "sku": "BXG45052101",
+    "id": "gid://shopify/Product/15630630912250",
+    "handle": "bxg45052101",
+    "variantId": "68637344530682",
+    "imageSha256": "345276dbde772c7d50234b372d84f10d4eb1b03a3ec698f14a19b2a8cde164f2"
+  },
+  {
+    "sku": "BXG45052078",
+    "id": "gid://shopify/Product/15630630846714",
+    "handle": "bxg45052078",
+    "variantId": "68637344465146",
+    "imageSha256": "6542d174444ad980f0887d7ec4cad34641fbe513941a6d3c7f6693d65063e1f4"
+  },
+  {
+    "sku": "BXG45052050",
+    "id": "gid://shopify/Product/15630630813946",
+    "handle": "bxg45052050",
+    "variantId": "68637344432378",
+    "imageSha256": "da26a617e9f1a098dbeccf5beef10cd3c729b340a2e900ad7ecddc7957484ebc"
+  },
+  {
+    "sku": "BXG45781101",
+    "id": "gid://shopify/Product/15630631010554",
+    "handle": "bxg45781101",
+    "variantId": "68637344628986",
+    "imageSha256": "65ad7dcd5e3a545dcfb666b3e64aa24a349bda29b69ee9cebf54e541163d10a4"
+  },
+  {
+    "sku": "BXG45781078",
+    "id": "gid://shopify/Product/15630630977786",
+    "handle": "bxg45781078",
+    "variantId": "68637344596218",
+    "imageSha256": "8dedc705b398fd992101784d6376d5913fdf217e6976ebc8863ea9eee76f5307"
+  },
+  {
+    "sku": "BXG45781050",
+    "id": "gid://shopify/Product/15630630945018",
+    "handle": "bxg45781050",
+    "variantId": "68637344563450",
+    "imageSha256": "4ddb4940ed5c5074d22472c794eb5bcb59c40803ea27f369fc13bbe526029558"
+  },
+  {
+    "sku": "BXG45281101",
+    "id": "gid://shopify/Product/15630631141626",
+    "handle": "bxg45281101",
+    "variantId": "68637344760058",
+    "imageSha256": "b8d49e49396d52ffe6b437cf74f586f9aa898ebe8587821cb3da9c308272e0e2"
+  },
+  {
+    "sku": "BXG45281078",
+    "id": "gid://shopify/Product/15630631076090",
+    "handle": "bxg45281078",
+    "variantId": "68637344694522",
+    "imageSha256": "1ea646f8890a9da32cf8186bde2ebc9fd18cb4ac1d196d5803164262a708dbde"
+  },
+  {
+    "sku": "BXG45281050",
+    "id": "gid://shopify/Product/15630631043322",
+    "handle": "bxg45281050",
+    "variantId": "68637344661754",
+    "imageSha256": "c06933bc9b00b6999e6b485208a0829f97265cdcdb5d39410f4a8523e70370a5"
+  },
+  {
+    "sku": "BXG45081101",
+    "id": "gid://shopify/Product/15630631272698",
+    "handle": "bxg45081101",
+    "variantId": "68637344891130",
+    "imageSha256": "a12e43abe5d7c454c91c71039875892ddef706d4bc87cae7ecb81f153de95b99"
+  },
+  {
+    "sku": "BXG45081078",
+    "id": "gid://shopify/Product/15630631174394",
+    "handle": "bxg45081078",
+    "variantId": "68637344792826",
+    "imageSha256": "98529c987669779bd6f33f228994e155fc928a6fa8a1dde9e4bc8bc2dc00053e"
+  },
+  {
+    "sku": "BXL58117078",
+    "id": "gid://shopify/Product/15630631338234",
+    "handle": "bxl58117078",
+    "variantId": "68637345054970",
+    "imageSha256": "eb6b20757f916632eab4f51ff387624c477ff27803de5daf5a0aa09b388c1935"
+  },
+  {
+    "sku": "BXL58117050",
+    "id": "gid://shopify/Product/15630631305466",
+    "handle": "bxl58117050",
+    "variantId": "68637345022202",
+    "imageSha256": "2e7101f03f8db64169e168f75c6dd2a670b1c1b354269603a6dd189bcf332d2b"
+  },
+  {
+    "sku": "BXG45085050",
+    "id": "gid://shopify/Product/15630631371002",
+    "handle": "bxg45085050",
+    "variantId": "68637345087738",
+    "imageSha256": "98ead7b5c05781bee17efed369efb1ddd426e589e9a24605a667cf6ed26bad38"
+  },
+  {
+    "sku": "BXL43756078",
+    "id": "gid://shopify/Product/15630631403770",
+    "handle": "bxl43756078",
+    "variantId": "68637345120506",
+    "imageSha256": "b512f71d778a3b3017b599ccba615aa5932b9bcd01c294acc385c186f2c3548a"
+  },
+  {
+    "sku": "BBG38301014",
+    "id": "gid://shopify/Product/15630631436538",
+    "handle": "bbg38301014",
+    "variantId": "68637345153274",
+    "imageSha256": "0a89c6a371f0bb97c1f0f7114ef2d744dadfb7ec0ada9dfe9894de9f680718ca"
+  },
+  {
+    "sku": "BBG38303014",
+    "id": "gid://shopify/Product/15630631469306",
+    "handle": "bbg38303014",
+    "variantId": "68637345186042",
+    "imageSha256": "edc53a1a6a41655c4e01c21009062ad908aa0963fd25d2fbf9d658775525c6c0"
+  },
+  {
+    "sku": "BXL44649101",
+    "id": "gid://shopify/Product/15630633042170",
+    "handle": "bxl44649101",
+    "variantId": "68637354557690",
+    "imageSha256": "4b86bf8f8914ea1651278046124ec73a9f7951be8a48ca9f24ddf4da6bd76c76"
+  },
+  {
+    "sku": "BXL44649078",
+    "id": "gid://shopify/Product/15630633009402",
+    "handle": "bxl44649078",
+    "variantId": "68637354524922",
+    "imageSha256": "c7814f7b65e67929997e0dfd2aaa70f7cfb761f056456da392044c3bbe327c00"
+  }
+]
