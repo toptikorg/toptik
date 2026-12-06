@@ -1,4 +1,5 @@
 <!-- BEGIN:nextjs-agent-rules -->
+Before accepting any new product/content release, follow docs/PRODUCT-ONBOARDING-GATE.md. Store, category/menu, public gallery purchase path, distinct linked articles, intended Google Business profiles, video quality and SEO each need evidence; staged work is not live work.
 <!-- PURCHASE-PATH-CRITICAL-GATE-20261125 -->
 Before accepting a product/content release, follow docs/PURCHASE-LINK-RELEASE-GATE.md. Missing purchase links are critical; complete safe repairs within existing authorization, preserve manual hides, and verify the rendered purchase path on desktop and mobile. A product hub alone does not prove gallery inclusion. Safety and release approvals still apply.
 

@@ -1,6 +1,7 @@
 import { knirpsArticles } from "./knirps-articles";
 import { hunterMoireArticles } from "./hunter-moire-articles";
 import { revivalMoireArticles } from "./revival-moire-articles";
+import { sjt03Articles } from "./sjt03-articles";
 import { productGuideArticles } from "./product-guide-articles";
 import { bricsBuyingArticles } from "./brics-buying-articles";
 import { mandarinaHubArticles } from "./mandarina-hub-articles";
@@ -273,6 +274,7 @@ export const galleryArticles: readonly GalleryArticle[] = [
   ...bricsBuyingArticles,
   ...revivalMoireArticles,
   ...hunterMoireArticles,
+  ...sjt03Articles,
   ...comparisonArticles,
   ...suitcaseArticles,
   ...productGuideArticles,
