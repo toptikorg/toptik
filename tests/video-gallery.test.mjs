@@ -26,7 +26,7 @@ test('video and poster baselines detect changes without claiming image or audio 
 });
 
 test('each video has a unique route, playable file, poster, Hebrew captions and clean store links', () => {
-  assert.equal(videos.length, 5);
+  assert.equal(videos.length, 6);
   assert.equal(new Set(videos.map(video => video.slug)).size, videos.length);
   assert.deepEqual(Array.from(videos.filter(video => video.collection).map(video => video.slug)), ['mandarina-duck-florence-store', 'knirps-umbrella-in-the-city', 'intuo-upscape', 'choosing-55cm-trolley']);
   for (const video of videos.filter(video => video.collection)) {
