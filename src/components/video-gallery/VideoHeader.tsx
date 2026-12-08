@@ -4,7 +4,7 @@ import styles from "./VideoGallery.module.css";
 const store = "https://www.toptik.co.il";
 const groups = [
   { title: "מזוודות וטרולי", links: [["כל המזוודות והטרולי", "/collections/מזוודות-וטרולי"], ["טרולי לעלייה למטוס", "/collections/טרולי-carry-on"], ["מזוודות בינוניות", "/collections/מזוודות-בינוניות"], ["מזוודות גדולות", "/collections/מזוודות-גדולות"], ["מזוודות קשיחות", "/collections/מזוודות-קשיחות"], ["מזוודות רכות", "/collections/מזוודות-רכות"]] },
-  { title: "תיקים", links: [["תיקי אופנה", "/collections/fashion-bags"], ["תיקי גב", "/collections/backpacks"], ["תיקי גב למחשב", "/collections/תיקי-גב-למחשב"], ["תיקי נסיעות", "/collections/תיקי-נסיעות"]] },
+  { title: "תיקים", links: [["תיקי צד", "/collections/side-bags"], ["תיקי אופנה", "/collections/fashion-bags"], ["תיקי גב", "/collections/backpacks"], ["תיקי גב למחשב", "/collections/תיקי-גב-למחשב"], ["תיקי נסיעות", "/collections/תיקי-נסיעות"]] },
   { title: "ארנקים ואביזרים", links: [["ארנקים", "/collections/wallets"], ["תיקי רחצה ונרתיקים", "/collections/toiletry-pouches"]] },
   { title: "מותגים", links: [["Mandarina Duck", "/collections/mandarina-duck"], ["Bric’s", "/collections/brics"], ["סמסונייט Samsonite", "/collections/samsonite"], ["מזוודות סמסונייט", "/collections/מזוודות-סמסונייט"], ["תיקי סמסונייט", "/collections/תיקי-סמסונייט"], ["American Tourister", "/collections/american-tourister"]] },
   { title: "שירות ומידע", links: [["סניפים ושעות פתיחה", "/#toptik-footer"], ["משלוחים והחזרות", "/policies/shipping-policy"], ["יצירת קשר", "/pages/contact"], ["מגזין ומדריכי נסיעות", "/blogs/מדריכים"], ["מפת השקילה של הקבוצה", "/pages/מפת-השקילה"], ["אתם בוחרים", "/pages/אתם-בוחרים"]] },
