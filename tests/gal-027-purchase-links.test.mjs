@@ -28,6 +28,13 @@ const inlined = linksSource
     `const storeProductPages = ${JSON.stringify(pages)};`);
 const { purchaseUrlFor } = await import(`data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(inlined)).toString("base64")}`);
 
+test("an exact published live variant is purchasable without a fabricated SKU", () => {
+  const link = { handle: "משקל-דיגיטלי-למזוודות-עד-40-ק-ג", variantId: "68652510281978", isPublished: true };
+  assert.equal(purchaseUrlFor(null, link), `https://www.toptik.co.il/products/${encodeURIComponent(link.handle)}?variant=${link.variantId}`);
+  assert.equal(purchaseUrlFor(null, { ...link, isPublished: false }), null);
+  assert.equal(purchaseUrlFor(null, { ...link, handle: "../cart" }), null);
+});
+
 test("every mapped SKU resolves to its exact product page with its exact variant", () => {
   const variantIds = linksSource.match(/"\d{11,}"/g).map(v => v.replaceAll('"', ""));
   const keys = Object.keys(pages);

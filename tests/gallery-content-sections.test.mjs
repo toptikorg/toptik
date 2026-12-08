@@ -51,7 +51,7 @@ test("contextual product cards are server-selected by exact active SKU and safe 
   assert.match(serverCards, /await getPublicCarouselPayload\(\)/);
   assert.match(carouselRoute, /getPublicCarouselPayload\(/);
   assert.match(publicPayload, /getCarouselPayload\(\{ includeInactive: true \}\)/);
-  assert.match(publicPayload, /appendKnirpsItems\(appendSamsoniteItems\(payload\.items\), classification\)\.filter\(\(item\) => item\.isActive\)/);
+  assert.match(publicPayload, /appendLuggageScale\(appendKnirpsItems\(appendSamsoniteItems\(payload\.items\), classification\), luggageScale\)\.filter\(\(item\) => item\.isActive\)/);
   assert.match(serverCards, /normalizeCatalogKey\(candidate\.catalogNumber\) === key/);
   assert.match(serverCards, /matches\.length === 1 \? matches\[0\] : undefined/);
   assert.match(serverCards, /purchaseUrlFor\(item\.catalogNumber, item\.shopifyLink\)/);
