@@ -17,9 +17,9 @@ export function appendLuggageScale(items: readonly CarouselItem[], product: Publ
       item.sourceUrl === `https://www.toptik.co.il/products/${encodeURIComponent(SCALE_HANDLE)}` ||
       item.sourceUrl === `https://www.toptik.co.il/products/${SCALE_HANDLE}`)) return result;
   if (product?.id !== 15633876484346 || product.handle !== SCALE_HANDLE ||
-      product.vendor !== "Toptik.co.il" || !product.title?.trim() ||
-      product.variants?.length !== 1 || String(product.variants[0].id) !== variantId ||
-      !product.images?.some(entry => entry.src === image)) return result;
+      product.vendor !== "Toptik.co.il" || typeof product.title !== "string" || !product.title.trim() ||
+      !Array.isArray(product.variants) || product.variants.length !== 1 || String(product.variants[0]?.id) !== variantId ||
+      !Array.isArray(product.images) || !product.images.some(entry => entry?.src === image)) return result;
   result.push({ id, title: product.title, catalogNumber: null,
     description: "למחיר העדכני ולתנאי רכישת האביזר בקנייה מעל 500 ₪, עברו לעמוד המשקל בחנות טופ תיק.",
     sourceUrl: `https://www.toptik.co.il/products/${encodeURIComponent(SCALE_HANDLE)}`,

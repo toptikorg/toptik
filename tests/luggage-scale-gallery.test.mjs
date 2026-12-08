@@ -23,7 +23,8 @@ test('the exact SKU-less scale reaches the public gallery without copying price 
 test('failed reads, changed identities and unreviewed media add nothing', () => {
   for (const invalid of [null, {}, {...fixture(), id: 1}, {...fixture(), handle:'other'},
     {...fixture(), vendor:'other'}, {...fixture(), variants:[]},
-    {...fixture(), variants:[{id:1}]}, {...fixture(), images:[]}]) {
+    {...fixture(), variants:[{id:1}]}, {...fixture(), images:[]},
+    {...fixture(), images:{}}, {...fixture(), title:123}, {...fixture(), variants:[null]}]) {
     assert.deepEqual(appendLuggageScale([], invalid), []);
   }
 });
