@@ -31,6 +31,7 @@ test('existing, hidden and duplicate variant records win without mutation', () =
   const item = Object.freeze({...appendLuggageScale([], fixture())[0], isActive:false});
   const existing = Object.freeze([item]);
   assert.deepEqual(appendLuggageScale(existing, fixture()), [item]);
+  assert.equal(appendLuggageScale([{...item,id:'hidden-editor',shopifyLink:null,sourceUrl:null}], fixture()).length, 1);
   assert.deepEqual(appendLuggageScale([{...item,id:'editor',shopifyLink:{...item.shopifyLink,handle:'renamed'}}], fixture()).length, 1);
 });
 test('all public surfaces receive the supplement before active and publication filtering', () => {

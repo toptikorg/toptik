@@ -13,7 +13,9 @@ export function appendLuggageScale(items: readonly CarouselItem[], product: Publ
   const id = `shopify-${variantId}`;
   // An existing editor row, including a hidden one, always takes precedence.
   if (items.some(item => item.id === id || item.shopifyLink?.handle === SCALE_HANDLE ||
-      item.shopifyLink?.variantId === variantId)) return result;
+      item.shopifyLink?.variantId === variantId || item.coverImagePath === image ||
+      item.sourceUrl === `https://www.toptik.co.il/products/${encodeURIComponent(SCALE_HANDLE)}` ||
+      item.sourceUrl === `https://www.toptik.co.il/products/${SCALE_HANDLE}`)) return result;
   if (product?.id !== 15633876484346 || product.handle !== SCALE_HANDLE ||
       product.vendor !== "Toptik.co.il" || !product.title?.trim() ||
       product.variants?.length !== 1 || String(product.variants[0].id) !== variantId ||
