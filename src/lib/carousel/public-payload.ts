@@ -4,6 +4,7 @@ import { appendSamsoniteItems } from "@/lib/carousel/samsonite-catalog";
 import { appendKnirpsItems } from "./knirps-catalog";
 import { readStoreClassification, applyStoreClassification } from "./store-classification";
 import { publicCollectionItems } from "./brands";
+import { appendLuggageScale, readPublicLuggageScale } from "./luggage-scale";
 
 /**
  * The public gallery catalog includes reviewed Samsonite and Knirps supplements and
@@ -19,14 +20,15 @@ export async function getPublicCarouselPayload(onTiming?: (name: string, ms: num
   const specs = process.env.VERCEL_ENV === "production" && process.env.SHOPIFY_TYPED_SPEC_SYNC === "enabled_v1"
     ? import("@/lib/shopify/typed-spec-public").then(module => module.readPublicTypedSpecOverlay())
     : Promise.resolve(null);
-  const [payload, classification, applySpecs] = await Promise.all([
+  const [payload, classification, applySpecs, luggageScale] = await Promise.all([
     timed("catalog", getCarouselPayload({ includeInactive: true })),
     timed("classification", readStoreClassification()),
     timed("specs", specs),
+    timed("luggageScale", readPublicLuggageScale()),
   ]);
   if (isUnavailableCarouselPayload(payload)) return payload;
 
-  let items = appendKnirpsItems(appendSamsoniteItems(payload.items), classification).filter((item) => item.isActive)
+  let items = appendLuggageScale(appendKnirpsItems(appendSamsoniteItems(payload.items), classification), luggageScale).filter((item) => item.isActive)
     .filter((item) => item.shopifyLink?.isPublished !== false);
   if (applySpecs) items = applySpecs(items);
   const classified = applyStoreClassification(items, classification);

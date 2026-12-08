@@ -12,6 +12,8 @@ const compiled = stripTypeScriptTypes(`export function reader(deps) {
   const process = { env: { VERCEL_ENV: 'production', SHOPIFY_TYPED_SPEC_SYNC: 'enabled_v1' } };
   const isUnavailableCarouselPayload = payload => payload.unavailable;
   const appendSamsoniteItems = items => items;
+  const appendLuggageScale = items => items;
+  const readPublicLuggageScale = async () => null;
   const appendKnirpsItems = items => items;
   const applyStoreClassification = items => items;
   const publicCollectionItems = deps.publicCollectionItems ?? (items => items);
@@ -33,7 +35,7 @@ test('typed projection starts before catalog resolves and is applied only to act
   release({items:[{id:'active',isActive:true},{id:'hidden',isActive:false}],settings:{}});
   const result = await pending;
   assert.deepEqual(result.items, [{id:'active',isActive:true,projected:true}]);
-  assert.deepEqual(timings.map(t => t.name).sort(), ['catalog','classification','specs']);
+  assert.deepEqual(timings.map(t => t.name).sort(), ['catalog','classification','luggageScale','specs']);
   assert.ok(timings.every(t => t.ms >= 0));
 });
 
