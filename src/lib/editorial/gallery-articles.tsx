@@ -4,6 +4,7 @@ import { revivalMoireArticles } from "./revival-moire-articles";
 import { productGuideArticles } from "./product-guide-articles";
 import { bricsBuyingArticles } from "./brics-buying-articles";
 import { bellagioLegacyArticles } from "./bellagio-legacy-articles";
+import { suitcaseHomeArticles } from "./suitcase-home-articles";
 import { mandarinaHubArticles } from "./mandarina-hub-articles";
 import type { ReactNode } from "react";
 import { premiumArticles } from "./premium-articles";
@@ -272,6 +273,7 @@ const samsoniteRespark79MaterialsContent: ReactNode = <>
 
 export const galleryArticles: readonly GalleryArticle[] = [
   ...bellagioLegacyArticles,
+  ...suitcaseHomeArticles,
   ...bricsBuyingArticles,
   ...revivalMoireArticles,
   ...hunterMoireArticles,
