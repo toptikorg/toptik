@@ -22,13 +22,13 @@ const index = () => classificationIndex(fixture);
 const key = sku => sku.toUpperCase().replace(/[^A-Z0-9]/g, "");
 function frozen(value) { if (value && typeof value === "object") { Object.values(value).forEach(frozen); Object.freeze(value); } return value; }
 
-test("regression: all 11 reviewed umbrellas reach the public gallery with exact live product/variant links and both approved images", () => {
+test("regression: all 12 reviewed umbrellas reach the public gallery with exact live product/variant links and both approved images", () => {
   const items = appendKnirpsItems([], index());
   const productUrls = reviewed.map(record => record.purchaseUrl);
-  assert.equal(compareStoreGalleryProductHandles(productUrls, []).missing.length, 11);
+  assert.equal(compareStoreGalleryProductHandles(productUrls, []).missing.length, 12);
   assert.deepEqual(compareStoreGalleryProductHandles(productUrls, items).missing, []);
-  assert.equal(items.length, 11);
-  assert.equal(publicCollectionItems(items).length, 11);
+  assert.equal(items.length, 12);
+  assert.equal(publicCollectionItems(items).length, 12);
   assert.deepEqual(availableBrands(items).map(b => b.label), ["Knirps"]);
   for (const [i, item] of items.entries()) {
     assert.equal(item.catalogNumber, reviewed[i].sku);
@@ -50,9 +50,9 @@ test("manual hides and curated records win, composition is immutable and idempot
   const before = JSON.stringify(curated);
   const input = frozen([curated]);
   const result = appendKnirpsItems(input, index());
-  assert.equal(result.length, 11);
+  assert.equal(result.length, 12);
   assert.equal(result[0], curated);
-  assert.equal(result.filter(x => x.isActive).length, 10);
+  assert.equal(result.filter(x => x.isActive).length, 11);
   assert.equal(JSON.stringify(curated), before);
   assert.deepEqual(appendKnirpsItems(result, index()), result);
   assert.equal(result[1].displayOrder, 100);
@@ -62,7 +62,7 @@ test("unpublished, ambiguous, unverified and unsafe bindings never revive a revi
   assert.deepEqual(appendKnirpsItems([], null), []);
   assert.deepEqual(appendKnirpsItems([], new Map()), []);
   const duplicate = classificationIndex([...fixture, fixture[0]]);
-  assert.equal(appendKnirpsItems([], duplicate).length, 10);
+  assert.equal(appendKnirpsItems([], duplicate).length, 11);
   for (const patch of [
     {brand: "samsonite"}, {purchaseLink: null},
     {purchaseLink: {handle: "wrong-product", variantId: "123", isPublished: true}},
@@ -71,17 +71,17 @@ test("unpublished, ambiguous, unverified and unsafe bindings never revive a revi
   ]) {
     const current = index();
     current.set(key(fixture[0].variants[0].sku), {...current.get(key(fixture[0].variants[0].sku)), ...patch});
-    assert.equal(appendKnirpsItems([], current).length, 10);
+    assert.equal(appendKnirpsItems([], current).length, 11);
   }
   const noLongerPublic = classificationIndex(fixture.slice(1));
-  assert.equal(appendKnirpsItems([], noLongerPublic).length, 10);
+  assert.equal(appendKnirpsItems([], noLongerPublic).length, 11);
 });
 
 test("same current product binding suppresses duplicate cards even if an editor changed its SKU", () => {
   const first = appendKnirpsItems([], index())[0];
   const existing = {...first, catalogNumber: "OWNER-ALIAS", isActive: false};
   const result = appendKnirpsItems([existing], index());
-  assert.equal(result.length, 11);
+  assert.equal(result.length, 12);
   assert.equal(result[0], existing);
 });
 
@@ -103,7 +103,7 @@ test("public payload composes reviewed umbrellas using the already loaded store 
   }`);
   let reads = 0;
   const get = makeReader({getCarouselPayload:async()=>({items:[],settings:{}}),readStoreClassification:async()=>{reads++;return index();},appendKnirpsItems});
-  assert.equal((await get()).items.length, 11);
+  assert.equal((await get()).items.length, 12);
   assert.equal(reads, 1, "no extra store requests per umbrella");
   const admin = await read("src/lib/carousel/repository-admin.ts");
   assert.ok(!admin.includes("appendKnirpsItems"), "no sync, media approval or database mutation");
