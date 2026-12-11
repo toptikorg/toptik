@@ -163,5 +163,20 @@
         "alt": "מטריית Knirps A.400 בצבע שחור, פתוחה"
       }
     ]
+  },
+  {
+    "sku": "9532011000",
+    "title": "מטרייה מתקפלת אוטומטית Knirps T.200 בצבע שחור",
+    "purchaseUrl": "https://www.toptik.co.il/products/knirps-9532011000",
+    "images": [
+      {
+        "src": "/knirps/9532011000-1.jpg",
+        "alt": "מטריית Knirps T.200 שחורה, סגורה בנרתיק עם רוכסן"
+      },
+      {
+        "src": "/knirps/9532011000-2.jpg",
+        "alt": "מטריית Knirps T.200 שחורה, החופה פתוחה"
+      }
+    ]
   }
 ]

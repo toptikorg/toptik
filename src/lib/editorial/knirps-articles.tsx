@@ -10,7 +10,7 @@ export const knirpsArticles: readonly GalleryArticle[] = stories.map(story => ({
   description: story.description,
   standfirst: story.standfirst,
   publishedAt: "2026-11-22",
-  updatedAt: "2026-11-22",
+  updatedAt: story.updatedAt ?? "2026-11-22",
   readingMinutes: 3,
   byline: "מערכת מגזין טופ תיק",
   sourceUrls: story.sourceUrls,
