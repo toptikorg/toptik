@@ -23,7 +23,7 @@ const routeFactory = await moduleOf(`export function createRoute(deps) {
 const automationActor = "f4a10335-5d41-4b70-9e16-93bb74a52eba";
 const sessionActor = "c63f74e3-4b30-483b-8277-d2c6b3191e35";
 const origin = "https://admin.toptik.co.il";
-function fixture(method, saveError) {
+function fixture(method, saveError, reviewError) {
   const calls = [], NextResponse = { json: (body, init = {}) => ({ body, status: init.status ?? 200 }) };
   const gate = gateFactory.createGate({ NextResponse,
     requireAdminToken: () => method === "token" ? null : { status: 401 },
@@ -35,6 +35,7 @@ function fixture(method, saveError) {
     saveCarouselPayload: async (candidate, actor) => { calls.push(["save", candidate, actor]); if (saveError) throw saveError; },
     isUnavailableCarouselPayload: () => false,
     prepareExistingCatalogSave: async body => body, visibleAdminCatalog: async data => data,
+    assertReviewedCatalogSave: async () => { if (reviewError) throw reviewError; },
     scheduleShopifySync: () => calls.push(["copy"]), scheduleMediaSyncWakeup: () => calls.push(["media"]),
   });
   const request = (headers = method === "session" ? { origin } : {}) => ({ method: "PUT", nextUrl: { origin },
@@ -57,6 +58,32 @@ test("actual session PUT retains verified UUID and ignores client actor claims",
   assert.equal(response.status, 200);
   assert.deepEqual(f.calls.find(call => call[0] === "save")[2], { actorType: "supabase_user", actorId: sessionActor });
   assert.deepEqual(f.calls.slice(-2), [["copy"], ["media"]]);
+});
+
+test("a coordinated save keeps its actor and persists without waking either shop-wide queue", async () => {
+  const f = fixture("session");
+  const response = await f.route.PUT(f.request({ origin, "x-toptik-sync-wakeup": "none" }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(response.body, { ok: true, wakeup: "none" });
+  assert.deepEqual(f.calls.find(call => call[0] === "save")[2], { actorType: "supabase_user", actorId: sessionActor });
+  assert.ok(!f.calls.some(call => ["copy", "media"].includes(call[0])));
+});
+
+test("suppressing wakeups cannot bypass a rejected media review or origin check", async () => {
+  const f = fixture("session", undefined, new Error("MEDIA_REVIEW_REQUIRED"));
+  assert.equal((await f.route.PUT(f.request({ origin, "x-toptik-sync-wakeup": "none" }))).status, 400);
+  assert.ok(!f.calls.some(call => ["save", "copy", "media"].includes(call[0])));
+  const denied = fixture("session");
+  assert.equal((await denied.route.PUT(denied.request({ "x-toptik-sync-wakeup": "none" }))).status, 403);
+  assert.deepEqual(denied.calls, []);
+});
+
+test("unknown wakeup modes fail before catalog access and never silently select the default", async () => {
+  const f = fixture("token");
+  const response = await f.route.PUT(f.request({ "x-toptik-sync-wakeup": "off" }));
+  assert.equal(response.status, 400);
+  assert.equal(response.body.error, "SYNC_WAKEUP_MODE_INVALID");
+  assert.deepEqual(f.calls, []);
 });
 test("session origin rejection occurs before catalog reads or provenance writes", async () => {
   for (const headers of [{}, { origin: "https://untrusted.example" }]) {

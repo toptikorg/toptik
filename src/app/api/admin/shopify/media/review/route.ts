@@ -20,6 +20,10 @@ export async function POST(req: NextRequest) {
   const deadline = Date.now() + 45000;
   let observation: { mediaId: string; expectedSha256: string; observedSha256: string; mime: string; byteLength: number; width: number; height: number } | null = null;
   try {
+    // Review-only requests retain every identity/byte/deny-list check, but do
+    // not enqueue work or wake unrelated products during a coordinated hold.
+    const wakeup = req.headers.get("x-toptik-sync-wakeup");
+    if (wakeup !== null && wakeup !== "none") throw new Error("MEDIA_REVIEW_INPUT_INVALID");
     if (!req.headers.get("content-type")?.startsWith("application/json")) throw new Error("MEDIA_REVIEW_INPUT_INVALID");
     const reader = req.body?.getReader(); if (!reader) throw new Error("MEDIA_REVIEW_INPUT_INVALID");
     const chunks: Uint8Array[] = []; let size = 0;
@@ -51,9 +55,9 @@ export async function POST(req: NextRequest) {
     const after = await fetchShopifyMediaRead(identity, 8000, deadline);
     if (before.fingerprint !== after.fingerprint) throw new Error("MEDIA_REVIEW_IDENTITY_CHANGED");
     const result = await saveReviewedMedia(record, deadline);
-    const queued = await enqueueReviewedMedia(identity.productId, deadline);
-    scheduleMediaSyncWakeup();
-    return NextResponse.json({ ...result, queued }, { headers: { "Cache-Control": "no-store" } });
+    const queued = wakeup === "none" ? null : await enqueueReviewedMedia(identity.productId, deadline);
+    if (wakeup !== "none") scheduleMediaSyncWakeup();
+    return NextResponse.json({ ...result, queued, ...(wakeup === "none" ? { wakeup: "none" } : {}) }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const code = error instanceof Error && /^MEDIA_[A-Z0-9_]{1,90}$/.test(error.message) ? error.message : "MEDIA_REVIEW_FAILED";
     return NextResponse.json({ error: code, ...(observation ? { observation } : {}) }, { status: code.includes("INPUT") || code.includes("INVALID") ? 400 : 409, headers: { "Cache-Control": "no-store" } });
