@@ -7,6 +7,7 @@ import { bellagioLegacyArticles } from "./bellagio-legacy-articles";
 import { suitcaseHomeArticles } from "./suitcase-home-articles";
 import { mandarinaHubArticles } from "./mandarina-hub-articles";
 import type { ReactNode } from "react";
+import { selectionNotes } from "./selection-notes";
 import { premiumArticles } from "./premium-articles";
 import { lifestyleArticles } from "./lifestyle-articles";
 import { practicalArticles } from "./practical-articles";
@@ -497,7 +498,10 @@ const THIN_CONTENT_REDIRECT_SLUGS = new Set([
 
 export const publishableGalleryArticles = galleryArticles.filter(
   (article) => !article.releaseBlocker && !THIN_CONTENT_REDIRECT_SLUGS.has(article.slug),
-);
+).map(article => {
+  const note = selectionNotes[article.slug];
+  return note ? { ...article, updatedAt: "2026-12-12", content: <>{article.content}{note}</> } : article;
+});
 
 export function getGalleryArticle(slug: string): GalleryArticle | undefined {
   return publishableGalleryArticles.find((article) => article.slug === slug);
