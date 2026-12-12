@@ -9,6 +9,7 @@ import { resolveArticleHero } from '@/lib/editorial/product-reference';
 import { STORE_BRANDS, STORE_MAIN_CATEGORIES } from '@/lib/editorial/store-categories';
 import { STORE_ORIGIN } from '@/lib/seo/site';
 import { comparisonArticles } from '@/lib/editorial/comparison-articles';
+import { bricsBuyingArticles } from "@/lib/editorial/brics-buying-articles";
 export const dynamic = 'force-dynamic';
 
 const JOURNAL_TITLE = "מדריכי השוואת מזוודות, טרולי ותיקים: סמסונייט, בריקס ומנדרינה דאק";
@@ -83,6 +84,16 @@ export default async function JournalArchivePage() {
           <h1>{JOURNAL_TITLE}</h1>
           <p>{JOURNAL_DESCRIPTION}</p>
         </header>
+        <nav className={styles.storeGuides} aria-labelledby="needs-heading" dir="rtl" style={{ textAlign: "right" }}>
+          <h2 id="needs-heading">מה תרצו לקחת איתכם?</h2>
+          <ul>
+            <li><Link href="/journal/choosing-suitcase-for-home-space">בחירת מזוודה לפי המקום בארון</Link></li>
+            <li><Link href="/journal/airport-morning-your-own-pace">סידור תיק יד לשדה התעופה</Link></li>
+            <li><Link href="/journal/couple-travel-different-rhythms">תיק יום משותף או שני תיקים בטיול זוגי</Link></li>
+            <li><Link href="/journal/wallet-for-your-daily-routine">בחירת ארנק שמתאים לכיס התיק</Link></li>
+            <li><Link href="/journal/travel-notebook-small-memories">איך לארוז מחברת מסע בתיק יום</Link></li>
+          </ul>
+        </nav>
         <nav className={styles.storeGuides} aria-labelledby="journal-store-heading" data-journal-store-links="">
           <h2 id="journal-store-heading">לקנייה בחנות TopTik</h2>
           <p>כל הדגמים שמופיעים במגזין נמכרים בחנות, עם משלוח חינם לכל הארץ.</p>
@@ -102,6 +113,13 @@ export default async function JournalArchivePage() {
               <li key={article.slug}><Link href={`/journal/${article.slug}`}>{article.title}</Link></li>
             ))}
           </ul>
+        </nav>
+        <nav className={styles.storeGuides} aria-labelledby="brics-guides" dir="rtl" style={{ textAlign: "right" }}>
+          <h2 id="brics-guides">מדריכי בריקס לפי דגם</h2>
+          <p>מצאתם מספר דגם על התווית? בחרו אותו כדי לראות את מבנה התיק או המזוודה ואת אפשרויות הארגון.</p>
+          <ul>{bricsBuyingArticles.filter(item => articles.some(a => a.slug === item.slug)).map(item =>
+            <li key={item.slug}><Link href={`/journal/${item.slug}`}>{item.title}</Link></li>
+          )}</ul>
         </nav>
         <section className={styles.archiveGrid} aria-label="מאמרים במגזין">
           {articles.map((article) => (

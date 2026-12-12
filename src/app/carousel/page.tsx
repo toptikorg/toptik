@@ -54,6 +54,16 @@ export default function CarouselPage() {
       />
       <CarouselPageClient />
       <GalleryContentSections />
+      <nav dir="rtl" aria-labelledby="choose-by-use" style={{ textAlign: "right", background: "#f5f2ed", color: "#252220", padding: "24px max(5%, 18px)", lineHeight: 1.9 }}>
+        <h2 id="choose-by-use">איך משווים בין מזוודות, טרולי ותיקי גב בגלריה?</h2>
+        <p>בדקו בתמונות איך התיק נפתח ואיפה נמצאות הידיות. לפני הבחירה השוו את המידות בעמוד המוצר לציוד שאתם לוקחים ולמקום האחסון בבית.</p>
+        <ul style={{ listStyle: "disc", paddingInlineStart: 20, textDecoration: "underline" }}>
+          <li><Link href="/journal/brics-bellagio-legacy-cream-inside">בריקס בלג׳יו מבפנים ואיך מחלקים את התכולה</Link></li>
+          <li><Link href="/journal/samsonite-hard-vs-soft-intuo-vs-urbify">מזוודה קשיחה או רכה של סמסונייט</Link></li>
+          <li><Link href="/journal/mandarina-duck-suitcases-comparison">השוואת מזוודות מנדרינה דאק לפי סוג הנסיעה</Link></li>
+          <li><Link href="/journal/one-bag-work-to-weekend">בחירת תיק לעבודה ולסוף השבוע</Link></li>
+        </ul>
+      </nav>
       <section aria-label="סרטוני TopTik" dir="rtl" style={{ textAlign: "center", padding: "28px 18px", background: "#f5f2ed", color: "#252220" }}>
         <h2 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: 8 }}>מכירים מקרוב בסרטונים</h2>
         <p style={{ marginBottom: 12 }}>מזוודות ותיקים, טיפים לבחירה וקישורים לרכישה.</p>

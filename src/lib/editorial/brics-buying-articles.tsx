@@ -9,11 +9,11 @@ import { EditorialProductLink } from "@/components/editorial/EditorialProductRef
 export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story) => ({
   slug: story.slug,
   category: "מכירים את הדגם",
-  title: story.galleryTitle,
+  title: `${story.name} של בריקס | ${story.family} בתמונות`,
   description: story.description,
   standfirst: story.gallery[0][1],
   publishedAt: "2026-12-06",
-  updatedAt: "2026-12-06",
+  updatedAt: "2026-12-12",
   readingMinutes: 3,
   byline: "מערכת מגזין טופ תיק",
   sourceUrls: story.sourceUrls,
