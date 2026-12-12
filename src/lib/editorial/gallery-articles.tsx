@@ -1,3 +1,4 @@
+import { readerGuides } from "./reader-guides";
 import { knirpsArticles } from "./knirps-articles";
 import { hunterMoireArticles } from "./hunter-moire-articles";
 import { revivalMoireArticles } from "./revival-moire-articles";
@@ -273,6 +274,7 @@ const samsoniteRespark79MaterialsContent: ReactNode = <>
 </>;
 
 export const galleryArticles: readonly GalleryArticle[] = [
+  ...readerGuides,
   ...bellagioLegacyArticles,
   ...suitcaseHomeArticles,
   ...bricsBuyingArticles,

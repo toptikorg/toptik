@@ -1,3 +1,4 @@
+import { ReaderGuideIndex } from "@/lib/editorial/reader-guides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -94,6 +95,7 @@ export default async function JournalArchivePage() {
             <li><Link href="/journal/travel-notebook-small-memories">איך לארוז מחברת מסע בתיק יום</Link></li>
           </ul>
         </nav>
+        <ReaderGuideIndex section="journal" />
         <nav className={styles.storeGuides} aria-labelledby="journal-store-heading" data-journal-store-links="">
           <h2 id="journal-store-heading">לקנייה בחנות TopTik</h2>
           <p>כל הדגמים שמופיעים במגזין נמכרים בחנות, עם משלוח חינם לכל הארץ.</p>
