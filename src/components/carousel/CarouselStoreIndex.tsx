@@ -1,4 +1,4 @@
-import { getServerCarouselPayload } from "@/lib/carousel/server-payload";
+import { getPublicCarouselPayload } from "@/lib/carousel/public-payload";
 import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
 import { STORE_BRANDS, STORE_MAIN_CATEGORIES } from "@/lib/editorial/store-categories";
@@ -12,7 +12,7 @@ type IndexEntry = { readonly key: string; readonly title: string; readonly href:
 
 async function loadEntries(): Promise<readonly IndexEntry[]> {
   try {
-    const payload = await getServerCarouselPayload();
+    const payload = await getPublicCarouselPayload();
     if (isUnavailableCarouselPayload(payload)) return [];
     const seenHrefs = new Set<string>();
     const seenTitles = new Set<string>();

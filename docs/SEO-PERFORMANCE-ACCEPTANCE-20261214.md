@@ -4,11 +4,13 @@ Base: origin/master 96dad97. Codex owns code; Claude reviews without parallel ed
 
 ## Root cause and implementation
 
-The interactive catalog began fetching only after hydration. ServerCarousel now reads the existing public payload and streams the client with initial data and URL filters. A request-scoped React cache shares this same read with the crawlable store index. No persistent stale catalog cache, worker, media queue, price or availability mutation is introduced. One first card gets high fetch priority; all images retain exact-item decoding and fallback protections. Shopify CDN width selection changes only the same asset's delivery size. Locked card CSS is unchanged.
+The first attempt at server payload hydration (3d2dc69) was rejected after Claude measured an approximately 2.2 MB HTML response and late image discovery. It is not a release candidate.
+
+The revised implementation preloads ONLY the default first product image before rendering the gallery shell. A five-minute cache stores just that image URL hint, never a payload, price or availability. The existing catalog fetch and no-store API remain intact, as do browser URL filters; the page does not read searchParams on the server. A stale hint may prefetch an unused image but cannot render a product or override current filtering. The server hint and client use the same ordering and exact-image candidate helper. One first card gets high fetch priority; all images retain exact-item decoding and fallback protections. Shopify CDN width selection changes only the same asset's delivery size. Locked card CSS is unchanged.
 
 ## Acceptance matrix
 
-For desktop and mobile browser viewports, cover default Mandarina, Samsonite, Bric's, all brands and Knirps if available; category and series query filters, empty and unavailable states, first product image load/decode, product details, colour navigation, store destination, Back and restored filters. Check brand switching, filter reset and absent/unknown query values. The first image request must appear in server HTML and no post-hydration /api/carousel request may duplicate an initial payload read. No claim of physical iPhone testing.
+For desktop and mobile browser viewports, cover default Mandarina, Samsonite, Bric's, all brands and Knirps if available; category and series query filters, empty and unavailable states, first product image load/decode, product details, colour navigation, store destination, Back and restored filters. Check brand switching, filter reset and absent/unknown query values. The default first image preload must appear early in server HTML, without the full catalog payload; /api/carousel remains a fresh client request. No claim of physical iPhone testing.
 
 Check /journal and /carousel have one contextual /knirps link in the guide index. Check four umbrella articles contain one relevant /knirps link. Check the reviewed Intuo related links resolve to the requested article with no duplicate related slugs. Preserve canonical/index settings.
 

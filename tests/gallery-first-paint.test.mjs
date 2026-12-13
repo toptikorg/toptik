@@ -16,15 +16,17 @@ test('Shopify resizing retains exact asset, version and colour without enlarging
   assert.equal(trim.trimmedProductSrc('https://manufacturer.example/grey.jpg', 720), 'https://manufacturer.example/grey.jpg');
 });
 
-test('first paint receives fresh public payload and URL filters on the server without a hydration fetch', () => {
-  const server = read('src/app/carousel/ServerCarousel.tsx');
+test('first image hint precedes the client without embedding a full catalog or reading dynamic URL filters', () => {
+  const server = read('src/app/carousel/page.tsx');
   const client = read('src/app/carousel/CarouselPageClient.tsx');
-  assert.match(server, /initialPayload=\{payload\}/);
-  assert.match(server, /initialFilters=/);
-  assert.match(client, /if \(initialPayload\) return;/);
-  assert.match(read('src/lib/carousel/server-payload.ts'), /cache\(async/);
-  assert.doesNotMatch(read('src/lib/carousel/server-payload.ts'), /service-role|unstable_cache/);
-  assert.match(read('src/components/carousel/CarouselStoreIndex.tsx'), /getServerCarouselPayload/);
+  assert.match(server, /await getFirstGalleryImageHint/);
+  assert.match(server, /preload\(firstImage/);
+  assert.doesNotMatch(server + client, /initialPayload|searchParams: Promise/);
+  assert.match(client, /fetch\("\/api\/carousel"/);
+  const hint = read('src/lib/carousel/first-image-hint.ts');
+  assert.match(hint, /Promise<string \| null>/);
+  assert.match(hint, /revalidate: 300/);
+  assert.doesNotMatch(hint, /service-role|return payload/);
 });
 
 test('only first card receives high priority and exact-SKU decode protection remains', () => {

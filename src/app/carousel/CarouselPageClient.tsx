@@ -34,12 +34,9 @@ import {
 import { CAROUSEL_VISIBLE_HEADING } from "@/lib/seo/site";
 import { orderedPublicItems } from "@/lib/carousel/ordered-items";
 
-export default function CarouselPageClient({ initialPayload, initialFilters }: {
-  initialPayload?: CarouselPayload;
-  initialFilters?: { brand: string | null; category: string | null; series: string };
-}) {
-  const [payload, setPayload] = useState<CarouselPayload>(initialPayload ?? fallbackCarouselPayload);
-  const [isLoading, setIsLoading] = useState(!initialPayload);
+export default function CarouselPageClient() {
+  const [payload, setPayload] = useState<CarouselPayload>(fallbackCarouselPayload);
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedItem, setSelectedItem] = useState<CarouselItem | null>(null);
   const [techSpecsItem, setTechSpecsItem] = useState<CarouselItem | null>(null);
   const hasProductDialog = Boolean(selectedItem || techSpecsItem);
@@ -49,14 +46,12 @@ export default function CarouselPageClient({ initialPayload, initialFilters }: {
   const productOpener = useRef<HTMLElement | null>(null);
   const specsOpener = useRef<HTMLElement | null>(null);
   const [requestedSeries, setRequestedSeries] = useState(() =>
-    initialFilters?.series ?? (typeof window === "undefined" ? "all" : new URL(window.location.href).searchParams.get("series") ?? "all"));
+    typeof window === "undefined" ? "all" : new URL(window.location.href).searchParams.get("series") ?? "all");
   const [requestedBrand, setRequestedBrand] = useState<string | null>(() => {
-    if (initialFilters) return initialFilters.brand;
     if (typeof window === "undefined") return null;
     return new URL(window.location.href).searchParams.get("brand");
   });
   const [activeCategory, setActiveCategory] = useState<CategoryKey>(() => {
-    if (initialFilters) return parseCategoryParam(initialFilters.category);
     if (typeof window === "undefined") return DEFAULT_CATEGORY;
     const param = new URL(window.location.href).searchParams.get("category");
     return parseCategoryParam(param);
@@ -135,7 +130,6 @@ export default function CarouselPageClient({ initialPayload, initialFilters }: {
   }, []);
 
   useEffect(() => {
-    if (initialPayload) return;
     const controller = new AbortController();
     fetch("/api/carousel", { signal: controller.signal })
       .then(async (res) => {
@@ -159,7 +153,7 @@ export default function CarouselPageClient({ initialPayload, initialFilters }: {
       });
 
     return () => controller.abort();
-  }, [initialPayload]);
+  }, []);
 
   const modelSiblings = useMemo(() => buildModelSiblingSwatches(payload.items.filter(i => i.isActive)), [payload.items]);
 

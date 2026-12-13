@@ -10,7 +10,7 @@ const articles = await read("src/lib/editorial/gallery-articles.tsx");
 const articlePage = await read("src/app/journal/[slug]/page.tsx");
 
 test("the gallery links to the journal through ordinary crawlable links", () => {
-  assert.match(collectionPage, /<ServerCarousel[^]*?<\/Suspense>\s*<GalleryContentSections\s*\/>/);
+  assert.match(collectionPage, /<CarouselPageClient\s*\/>\s*<GalleryContentSections\s*\/>/);
   assert.doesNotMatch(teasers, /"use client"/);
   assert.match(teasers, /href="\/journal"/);
   assert.ok(teasers.includes('href={`/journal/${article.slug}`}'), "each teaser links to its canonical article route");
