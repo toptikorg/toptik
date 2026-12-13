@@ -12,7 +12,7 @@ export function ReaderGuideIndex({ section }: { section: "journal" | "gallery" }
     <h2 id="reader-title" style={{fontSize:"1.45rem",fontWeight:700}}>{gallery ? "מבט מקרוב על הדגמים" : "מדריכים חדשים לדרך"}</h2>
     <ul style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 285px),1fr))",columnGap:24,marginBlock:16}}>
       {data.stories.filter(s => s.section === section).map(s =>
-        <li key={s.slug}><Link style={{display:"block",paddingBlock:10,textDecoration:"underline",textUnderlineOffset:4}} href={"/journal/"+s.slug}>{s.title}</Link></li>)}
+        <li key={s.slug}><Link prefetch={false} style={{display:"block",paddingBlock:10,textDecoration:"underline",textUnderlineOffset:4}} href={"/journal/"+s.slug}>{s.title}</Link></li>)}
     </ul>
     <Link style={{textDecoration:"underline"}} href={gallery ? "/journal#reader-guides" : "/carousel#reader-guides"}>{gallery ? "למדריכי האריזה והנסיעה במגזין" : "להשוואות לפי תמונות ומידות בגלריה"}</Link>
   </nav>;

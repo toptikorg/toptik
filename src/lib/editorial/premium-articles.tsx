@@ -9,7 +9,7 @@ export const premiumArticles: readonly GalleryArticle[] = stories.map((story) =>
   description: story.description,
   standfirst: story.standfirst,
   publishedAt: "2026-10-03",
-  updatedAt: "2026-10-03",
+  updatedAt: story.updatedAt ?? "2026-10-03",
   readingMinutes: 3,
   byline: "מערכת מגזין טופ תיק",
   sourceUrls: story.sourceUrls,

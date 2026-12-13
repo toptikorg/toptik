@@ -88,6 +88,8 @@ export default async function JournalArchivePage() {
         <nav className={styles.storeGuides} aria-labelledby="needs-heading" dir="rtl" style={{ textAlign: "right" }}>
           <h2 id="needs-heading">מה תרצו לקחת איתכם?</h2>
           <ul>
+            <li><Link href="/journal/samsonite-intuo-vs-upscape-hard-suitcases">מזוודה קשיחה של סמסונייט לפי משקל ונפח</Link></li>
+            <li><Link href="/journal/american-tourister-deep-dive-vs-nitestream-soft-luggage">מזוודת בד קלה או יותר מקום לאריזה?</Link></li>
             <li><Link href="/journal/choosing-suitcase-for-home-space">בחירת מזוודה לפי המקום בארון</Link></li>
             <li><Link href="/journal/airport-morning-your-own-pace">סידור תיק יד לשדה התעופה</Link></li>
             <li><Link href="/journal/couple-travel-different-rhythms">תיק יום משותף או שני תיקים בטיול זוגי</Link></li>
@@ -126,15 +128,15 @@ export default async function JournalArchivePage() {
         <section className={styles.archiveGrid} aria-label="מאמרים במגזין">
           {articles.map((article) => (
             <article className={styles.archiveCard} key={article.slug}>
-              {article.hero && <Link className={styles.archiveImageLink} href={`/journal/${article.slug}`} tabIndex={-1} aria-hidden="true">
+              {article.hero && <Link className={styles.archiveImageLink} prefetch={false} href={`/journal/${article.slug}`} tabIndex={-1} aria-hidden="true">
                 <Image className={styles.archiveImage} src={article.hero.src} alt={article.hero.alt || article.title} width={article.hero.width} height={article.hero.height} sizes="(max-width: 680px) 90vw, 480px" quality={75} unoptimized />
               </Link>}
               <p className={styles.cardCategory}>{article.category}</p>
-              <h2><Link href={`/journal/${article.slug}`}>{article.title}</Link></h2>
+              <h2><Link prefetch={false} href={`/journal/${article.slug}`}>{article.title}</Link></h2>
               <p>{article.description}</p>
               <div className={styles.archiveCardFooter}>
                 <span>{article.readingMinutes} דקות קריאה</span>
-                <Link className={styles.cardLink} href={`/journal/${article.slug}`}>לקריאה <span aria-hidden="true">←</span></Link>
+                <Link prefetch={false} className={styles.cardLink} href={`/journal/${article.slug}`}>לקריאה <span aria-hidden="true">←</span></Link>
               </div>
             </article>
           ))}

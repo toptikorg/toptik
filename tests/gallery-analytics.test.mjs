@@ -12,6 +12,17 @@ function harness(host = 'landing.toptik.co.il') {
   vm.runInContext(helpers, context);
   return { context, scripts, run: code => vm.runInContext(code, context) };
 }
+test('store selections identify the originating guide at event and item level', () => {
+  const h = harness();
+  h.run("startMeasurement('/journal/example', 'granted')");
+  h.context.link = { href: 'https://www.toptik.co.il/products/test?private=1', dataset: {productName:'test'} };
+  h.run("trackStoreSelection(link, '/journal/example')");
+  const [,name,fields] = Array.from(h.run('window.dataLayer').at(-1));
+  assert.equal(name, 'select_item');
+  assert.equal(fields.item_list_id, 'journal/example');
+  assert.equal(fields.items[0].item_list_id, fields.item_list_id);
+  assert.ok(!JSON.stringify(fields).includes('private'));
+});
 test('only public gallery routes are eligible', () => {
   const h = harness();
   for (const p of ['/', '/carousel', '/journal/example']) assert.equal(h.run(`permitted('${p}')`), true);

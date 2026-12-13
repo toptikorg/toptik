@@ -78,13 +78,15 @@ function trackStoreSelection(link: HTMLAnchorElement, path: string) {
     || link.textContent?.trim()
     || "מוצר בחנות TopTik";
   const videoId = link.dataset.videoId;
+  const listId = path.replace(/^\//, "").slice(0, 90) || "home";
   w.gtag("event", "select_item", {
+    item_list_id: listId,
     item_list_name: path.startsWith("/journal") ? "TopTik Journal" : "TopTik Gallery",
     link_url: `https://www.toptik.co.il${url.pathname}`,
     source_path: path,
     ...(/^[a-z0-9-]{1,80}$/.test(videoId || "") ? { video_id: videoId } : {}),
     transport_type: "beacon",
-    items: [{ item_id: url.pathname.split("/").filter(Boolean).at(-1), item_name: itemName }],
+    items: [{ item_id: url.pathname.split("/").filter(Boolean).at(-1), item_name: itemName, item_list_id: listId }],
   });
 }
 
@@ -104,8 +106,17 @@ export function GalleryAnalytics() {
     const onStoreClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>('a[href*="www.toptik.co.il/products/"]');
-      if (link) trackStoreSelection(link, path);
+      const link = target.closest<HTMLAnchorElement>("a[href]");
+      if (!link) return;
+      const destination = new URL(link.getAttribute("href")!, window.location.href);
+      if (destination.origin === window.location.origin && /^\/journal\/[a-z0-9-]+$/.test(destination.pathname)) {
+        (window as AnalyticsWindow).gtag?.("event", "select_content", {
+          content_type: path === "/carousel" ? "gallery_guide" : "journal_guide",
+          content_id: destination.pathname.slice(9), source_path: path,
+        });
+        return;
+      }
+      if (destination.hostname === "www.toptik.co.il") trackStoreSelection(link, path);
     };
     document.addEventListener("click", onStoreClick, true);
     return () => document.removeEventListener("click", onStoreClick, true);
