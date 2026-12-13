@@ -8,6 +8,7 @@ import styles from "./CompactFilters.module.css";
 
 type CategoryNavProps = {
   items: CarouselItem[];
+  disabled?: boolean;
   active: CategoryKey;
   activeSeries: string;
   brandLabel?: string;
@@ -24,7 +25,7 @@ function positionPanel(element: HTMLDialogElement, button: HTMLButtonElement) {
   element.style.setProperty("--filter-height", String(window.innerHeight - top - 16) + "px");
 }
 
-export function CategoryNav({ active, items, activeSeries, brandLabel, onApply }: CategoryNavProps) {
+export function CategoryNav({ active, items, activeSeries, brandLabel, onApply, disabled = false }: CategoryNavProps) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -71,12 +72,12 @@ export function CategoryNav({ active, items, activeSeries, brandLabel, onApply }
   return (
     <section className={styles.root} dir="rtl" aria-label="בחירת סדרה וסוג מוצר">
       <div className={styles.triggers}>
-        <button type="button" className={styles.trigger} aria-haspopup="dialog" aria-expanded={panel === "series"}
+        <button disabled={disabled} type="button" className={styles.trigger} aria-haspopup="dialog" aria-expanded={panel === "series"}
           aria-label={seriesTitle} aria-controls={id} onClick={event => openPanel("series", event.currentTarget)}>
           <span className={styles.triggerLabel}>בחירת סדרה{brandLabel && <bdi className={styles.brandLabel}>{brandLabel}</bdi>}</span>
           <span aria-hidden="true">⌄</span>
         </button>
-        <button type="button" className={styles.trigger} aria-haspopup="dialog" aria-expanded={panel === "category"}
+        <button disabled={disabled} type="button" className={styles.trigger} aria-haspopup="dialog" aria-expanded={panel === "category"}
           aria-controls={id} onClick={event => openPanel("category", event.currentTarget)}>
           סוג מוצר <span aria-hidden="true">⌄</span>
         </button>
@@ -86,7 +87,7 @@ export function CategoryNav({ active, items, activeSeries, brandLabel, onApply }
           <span>הבחירות שלך:</span>
           {seriesLabel && <span>סדרה: <bdi>{seriesLabel}</bdi></span>}
           {active !== "all" && <span>סוג מוצר: {categoryLabel}</span>}
-          <button type="button" onClick={() => onApply("all", "all")}>הצגת הכול</button>
+          <button disabled={disabled} type="button" onClick={() => onApply("all", "all")}>הצגת הכול</button>
         </div>
       )}
       <dialog ref={dialog} id={id} className={styles.dialog} aria-labelledby={id + "-title"}

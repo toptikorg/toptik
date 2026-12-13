@@ -33,10 +33,13 @@ import {
 } from "@/lib/carousel/categories";
 import { CAROUSEL_VISIBLE_HEADING } from "@/lib/seo/site";
 import { orderedPublicItems } from "@/lib/carousel/ordered-items";
+import type { GalleryBrand } from "@/lib/carousel/brands";
 
 export default function CarouselPageClient() {
   const [payload, setPayload] = useState<CarouselPayload>(fallbackCarouselPayload);
   const [isLoading, setIsLoading] = useState(true);
+  const [firstPage, setFirstPage] = useState<{ brands: GalleryBrand[]; total: number; selection: { brand: string; series: string; category: CategoryKey } } | null>(null);
+  const [catalogFailed, setCatalogFailed] = useState(false);
   const [selectedItem, setSelectedItem] = useState<CarouselItem | null>(null);
   const [techSpecsItem, setTechSpecsItem] = useState<CarouselItem | null>(null);
   const hasProductDialog = Boolean(selectedItem || techSpecsItem);
@@ -131,22 +134,48 @@ export default function CarouselPageClient() {
 
   useEffect(() => {
     const controller = new AbortController();
+    let hasFirstPage = false;
+    let completeReadFinished = false;
+    const first = async () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const query = new URLSearchParams();
+        for (const key of ["brand", "category", "series"]) {
+          const value = params.get(key);
+          if (value) query.set(key, value);
+        }
+        const url = "/api/carousel/first-page" + (query.size ? `?${query}` : "");
+        const response = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(3000)]) });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (controller.signal.aborted || completeReadFinished || !Array.isArray(data.items) || data.items.length === 0 || data.items.length > 12 ||
+            !data.settings || !Array.isArray(data.brands) || !data.selection || !Number.isInteger(data.total)) return;
+        setPayload(data);
+        hasFirstPage = true;
+        setFirstPage({ brands: data.brands, total: data.total, selection: data.selection });
+        setIsLoading(false);
+      } catch { /* The original complete read remains the fallback. */ }
+    };
+    void first();
     fetch("/api/carousel", { signal: controller.signal })
       .then(async (res) => {
         if (!res.ok) throw new Error("Failed to fetch carousel payload");
         return res.json();
       })
       .then((data: CarouselPayload) => {
+        if (controller.signal.aborted) return;
         if (!data || !Array.isArray(data.items) || !data.settings) {
           throw new Error("Invalid carousel payload");
         }
+        completeReadFinished = true;
         setPayload(data);
-
+        setFirstPage(null);
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
         console.warn("Carousel unavailable", error);
-        setPayload(fallbackCarouselPayload);
+        if (!hasFirstPage) setPayload(fallbackCarouselPayload);
+        setCatalogFailed(true);
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false);
@@ -159,7 +188,7 @@ export default function CarouselPageClient() {
 
   const activeItems = useMemo(() => orderedPublicItems(payload.items), [payload.items]);
 
-  const brands = useMemo(() => availableBrands(activeItems), [activeItems]);
+  const brands = useMemo(() => firstPage?.brands ?? availableBrands(activeItems), [activeItems, firstPage]);
   const galleryUnavailable = isUnavailableCarouselPayload(payload);
   const activeBrand = parseBrandParam(requestedBrand, brands);
   const brandLabel = brands.find(brand => brand.key === activeBrand)?.label ?? "כל המותגים";
@@ -209,6 +238,8 @@ export default function CarouselPageClient() {
   const activeSeries = series.some(entry => entry.key === requestedSeries) ? requestedSeries : "all";
   const seriesItems = useMemo(() => filterBySeries(brandItems, activeSeries), [brandItems, activeSeries]);
   const visibleItems = useMemo(() => filterByCategory(seriesItems, activeCategory), [seriesItems, activeCategory]);
+  const firstPageMatches = !firstPage || (firstPage.selection.brand === activeBrand &&
+    firstPage.selection.category === activeCategory && firstPage.selection.series === requestedSeries);
 
   return (
     <main className="carousel-page" id="main-content" data-mobile-store-page="carousel">
@@ -255,7 +286,7 @@ export default function CarouselPageClient() {
             brands={brands}
             value={activeBrand}
             onChange={onChangeBrand}
-            disabled={isLoading || galleryUnavailable}
+            disabled={isLoading || galleryUnavailable || Boolean(firstPage)}
           />
           <h1 className="collection-title">{CAROUSEL_VISIBLE_HEADING}</h1>
         </div>
@@ -279,7 +310,7 @@ export default function CarouselPageClient() {
         </a>
       </p>
 
-      {isLoading ? (
+      {isLoading || !firstPageMatches ? (
         <div className="carousel-loading" role="status" aria-live="polite"><h2>טוענים את המוצרים…</h2><p>אפשר להמתין כאן. הגלריה תופיע כשהטעינה תסתיים.</p></div>
       ) : galleryUnavailable ? (
         <div id="carousel-brand-results" className="carousel-loading carousel-brand-empty" role="status" dir="rtl">
@@ -289,15 +320,18 @@ export default function CarouselPageClient() {
       ) : (
         <div className="carousel-page-body" dir="rtl">
           <CategoryNav key={activeBrand} items={brandItems} active={activeCategory}
+            disabled={Boolean(firstPage)}
             brandLabel={activeBrand === "all" ? undefined : brandLabel}
             activeSeries={activeSeries} onApply={onApplyFilters} />
           <div id="carousel-brand-results" className="carousel-brand-results">
             <p className="carousel-brand-status" role="status">
-              {brandLabel}: {visibleItems.length} מוצרים בקטלוג בסינון הנבחר
+              {brandLabel}: {firstPage?.total ?? visibleItems.length} מוצרים בקטלוג בסינון הנבחר
             </p>
             {visibleItems.length > 0 ? (
               <CarouselGrid
                 items={visibleItems}
+                pending={Boolean(firstPage)}
+                totalCount={firstPage?.total}
                 brandLabel={brandLabel}
                 category={activeCategory}
                 onOpenItem={onOpenItem}
@@ -317,6 +351,8 @@ export default function CarouselPageClient() {
               </div>
             )}
           </div>
+          {firstPage && <p role="status">{catalogFailed ? "טעינת יתר המוצרים לא הושלמה." : "טוענים את יתר המוצרים…"}
+            {catalogFailed && <button type="button" onClick={() => window.location.reload()}>ניסיון נוסף</button>}</p>}
         </div>
       )}
 

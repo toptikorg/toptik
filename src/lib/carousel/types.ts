@@ -57,6 +57,8 @@ export interface CarouselItem {
   sizes?: string[] | null;
   availableColors?: string[] | null;
   angles: CarouselAngle[];
+  /** Selection-only server projection; never an image candidate. */
+  angleCount?: number;
   techSpecs?: CachedTechSpecs | null;
   /** Plain public overlay kept separate until lazy manufacturer details finish loading. */
   typedSpecsOverlay?: { specs: CachedTechSpecs["specs"]; replacedLabels: string[]; replacementPairs: string[] };

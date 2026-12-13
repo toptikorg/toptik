@@ -25,6 +25,8 @@ type CarouselGridProps = {
   brandLabel: string;
   category: CategoryKey;
   items: CarouselItem[];
+  pending?: boolean;
+  totalCount?: number;
   /** Deprecated and ignored: the gallery no longer moves by itself. Kept so callers still compile. */
   autoplayMs?: number;
   /** Preview-only choice of control placement: "side" (arrows on the card sides) or "bar" (bottom control bar). */
@@ -257,7 +259,7 @@ export function CatalogCard({
   );
 }
 
-export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTechSpecs, onNavigateToItem }: CarouselGridProps) {
+export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTechSpecs, onNavigateToItem, pending = false, totalCount }: CarouselGridProps) {
   // Desktop shows 4 cards per slide (2×2); mobile shows 2 (stacked). Default to
   // the desktop count for SSR, then adjust on mount + on viewport changes.
   const [perPage, setPerPage] = useState(4);
@@ -288,13 +290,13 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
     syncSlideInteraction(swiper.el, swiper.activeIndex, moving);
     setIsTransitioning(moving);
   };
-  const total = visibleItems.length;
+  const total = totalCount ?? visibleItems.length;
   const first = Math.min(total, activeIndex * perPage + 1);
   const last = Math.min(total, (activeIndex + 1) * perPage);
   const status = statusLine({ brandLabel, category, first, last, total });
   const progressPct = pages.length > 0 ? Math.round((Math.min(activeIndex + 1, pages.length) / pages.length) * 100) : 0;
-  const prevDisabled = isBeginning;
-  const nextDisabled = isEnd;
+  const prevDisabled = pending || isBeginning;
+  const nextDisabled = pending || isEnd;
 
   return (
     <section

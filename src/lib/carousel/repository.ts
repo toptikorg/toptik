@@ -38,6 +38,7 @@ type ItemRow = {
   available_colors?: string[] | null;
   tech_specs?: import("./types").CachedTechSpecs | null;
   colors?: import("./types").CarouselColor[] | null;
+  carousel_item_angles?: Array<{ count: number }>;
 };
 
 type AngleRow = {
@@ -49,10 +50,13 @@ type AngleRow = {
   image_alt?: string | null;
 };
 
-type GetCarouselPayloadOptions = {
+export type GetCarouselPayloadOptions = {
   includeInactive?: boolean;
   /** Only authenticated admin routes may request stored copy and rich HTML. */
   rawAdmin?: boolean;
+  /** Fresh identity/filter projection, without downloading every image angle. */
+  selectionOnly?: boolean;
+  itemIds?: string[];
 };
 
 export async function getCarouselPayload(
@@ -64,15 +68,19 @@ export async function getCarouselPayload(
   }
 
   const supabase = createSupabaseServerClient();
+  if (options.rawAdmin && (options.selectionOnly || options.itemIds)) throw new Error("INVALID_ADMIN_PROJECTION");
   const includeInactive = Boolean(options.includeInactive);
   let itemQuery = supabase
     .from("carousel_items")
-    .select("*")
+    .select<string, ItemRow>(options.selectionOnly
+      ? "id,title,catalog_number,cover_image_path,cover_image_alt,display_order,is_active,tech_specs,carousel_item_angles(count)"
+      : "*")
     .order("display_order", { ascending: true });
 
   if (!includeInactive) {
     itemQuery = itemQuery.eq("is_active", true);
   }
+  if (options.itemIds) itemQuery = itemQuery.in("id", options.itemIds);
 
   // Public RLS-visible angles are independent of the items query. Start them
   // together, then attach only to returned item IDs. Admin retains its exact
@@ -82,12 +90,16 @@ export async function getCarouselPayload(
     itemQuery,
     supabase.from("shopify_gallery_public_links")
       .select("catalog_key,product_handle,variant_id,is_published"),
-    options.rawAdmin ? Promise.resolve(null) : readCompletePages<AngleRow>((from, to) => supabase
+    options.rawAdmin || options.selectionOnly ? Promise.resolve(null) : readCompletePages<AngleRow>((from, to) => {
+      let query = supabase
       .from("carousel_item_angles")
-      .select("*", { count: "exact" })
+      .select("*", { count: "exact" });
+      if (options.itemIds) query = query.in("item_id", options.itemIds);
+      return query
       .order("angle_order", { ascending: true })
       .order("id", { ascending: true })
-      .range(from, to), 100_000, 1000).catch(() => null),
+      .range(from, to);
+    }, 100_000, 1000).catch(() => null),
   ]);
 
   // Never let a partial editable snapshot be saved as intentional removal.
@@ -127,7 +139,10 @@ export async function getCarouselPayload(
     };
   }
 
-  if (!options.rawAdmin && publicAngles === null) throw new Error("GALLERY_READ_INCOMPLETE");
+  if (!options.rawAdmin && !options.selectionOnly && publicAngles === null) throw new Error("GALLERY_READ_INCOMPLETE");
+  if (options.selectionOnly && itemRows.some((row: ItemRow) => !Number.isInteger(row.carousel_item_angles?.[0]?.count) || row.carousel_item_angles![0].count < 0)) {
+    throw new Error("GALLERY_READ_INCOMPLETE");
+  }
   const itemIds = itemRows.map((row: ItemRow) => row.id);
   // Supabase caps a response at 1,000 rows. Read every angle, including in the
   // editor: saving a truncated snapshot otherwise removes unreturned angles.
@@ -166,7 +181,7 @@ export async function getCarouselPayload(
     items: (itemRows as ItemRow[]).map((item) => ({
       id: item.id,
       title: item.title,
-      description: item.description,
+      description: item.description ?? null,
       descriptionHtml: item.description_html ?? null,
       seoTitle: item.seo_title ?? null,
       seoDescription: item.seo_description ?? null,
@@ -181,6 +196,7 @@ export async function getCarouselPayload(
       coverImageAlt: item.cover_image_alt ?? null,
       displayOrder: item.display_order,
       isActive: item.is_active,
+      ...(options.selectionOnly ? { angleCount: item.carousel_item_angles![0].count } : {}),
       color: item.color ?? null,
       dimensions: item.dimensions ?? null,
       weight: item.weight ?? null,

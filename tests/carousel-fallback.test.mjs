@@ -89,6 +89,55 @@ test('server refuses unavailable saves before parsing, client creation, or any D
   assert.equal(parses, 1, 'a legitimate manual zero-item catalog still reaches normal validation');
 });
 
+test('first-page selection reads exact angle counts without downloading every image; missing counts fail closed', async () => {
+  for (const count of [3, null, -1]) {
+    const calls = [];
+    const client = { from(table) {
+      calls.push(table);
+      if (table === 'carousel_item_angles') throw new Error('must not download all angles');
+      const data = table === 'carousel_settings' ? { autoplay_ms: 4500, transition_mode: 'curtain-fade' }
+        : table === 'shopify_gallery_public_links' ? []
+        : [{ id: 'row', title: 'Exact model', cover_image_path: 'same.jpg', display_order: 0, is_active: true,
+          carousel_item_angles: count === null ? undefined : [{ count }] }];
+      const chain = { select() { return chain; }, order() { return chain; }, eq() { return chain; },
+        maybeSingle() { return Promise.resolve({ data, error: null }); },
+        then(resolve, reject) { return Promise.resolve({ data, error: null }).then(resolve, reject); } };
+      return chain;
+    } };
+    const get = makeReader({ hasSupabasePublicEnv: () => true, fallbackCarouselPayload,
+      createSupabaseServerClient: () => client, applyReviewedCopy: item => item });
+    if (count === 3) {
+      const result = await get({ includeInactive: true, selectionOnly: true });
+      assert.equal(result.items[0].angleCount, 3);
+      assert.deepEqual(result.items[0].angles, []);
+      assert.equal(result.items[0].coverImagePath, 'same.jpg');
+    } else await assert.rejects(get({ selectionOnly: true }), /GALLERY_READ_INCOMPLETE/);
+    assert.ok(!calls.includes('carousel_item_angles'));
+  }
+});
+
+test('first-page hydration scopes item and complete angle reads to exact selected IDs', async () => {
+  const filters = [];
+  const client = { from(table) {
+    const data = table === 'carousel_settings' ? { autoplay_ms: 4500, transition_mode: 'curtain-fade' }
+      : table === 'shopify_gallery_public_links' ? []
+      : table === 'carousel_items' ? [{ id: 'chosen', title: 'Exact', cover_image_path: 'same.jpg', display_order: 0, is_active: true }]
+      : [{ id: 'angle', item_id: 'chosen', image_path: 'same.jpg', angle_key: 'front', angle_order: 0 }];
+    const result = { data, error: null, count: Array.isArray(data) ? data.length : null };
+    const chain = { select() { return chain; }, order() { return chain; }, eq() { return chain; }, range() { return chain; },
+      in(column, ids) { filters.push({ table, column, ids }); return chain; },
+      maybeSingle() { return Promise.resolve(result); }, then(resolve, reject) { return Promise.resolve(result).then(resolve, reject); } };
+    return chain;
+  } };
+  const get = makeReader({ hasSupabasePublicEnv: () => true, fallbackCarouselPayload,
+    createSupabaseServerClient: () => client, applyReviewedCopy: item => item });
+  const result = await get({ itemIds: ['chosen'] });
+  assert.equal(result.items[0].angles[0].imagePath, 'same.jpg');
+  assert.deepEqual(filters, [ { table: 'carousel_items', column: 'id', ids: ['chosen'] },
+    { table: 'carousel_item_angles', column: 'item_id', ids: ['chosen'] } ]);
+  await assert.rejects(get({ rawAdmin: true, selectionOnly: true }), /INVALID_ADMIN_PROJECTION/);
+});
+
 test('authorized admin GET returns 503 for unavailable data, not a saveable HTTP 200 catalog', async () => {
   const route = await read('src/app/api/admin/carousel/route.ts');
   const body = route.slice(route.indexOf('export async function GET'), route.indexOf('export async function PUT')).replace(/^export /gm, '');
@@ -134,8 +183,8 @@ test('admin initial/failed read cannot unlock the editor or send a replacement c
 test('public client distinguishes loading, temporary unavailable, and confirmed empty results', async () => {
   const client = await read('src/app/carousel/CarouselPageClient.tsx');
   assert.match(client, /const galleryUnavailable = isUnavailableCarouselPayload\(payload\)/);
-  assert.match(client, /isLoading \?[\s\S]*?: galleryUnavailable \?[\s\S]*?CAROUSEL_UNAVAILABLE_MESSAGE/);
-  assert.match(client, /disabled=\{isLoading \|\| galleryUnavailable\}/);
+  assert.match(client, /isLoading \|\| !firstPageMatches \?[\s\S]*?: galleryUnavailable \?[\s\S]*?CAROUSEL_UNAVAILABLE_MESSAGE/);
+  assert.match(client, /disabled=\{isLoading \|\| galleryUnavailable \|\| Boolean\(firstPage\)\}/);
   assert.match(client, /setPayload\(fallbackCarouselPayload\)/);
   assert.match(client, /אין כרגע מוצרים להצגה בגלריה/);
 });

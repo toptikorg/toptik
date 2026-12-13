@@ -54,7 +54,7 @@ export default async function CarouselPage() {
 
   return (
     <>
-      <link rel="preload" href="/api/carousel" as="fetch" crossOrigin="anonymous" />
+      <link rel="preload" href="/api/carousel/first-page" as="fetch" crossOrigin="anonymous" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(carouselStructuredData()) }}
