@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { KnirpsFit } from "@/lib/editorial/KnirpsFit";
 import products from "@/lib/editorial/knirps-products.json";
 import stories from "@/lib/editorial/knirps-stories.json";
 import styles from "@/components/editorial/Journal.module.css";
@@ -25,7 +26,8 @@ export default function KnirpsPage() {
       <h1>מטריות Knirps ליום בעיר</h1>
       <p>לדרך לעבודה, ליום בעיר ולתיק שמלווה אותך. כאן אפשר להשוות מנגנוני פתיחה, לראות את המטרייה פתוחה וסגורה ולבחור דגם וצבע. המחיר, המפרט והזמינות העדכניים מופיעים בחנות.</p>
     </header>
-    <section aria-labelledby="knirps-video"><h2 id="knirps-video" className={local.heading}>מטרייה ליום גשום בעיר</h2><p>צפו במטריית Knirps US.050 האדומה ובתמונות שלה פתוחה וסגורה.</p><Link href="/videos/knirps-umbrella-in-the-city" className={styles.cardLink}>לצפייה בסרטון ולפרטי המטרייה</Link></section>
+    <KnirpsFit gallery />
+    <Link href="/videos/knirps-umbrella-in-the-city" className={styles.cardLink}>לצפייה בעמוד הסרטון</Link>
     <section aria-labelledby="knirps-guides">
       <h2 id="knirps-guides" className={local.heading}>לפני שבוחרים מטרייה</h2>
       <div className={styles.archiveGrid}>{stories.map(story => <article className={styles.archiveCard} key={story.slug}>
