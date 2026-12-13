@@ -1,4 +1,5 @@
 import { ReaderGuideIndex } from "@/lib/editorial/reader-guides";
+import { SamsoniteFilms } from "@/lib/editorial/SamsoniteFilms";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -55,6 +56,7 @@ export default function CarouselPage() {
       />
       <CarouselPageClient />
       <GalleryContentSections />
+      <SamsoniteFilms />
       <ReaderGuideIndex section="gallery" />
       <nav dir="rtl" aria-labelledby="choose-by-use" style={{ textAlign: "right", background: "#f5f2ed", color: "#252220", padding: "24px max(5%, 18px)", lineHeight: 1.9 }}>
         <h2 id="choose-by-use">איך משווים בין מזוודות, טרולי ותיקי גב בגלריה?</h2>
