@@ -21,10 +21,9 @@ import { carouselStructuredData, jsonLdString } from "@/lib/seo/structured-data"
 // every five minutes so the crawlable list follows catalog changes.
 export const revalidate = 300;
 
-// Keep the owner's gallery indexing hold explicit instead of inheriting the
-// public root's index directive. Links remain crawlable during the hold.
+// Tal explicitly reopened gallery indexing on 2026-12-13.
 export const metadata: Metadata = {
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   title: CAROUSEL_TITLE,
   description: CAROUSEL_DESCRIPTION,
   alternates: { canonical: CAROUSEL_PATH },

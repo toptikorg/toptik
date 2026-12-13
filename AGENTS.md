@@ -24,7 +24,7 @@ Workflow for any code change:
 4. **Acceptance.** On the Preview, repeat the exact user action for every requested item (desktop and mobile width) and record expected vs actual, URL, commit and evidence.
 5. **Production.** Merge to `master` only after the owner explicitly approves that specific release. Completion then needs three separate proofs: the exact commit on `master`, the Vercel Production deployment Ready, and the public domain serving the change after a fresh load — followed by the same acceptance check on the live site.
 
-Keep the gallery `noindex, follow` hold: do not remove it, submit a sitemap or request indexing without the owner's explicit approval.
+Tal explicitly reopened public gallery indexing on 2026-12-13. Keep `/carousel` `index, follow`. Other safety, synchronization and release holds remain in force. Sitemap submissions and indexing requests still require matching owner authorization.
 <!-- END:deployment-workflow -->
 
 <!-- BEGIN:figma-export-rules -->
