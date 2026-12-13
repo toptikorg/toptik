@@ -17,7 +17,7 @@ import {
   fallbackCarouselPayload,
   isUnavailableCarouselPayload,
 } from "@/lib/carousel/fallback-data";
-import { buildModelSiblingSwatches, resolveItemSwatches } from "@/lib/carousel/colors";
+import { buildModelSiblingSwatches, resolveItemSwatches, type ResolvedSwatch } from "@/lib/carousel/colors";
 import { availableSeries, filterBySeries } from "@/lib/carousel/series";
 import {
   availableBrands,
@@ -38,7 +38,7 @@ import type { GalleryBrand } from "@/lib/carousel/brands";
 export default function CarouselPageClient() {
   const [payload, setPayload] = useState<CarouselPayload>(fallbackCarouselPayload);
   const [isLoading, setIsLoading] = useState(true);
-  const [firstPage, setFirstPage] = useState<{ brands: GalleryBrand[]; total: number; selection: { brand: string; series: string; category: CategoryKey } } | null>(null);
+  const [firstPage, setFirstPage] = useState<{ brands: GalleryBrand[]; total: number; swatches: Record<string, ResolvedSwatch[]>; selection: { brand: string; series: string; category: CategoryKey } } | null>(null);
   const [catalogFailed, setCatalogFailed] = useState(false);
   const [selectedItem, setSelectedItem] = useState<CarouselItem | null>(null);
   const [techSpecsItem, setTechSpecsItem] = useState<CarouselItem | null>(null);
@@ -106,7 +106,7 @@ export default function CarouselPageClient() {
   }, []);
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || firstPage) return;
     const key = `carousel-scroll:${window.location.search}`;
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (nav?.type === "back_forward") {
@@ -117,7 +117,7 @@ export default function CarouselPageClient() {
         }
       } catch { /* private mode */ }
     }
-  }, [isLoading]);
+  }, [isLoading, firstPage]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -149,10 +149,10 @@ export default function CarouselPageClient() {
         if (!response.ok) return;
         const data = await response.json();
         if (controller.signal.aborted || completeReadFinished || !Array.isArray(data.items) || data.items.length === 0 || data.items.length > 12 ||
-            !data.settings || !Array.isArray(data.brands) || !data.selection || !Number.isInteger(data.total)) return;
+            !data.settings || !Array.isArray(data.brands) || !data.selection || !data.swatches || !Number.isInteger(data.total)) return;
         setPayload(data);
         hasFirstPage = true;
-        setFirstPage({ brands: data.brands, total: data.total, selection: data.selection });
+        setFirstPage({ brands: data.brands, total: data.total, selection: data.selection, swatches: data.swatches });
         setIsLoading(false);
       } catch { /* The original complete read remains the fallback. */ }
     };
@@ -332,6 +332,8 @@ export default function CarouselPageClient() {
                 items={visibleItems}
                 pending={Boolean(firstPage)}
                 totalCount={firstPage?.total}
+                selectionKey={JSON.stringify([activeBrand, activeSeries, activeCategory])}
+                initialSwatches={firstPage?.swatches}
                 brandLabel={brandLabel}
                 category={activeCategory}
                 onOpenItem={onOpenItem}

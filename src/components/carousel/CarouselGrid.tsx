@@ -13,6 +13,7 @@ import { descriptionWithoutCatalogNumber } from "@/lib/carousel/description";
 import { productCardSummary } from "@/lib/carousel/card-summary";
 import { productImageIdentity } from "@/lib/carousel/product-image";
 import { statusLine } from "@/lib/carousel/selection-summary";
+import { carouselRenderKey } from "@/lib/carousel/render-key";
 import { syncSlideInteraction } from "@/lib/carousel/slide-interaction";
 import type { CategoryKey } from "@/lib/carousel/categories";
 import { ReliableProductImage, type ProductImageState } from "./ReliableProductImage";
@@ -27,6 +28,8 @@ type CarouselGridProps = {
   items: CarouselItem[];
   pending?: boolean;
   totalCount?: number;
+  selectionKey?: string;
+  initialSwatches?: Record<string, ResolvedSwatch[]>;
   /** Deprecated and ignored: the gallery no longer moves by itself. Kept so callers still compile. */
   autoplayMs?: number;
   /** Preview-only choice of control placement: "side" (arrows on the card sides) or "bar" (bottom control bar). */
@@ -98,6 +101,7 @@ export function CatalogCard({
   onImageReady,
   interactive = true,
   priority = false,
+  controlsDisabled = false,
 }: {
   item: CarouselItem;
   swatches: ResolvedSwatch[];
@@ -108,6 +112,7 @@ export function CatalogCard({
    *  overlays or dialogs of any kind (nothing an extension could block). */
   interactive?: boolean;
   priority?: boolean;
+  controlsDisabled?: boolean;
   onImageUnavailable: (identity: string) => void;
   onImageReady: () => void;
 }) {
@@ -129,14 +134,16 @@ export function CatalogCard({
             <button
               key={swatch.key}
               type="button"
+              disabled={controlsDisabled}
+              tabIndex={controlsDisabled ? -1 : undefined}
               className={`catalog-card-color-dot${!swatch.hex ? " is-color-name" : ""}${swatch.isCurrent ? " is-current" : ""}${actionable ? " is-actionable" : ""}`}
               style={colorSwatchStyle(swatch)}
               title={swatch.name}
               aria-label={swatch.name}
               aria-current={swatch.isCurrent || undefined}
-              onMouseEnter={() => warmCardImage(swatch.imagePath)}
-              onFocus={() => warmCardImage(swatch.imagePath)}
-              onTouchStart={() => warmCardImage(swatch.imagePath)}
+              onMouseEnter={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath); }}
+              onFocus={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath); }}
+              onTouchStart={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath); }}
               onClick={(e) => {
                 e.stopPropagation();
                 // Each swatch IS its own product — navigate to it (unless
@@ -190,6 +197,8 @@ export function CatalogCard({
           {interactive && (item.sourceUrl || (item.techSpecs?.specs?.length ?? 0) > 0) && (
             <button
               className="catalog-card-tech-btn"
+              disabled={controlsDisabled}
+              tabIndex={controlsDisabled ? -1 : undefined}
               onClick={(e) => {
                 e.stopPropagation();
                 onOpenTechSpecs(item, e.currentTarget);
@@ -204,14 +213,16 @@ export function CatalogCard({
       <div className="catalog-card-visual">
         <div
           className="catalog-card-image-wrap"
-          onMouseEnter={() => { preloadAngleImages(item); preloadCardSwatches(swatches); }}
-          onFocus={() => { preloadAngleImages(item); preloadCardSwatches(swatches); }}
-          onTouchStart={() => { preloadAngleImages(item); preloadCardSwatches(swatches); }}
-          onClick={interactive ? (event) => onOpenItem(item, event.currentTarget) : undefined}
+          onMouseEnter={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches); } }}
+          onFocus={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches); } }}
+          onTouchStart={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches); } }}
+          onClick={interactive && !controlsDisabled ? (event) => onOpenItem(item, event.currentTarget) : undefined}
           role={interactive ? "button" : undefined}
-          tabIndex={interactive ? 0 : undefined}
+          tabIndex={interactive ? (controlsDisabled ? -1 : 0) : undefined}
+          aria-disabled={controlsDisabled || undefined}
           aria-label={interactive ? `פתח זוויות מוצר ${item.title}` : undefined}
           onKeyDown={interactive ? (event) => {
+            if (controlsDisabled) return;
             if (event.target !== event.currentTarget) return;
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
@@ -235,11 +246,13 @@ export function CatalogCard({
           {/* top: view angles */}
           {interactive && <button
             className="catalog-card-cta catalog-card-cta--icon"
+            disabled={controlsDisabled}
+            tabIndex={controlsDisabled ? -1 : undefined}
             onMouseEnter={(e) => {
               e.stopPropagation();
-              preloadAngleImages(item);
+              if (!controlsDisabled) preloadAngleImages(item);
             }}
-            onFocus={() => preloadAngleImages(item)}
+            onFocus={() => { if (!controlsDisabled) preloadAngleImages(item); }}
             onTouchStart={(e) => e.stopPropagation()}
             onClick={(e) => {
               e.stopPropagation();
@@ -259,7 +272,7 @@ export function CatalogCard({
   );
 }
 
-export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTechSpecs, onNavigateToItem, pending = false, totalCount }: CarouselGridProps) {
+export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTechSpecs, onNavigateToItem, pending = false, totalCount, selectionKey, initialSwatches }: CarouselGridProps) {
   // Desktop shows 4 cards per slide (2×2); mobile shows 2 (stacked). Default to
   // the desktop count for SSR, then adjust on mount + on viewport changes.
   const [perPage, setPerPage] = useState(4);
@@ -277,7 +290,10 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
     [items, unavailableImages],
   );
   const pages = useMemo(() => chunkItems(visibleItems, perPage), [visibleItems, perPage]);
-  const swiperKey = useMemo(() => `${perPage}:${visibleItems.map((item) => item.id).join("|")}`, [visibleItems, perPage]);
+  // Expanding a first page is not a new selection: do not remount its images.
+  // Other consumers keep their original behavior; filters/media failures reset.
+  const swiperKey = useMemo(() => carouselRenderKey(perPage, visibleItems, selectionKey, unavailableImages.size),
+    [visibleItems, perPage, selectionKey, unavailableImages.size]);
   const modelSiblings = useMemo(() => buildModelSiblingSwatches(visibleItems), [visibleItems]);
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);
@@ -388,11 +404,11 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
             >
               {page.map((item) => (
                 <CatalogCard
-                  interactive={!pending}
+                  controlsDisabled={pending}
                   priority={item.id === visibleItems[0]?.id}
                   key={productImageIdentity(item)}
                   item={item}
-                  swatches={resolveItemSwatches(modelSiblings.get(item.id))}
+                  swatches={initialSwatches?.[item.id] ?? resolveItemSwatches(modelSiblings.get(item.id))}
                   onOpenItem={onOpenItem}
                   onOpenTechSpecs={onOpenTechSpecs}
                   onNavigate={onNavigateToItem}

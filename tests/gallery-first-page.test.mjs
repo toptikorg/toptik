@@ -22,6 +22,8 @@ function url(name) {
 }
 const { selectFirstGalleryPage, firstPageCard } = await import(url('first-page-selection'));
 const { orderedPublicItems } = await import(url('ordered-items'));
+const { productImageIdentity } = await import(url('product-image'));
+const { carouselRenderKey } = await import(url('render-key'));
 const row = (n, brand = 'Mandarina Duck') => ({ id: String(n), title: 'Product ' + n,
   catalogNumber: 'TEST' + n, description: 'same exact product', coverImagePath: 'https://example.com/' + n + '.jpg',
   displayOrder: n, isActive: true, angles: [],
@@ -62,9 +64,25 @@ test('public card contains exact image data but no price, stock, rich HTML or an
   source.angles = [{ id: '1', itemId: '1', imagePath: source.coverImagePath, angleKey: 'front', angleOrder: 0 }];
   const current = { ...source, price: 999, inventory: 100, available: true, descriptionHtml: '<private>', angleCount: 12 };
   const projected = firstPageCard(current);
-  assert.deepEqual(projected.angles, []);
+  assert.deepEqual(projected.angles, source.angles);
+  assert.equal(productImageIdentity(projected), productImageIdentity(source));
   assert.equal(projected.coverImagePath, source.coverImagePath);
   for (const key of ['price', 'inventory', 'available', 'descriptionHtml', 'angleCount']) assert.ok(!(key in projected), key);
+});
+
+test('partial-to-full expansion keeps the Swiper and card identities; a real selection or media failure resets', () => {
+  const first = Array.from({ length: 12 }, (_, i) => row(i));
+  const full = Array.from({ length: 30 }, (_, i) => row(i));
+  const selection = JSON.stringify(['mandarina-duck', 'all', 'all']);
+  assert.equal(carouselRenderKey(4, first, selection), carouselRenderKey(4, full, selection));
+  assert.notEqual(carouselRenderKey(4, first, selection), carouselRenderKey(4, full, 'other'));
+  assert.notEqual(carouselRenderKey(4, first, selection), carouselRenderKey(4, full, selection, 1));
+  assert.notEqual(carouselRenderKey(4, first, selection), carouselRenderKey(2, full, selection));
+  assert.notEqual(carouselRenderKey(4, first), carouselRenderKey(4, full), 'other consumers keep their existing behavior');
+  for (const item of first) {
+    item.angles = [{ imagePath: item.coverImagePath + '?angle=1', angleOrder: 1 }, { imagePath: item.coverImagePath + '?angle=2', angleOrder: 2 }];
+    assert.equal(productImageIdentity(firstPageCard(item)), productImageIdentity(item));
+  }
 });
 
 test('minimal cards retain verified new-brand identity after projection and client ordering', () => {
