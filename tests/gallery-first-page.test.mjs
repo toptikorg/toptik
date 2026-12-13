@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 const read = p => readFileSync(new URL('../src/lib/carousel/' + p, import.meta.url), 'utf8');
+test('first-page read is colocated with the existing public catalog; held sync configuration is untouched', () => {
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.deepEqual(config.functions['src/app/api/carousel/first-page/route.ts'],
+    config.functions['src/app/api/carousel/route.ts']);
+  assert.deepEqual(config.functions['src/app/api/carousel/route.ts'].regions, ['syd1']);
+});
 const modules = new Map();
 function url(name) {
   if (modules.has(name)) return modules.get(name);
