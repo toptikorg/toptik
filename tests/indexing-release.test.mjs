@@ -61,12 +61,14 @@ test("sitemap includes only the public root, gallery, journal, and publishable a
   assert.match(articles, /!article\.releaseBlocker && !THIN_CONTENT_REDIRECT_SLUGS\.has\(article\.slug\)/);
 });
 
-test("only admin surfaces retain noindex metadata", async () => {
+test("private surfaces remain nofollow while the gallery retains its explicit noindex follow hold", async () => {
   const panelLayout = await read("src/app/(panel)/layout.tsx");
   assert.match(panelLayout, /robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
   const adminLayout = await read("src/app/admin/layout.tsx");
   assert.match(adminLayout, /robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
-  for (const path of ["src/app/page.tsx", "src/app/carousel/page.tsx", "src/app/journal/page.tsx", "src/app/journal/[slug]/page.tsx"]) {
+  const gallery = await read("src/app/carousel/page.tsx");
+  assert.match(gallery, /robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/);
+  for (const path of ["src/app/page.tsx", "src/app/journal/page.tsx", "src/app/journal/[slug]/page.tsx"]) {
     const source = await read(path);
     assert.doesNotMatch(source, /index\s*:\s*false/, `${path} must not suppress public indexing`);
   }
