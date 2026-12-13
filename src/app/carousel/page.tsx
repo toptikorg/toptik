@@ -21,9 +21,10 @@ import { carouselStructuredData, jsonLdString } from "@/lib/seo/structured-data"
 // every five minutes so the crawlable list follows catalog changes.
 export const revalidate = 300;
 
-// Public indexing directives are inherited from the root layout. Admin and API
-// paths receive separate noindex headers in next.config.ts.
+// Keep the owner's gallery indexing hold explicit instead of inheriting the
+// public root's index directive. Links remain crawlable during the hold.
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: CAROUSEL_TITLE,
   description: CAROUSEL_DESCRIPTION,
   alternates: { canonical: CAROUSEL_PATH },
