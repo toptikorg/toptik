@@ -20,12 +20,13 @@ type Props = {
   className: string;
   onStateChange?: (state: ProductImageState) => void;
   onResolved?: (originalSrc: string) => void;
+  priority?: boolean;
 };
 
 type Frame = ProductImageCandidate & { owner: string };
 
 export function ReliableProductImage({
-  item, preferredSrc, width, className, onStateChange, onResolved,
+  item, preferredSrc, width, className, onStateChange, onResolved, priority = false,
 }: Props) {
   const owner = productImageIdentity(item);
   const [frame, setFrame] = useState<Frame | null>(null);
@@ -77,6 +78,7 @@ export function ReliableProductImage({
       height={width}
       decoding="async"
       loading="eager"
+      fetchPriority={priority ? "high" : "auto"}
       className={className}
       style={{ visibility: visibleFrame ? undefined : "hidden" }}
       aria-hidden={!visibleFrame || undefined}

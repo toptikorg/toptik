@@ -16,6 +16,7 @@ export function ReaderGuideIndex({ section }: { section: "journal" | "gallery" }
       {data.stories.filter(s => s.section === section).map(s =>
         <li key={s.slug}><Link prefetch={false} style={{display:"block",paddingBlock:10,textDecoration:"underline",textUnderlineOffset:4}} href={"/journal/"+s.slug}>{s.title}</Link></li>)}
     </ul>
+    <p><Link href="/knirps">מטריות Knirps, השוואת דגמים ובחירת מנגנון פתיחה</Link></p>
     <Link style={{textDecoration:"underline"}} href={gallery ? "/journal#reader-guides" : "/carousel#reader-guides"}>{gallery ? "למדריכי האריזה והנסיעה במגזין" : "להשוואות לפי תמונות ומידות בגלריה"}</Link>
   </nav>;
 }

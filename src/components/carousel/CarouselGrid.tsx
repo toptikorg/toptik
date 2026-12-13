@@ -95,6 +95,7 @@ export function CatalogCard({
   onImageUnavailable,
   onImageReady,
   interactive = true,
+  priority = false,
 }: {
   item: CarouselItem;
   swatches: ResolvedSwatch[];
@@ -104,6 +105,7 @@ export function CatalogCard({
   /** false = editorial embed: keep the image, details and store button, but no
    *  overlays or dialogs of any kind (nothing an extension could block). */
   interactive?: boolean;
+  priority?: boolean;
   onImageUnavailable: (identity: string) => void;
   onImageReady: () => void;
 }) {
@@ -216,6 +218,7 @@ export function CatalogCard({
           } : undefined}
         >
           <ReliableProductImage
+            priority={priority}
             item={item}
             preferredSrc={displayed}
             width={CARD_IMG_WIDTH}
@@ -383,6 +386,7 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
             >
               {page.map((item) => (
                 <CatalogCard
+                  priority={item.id === visibleItems[0]?.id}
                   key={productImageIdentity(item)}
                   item={item}
                   swatches={resolveItemSwatches(modelSiblings.get(item.id))}

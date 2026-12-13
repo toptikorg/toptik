@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CarouselPageClient from "./CarouselPageClient";
+import { preload } from "react-dom";
+import { getFirstGalleryImageHint } from "@/lib/carousel/first-image-hint";
 import { GalleryContentSections } from "@/components/carousel/GalleryContentSections";
 import { CarouselStoreIndex } from "@/components/carousel/CarouselStoreIndex";
 import { Suspense } from "react";
@@ -42,10 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CarouselPage() {
+export default async function CarouselPage() {
   if (!isCarouselEnabled()) {
     redirect("/");
   }
+
+  const firstImage = await getFirstGalleryImageHint();
+  if (firstImage) preload(firstImage, { as: "image", fetchPriority: "high" });
 
   return (
     <>

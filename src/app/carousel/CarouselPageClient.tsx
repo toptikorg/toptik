@@ -23,7 +23,6 @@ import {
   availableBrands,
   filterByBrand,
   parseBrandParam,
-  publicCollectionItems,
   urlWithBrand,
 } from "@/lib/carousel/brands";
 import {
@@ -33,6 +32,7 @@ import {
   parseCategoryParam,
 } from "@/lib/carousel/categories";
 import { CAROUSEL_VISIBLE_HEADING } from "@/lib/seo/site";
+import { orderedPublicItems } from "@/lib/carousel/ordered-items";
 
 export default function CarouselPageClient() {
   const [payload, setPayload] = useState<CarouselPayload>(fallbackCarouselPayload);
@@ -157,37 +157,7 @@ export default function CarouselPageClient() {
 
   const modelSiblings = useMemo(() => buildModelSiblingSwatches(payload.items.filter(i => i.isActive)), [payload.items]);
 
-  const activeItems = useMemo(() => {
-    const deduped = new Map<string, CarouselItem>();
-    payload.items
-      .filter((item) => item.isActive)
-      .sort(
-        (a, b) =>
-          a.displayOrder - b.displayOrder ||
-          (a.catalogNumber ?? "").localeCompare(b.catalogNumber ?? "") ||
-          a.title.localeCompare(b.title),
-      )
-      .forEach((item) => {
-        const catalogKey = item.catalogNumber?.trim().toLowerCase();
-        const signature =
-          catalogKey && catalogKey.length > 0
-            ? `catalog:${catalogKey}`
-            : `${item.title.trim().toLowerCase()}|${item.coverImagePath.trim().toLowerCase()}`;
-        const current = deduped.get(signature);
-        if (!current) {
-          deduped.set(signature, item);
-          return;
-        }
-
-        // Prefer the richer record so imported multi-angle products win over stale single-angle duplicates.
-        const currentAngleCount = current.angles.length;
-        const nextAngleCount = item.angles.length;
-        if (nextAngleCount > currentAngleCount) {
-          deduped.set(signature, item);
-        }
-      });
-    return publicCollectionItems([...deduped.values()]);
-  }, [payload.items]);
+  const activeItems = useMemo(() => orderedPublicItems(payload.items), [payload.items]);
 
   const brands = useMemo(() => availableBrands(activeItems), [activeItems]);
   const galleryUnavailable = isUnavailableCarouselPayload(payload);
