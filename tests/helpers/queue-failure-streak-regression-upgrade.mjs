@@ -24,4 +24,5 @@ export async function upgradeQueueRegressionFixture(db) {
  await db.exec(await migration('20261008_media_queue_failed_backoff.sql'));
  if(!(await db.query("select to_regprocedure('public.read_toptik_media_liveness(integer)') present")).rows[0].present)await db.exec(await migration('20261111121000_media_liveness_read.sql'));
  await db.exec(await migration('20261112055049_media_queue_failure_streak.sql'));
+ await db.exec(await migration('20261130074737_preserve_media_review_on_routine_sweep.sql'));
 }
