@@ -1,5 +1,6 @@
 import type { GalleryArticle } from "./gallery-articles";
 import Link from "next/link";
+import { KnirpsFit } from "./KnirpsFit";
 import stories from "./knirps-stories.json";
 import { EditorialProductLink } from "@/components/editorial/EditorialProductReference";
 
@@ -16,6 +17,7 @@ export const knirpsArticles: readonly GalleryArticle[] = stories.map(story => ({
   sourceUrls: story.sourceUrls,
   hero: story.hero,
   content: <>
+    {story.slug === "knirps-umbrella-for-daily-bag" && <KnirpsFit />}
     {story.sections.map(section => <section key={section.heading}>
       <h2>{section.heading}</h2>
       {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
