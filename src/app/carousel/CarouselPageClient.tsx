@@ -23,7 +23,6 @@ import {
   availableBrands,
   filterByBrand,
   parseBrandParam,
-  publicCollectionItems,
   urlWithBrand,
 } from "@/lib/carousel/brands";
 import {
@@ -33,10 +32,14 @@ import {
   parseCategoryParam,
 } from "@/lib/carousel/categories";
 import { CAROUSEL_VISIBLE_HEADING } from "@/lib/seo/site";
+import { orderedPublicItems } from "@/lib/carousel/ordered-items";
 
-export default function CarouselPageClient() {
-  const [payload, setPayload] = useState<CarouselPayload>(fallbackCarouselPayload);
-  const [isLoading, setIsLoading] = useState(true);
+export default function CarouselPageClient({ initialPayload, initialFilters }: {
+  initialPayload?: CarouselPayload;
+  initialFilters?: { brand: string | null; category: string | null; series: string };
+}) {
+  const [payload, setPayload] = useState<CarouselPayload>(initialPayload ?? fallbackCarouselPayload);
+  const [isLoading, setIsLoading] = useState(!initialPayload);
   const [selectedItem, setSelectedItem] = useState<CarouselItem | null>(null);
   const [techSpecsItem, setTechSpecsItem] = useState<CarouselItem | null>(null);
   const hasProductDialog = Boolean(selectedItem || techSpecsItem);
@@ -46,12 +49,14 @@ export default function CarouselPageClient() {
   const productOpener = useRef<HTMLElement | null>(null);
   const specsOpener = useRef<HTMLElement | null>(null);
   const [requestedSeries, setRequestedSeries] = useState(() =>
-    typeof window === "undefined" ? "all" : new URL(window.location.href).searchParams.get("series") ?? "all");
+    initialFilters?.series ?? (typeof window === "undefined" ? "all" : new URL(window.location.href).searchParams.get("series") ?? "all"));
   const [requestedBrand, setRequestedBrand] = useState<string | null>(() => {
+    if (initialFilters) return initialFilters.brand;
     if (typeof window === "undefined") return null;
     return new URL(window.location.href).searchParams.get("brand");
   });
   const [activeCategory, setActiveCategory] = useState<CategoryKey>(() => {
+    if (initialFilters) return parseCategoryParam(initialFilters.category);
     if (typeof window === "undefined") return DEFAULT_CATEGORY;
     const param = new URL(window.location.href).searchParams.get("category");
     return parseCategoryParam(param);
@@ -130,6 +135,7 @@ export default function CarouselPageClient() {
   }, []);
 
   useEffect(() => {
+    if (initialPayload) return;
     const controller = new AbortController();
     fetch("/api/carousel", { signal: controller.signal })
       .then(async (res) => {
@@ -153,41 +159,11 @@ export default function CarouselPageClient() {
       });
 
     return () => controller.abort();
-  }, []);
+  }, [initialPayload]);
 
   const modelSiblings = useMemo(() => buildModelSiblingSwatches(payload.items.filter(i => i.isActive)), [payload.items]);
 
-  const activeItems = useMemo(() => {
-    const deduped = new Map<string, CarouselItem>();
-    payload.items
-      .filter((item) => item.isActive)
-      .sort(
-        (a, b) =>
-          a.displayOrder - b.displayOrder ||
-          (a.catalogNumber ?? "").localeCompare(b.catalogNumber ?? "") ||
-          a.title.localeCompare(b.title),
-      )
-      .forEach((item) => {
-        const catalogKey = item.catalogNumber?.trim().toLowerCase();
-        const signature =
-          catalogKey && catalogKey.length > 0
-            ? `catalog:${catalogKey}`
-            : `${item.title.trim().toLowerCase()}|${item.coverImagePath.trim().toLowerCase()}`;
-        const current = deduped.get(signature);
-        if (!current) {
-          deduped.set(signature, item);
-          return;
-        }
-
-        // Prefer the richer record so imported multi-angle products win over stale single-angle duplicates.
-        const currentAngleCount = current.angles.length;
-        const nextAngleCount = item.angles.length;
-        if (nextAngleCount > currentAngleCount) {
-          deduped.set(signature, item);
-        }
-      });
-    return publicCollectionItems([...deduped.values()]);
-  }, [payload.items]);
+  const activeItems = useMemo(() => orderedPublicItems(payload.items), [payload.items]);
 
   const brands = useMemo(() => availableBrands(activeItems), [activeItems]);
   const galleryUnavailable = isUnavailableCarouselPayload(payload);

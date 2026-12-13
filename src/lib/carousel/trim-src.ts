@@ -23,6 +23,14 @@ export function trimmedProductSrc(
   width?: number,
 ): string {
   if (!src) return "";
+  // Shopify's CDN preserves the exact asset/colour while resizing. Never send
+  // an arbitrary external URL through this transform or enlarge a source.
+  if (width && /^https:\/\/cdn\.shopify\.com\/s\/files\//i.test(src)) {
+    const url = new URL(src);
+    const existing = Number(url.searchParams.get("width"));
+    url.searchParams.set("width", String(existing > 0 ? Math.min(existing, width) : width));
+    return url.toString();
+  }
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\//i.test(src)) {
     return src;
   }

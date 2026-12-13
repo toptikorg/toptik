@@ -527,5 +527,17 @@ export function getRelatedGalleryArticles(slug: string, limit = 3): GalleryArtic
       return { article, index, score: shared * 2 + (article.category === current.category ? 1 : 0) };
     });
   scored.sort((a, b) => b.score - a.score || a.index - b.index);
-  return scored.slice(0, limit).map(({ article }) => article);
+  // Reviewed relationships complement the lexical scorer. Distinct slugs keep
+  // the existing related-article list free of duplicate links.
+  const reviewed: Record<string, string[]> = {
+    "samsonite-intuo-sizes-55-69-81": ["samsonite-intuo-55-vs-easy-access"],
+    "samsonite-intuo-55-vs-easy-access": ["samsonite-intuo-sizes-55-69-81", "samsonite-carry-on-55-sku-dimensions"],
+    "samsonite-intuo-vs-upscape-hard-suitcases": ["samsonite-intuo-sizes-55-69-81"],
+    "carryon-packing-rehearsal": ["samsonite-carry-on-55-sku-dimensions"],
+  };
+  const candidates = [...(reviewed[slug] ?? []).flatMap(key => {
+    const article = getGalleryArticle(key);
+    return article && article.slug !== slug ? [article] : [];
+  }), ...scored.map(({ article }) => article)];
+  return [...new Map(candidates.map(article => [article.slug, article])).values()].slice(0, limit);
 }

@@ -3,7 +3,7 @@ import { SamsoniteFilms } from "@/lib/editorial/SamsoniteFilms";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import CarouselPageClient from "./CarouselPageClient";
+import ServerCarousel, { type GallerySearch } from "./ServerCarousel";
 import { GalleryContentSections } from "@/components/carousel/GalleryContentSections";
 import { CarouselStoreIndex } from "@/components/carousel/CarouselStoreIndex";
 import { Suspense } from "react";
@@ -42,19 +42,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CarouselPage() {
+export default function CarouselPage({ searchParams }: { searchParams?: Promise<GallerySearch> }) {
   if (!isCarouselEnabled()) {
     redirect("/");
   }
 
   return (
     <>
-      <link rel="preload" href="/api/carousel" as="fetch" crossOrigin="anonymous" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(carouselStructuredData()) }}
       />
-      <CarouselPageClient />
+      <Suspense fallback={<div className="carousel-loading" role="status">טוענים את המוצרים…</div>}>
+        <ServerCarousel searchParams={searchParams} />
+      </Suspense>
       <GalleryContentSections />
       <SamsoniteFilms />
       <ReaderGuideIndex section="gallery" />

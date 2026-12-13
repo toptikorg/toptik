@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { UmbrellaGuideLink } from "@/components/editorial/UmbrellaGuideLink";
 import Link from "next/link";
 import { SamsoniteFilms } from "@/lib/editorial/SamsoniteFilms";
 import Image from "next/image";
@@ -119,6 +120,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
           <figcaption>{article.hero.caption}</figcaption>
         </figure>}
         <div className={styles.articleBody}>{article.content}</div>
+        <UmbrellaGuideLink slug={article.slug} />
         <SamsoniteFilms slug={article.slug} />
         {article.slug === "samsonite-intuo-vs-upscape-hard-suitcases" && (
           <section className={styles.storeGuides} aria-labelledby="video-guide-heading">
