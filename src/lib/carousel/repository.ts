@@ -71,7 +71,7 @@ export async function getCarouselPayload(
   let itemQuery = supabase
     .from("carousel_items")
     .select<string, ItemRow>(options.selectionOnly
-      ? "id,title,description,catalog_number,source_url,cover_image_path,cover_image_alt,display_order,is_active,tech_specs"
+      ? "id,title,description,description_html,catalog_number,source_url,cover_image_path,cover_image_alt,display_order,is_active,tech_specs"
       : "*")
     .order("display_order", { ascending: true });
 
