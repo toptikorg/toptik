@@ -1,3 +1,4 @@
+import { fieldGuides } from "./field-guides";
 import { readerGuides } from "./reader-guides";
 import { knirpsArticles } from "./knirps-articles";
 import { hunterMoireArticles } from "./hunter-moire-articles";
@@ -275,6 +276,7 @@ const samsoniteRespark79MaterialsContent: ReactNode = <>
 
 export const galleryArticles: readonly GalleryArticle[] = [
   ...readerGuides,
+  ...fieldGuides,
   ...bellagioLegacyArticles,
   ...suitcaseHomeArticles,
   ...bricsBuyingArticles,
