@@ -388,6 +388,7 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
             >
               {page.map((item) => (
                 <CatalogCard
+                  interactive={!pending}
                   priority={item.id === visibleItems[0]?.id}
                   key={productImageIdentity(item)}
                   item={item}

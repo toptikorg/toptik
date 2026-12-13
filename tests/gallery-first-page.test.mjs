@@ -44,11 +44,10 @@ test('brand, category, series fallback and unknown brand use existing selection 
   assert.deepEqual(selectFirstGalleryPage(rows, new URLSearchParams('brand=samsonite&category=wallets')).items, []);
 });
 
-test('concurrent withdrawal, identity or cover changes fail closed', () => {
+test('inactive and withdrawn records cannot become first-page cards', () => {
   const source = row(1);
-  for (const current of [undefined, { ...source, isActive: false }, { ...source, shopifyLink: { ...source.shopifyLink, isPublished: false } },
-    { ...source, catalogNumber: 'OTHER' }, { ...source, coverImagePath: 'wrong-color.jpg' }, { ...source, displayOrder: 99 }]) {
-    assert.throws(() => firstPageCard(source, current), /GALLERY_SELECTION_CHANGED/);
+  for (const current of [{ ...source, isActive: false }, { ...source, shopifyLink: { ...source.shopifyLink, isPublished: false } }]) {
+    assert.throws(() => firstPageCard(current), /GALLERY_SELECTION_CHANGED/);
   }
 });
 
@@ -56,7 +55,16 @@ test('public card contains exact image data but no price, stock, rich HTML or an
   const source = row(1);
   source.angles = [{ id: '1', itemId: '1', imagePath: source.coverImagePath, angleKey: 'front', angleOrder: 0 }];
   const current = { ...source, price: 999, inventory: 100, available: true, descriptionHtml: '<private>', angleCount: 12 };
-  const projected = firstPageCard(source, current);
-  assert.deepEqual(projected.angles, source.angles);
+  const projected = firstPageCard(current);
+  assert.deepEqual(projected.angles, []);
+  assert.equal(projected.coverImagePath, source.coverImagePath);
   for (const key of ['price', 'inventory', 'available', 'descriptionHtml', 'angleCount']) assert.ok(!(key in projected), key);
+});
+
+test('minimal cards retain verified new-brand identity after projection and client ordering', () => {
+  const item = row(1, 'Knirps');
+  item.techSpecs.specs[0].items[0].label = ' Brand : ';
+  const projected = firstPageCard(item);
+  assert.equal(orderedPublicItems([projected]).length, 1);
+  assert.equal(projected.techSpecs.specs[0].items[0].value, 'Knirps');
 });

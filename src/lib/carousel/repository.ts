@@ -38,7 +38,6 @@ type ItemRow = {
   available_colors?: string[] | null;
   tech_specs?: import("./types").CachedTechSpecs | null;
   colors?: import("./types").CarouselColor[] | null;
-  carousel_item_angles?: Array<{ count: number }>;
 };
 
 type AngleRow = {
@@ -56,7 +55,6 @@ export type GetCarouselPayloadOptions = {
   rawAdmin?: boolean;
   /** Fresh identity/filter projection, without downloading every image angle. */
   selectionOnly?: boolean;
-  itemIds?: string[];
 };
 
 export async function getCarouselPayload(
@@ -68,19 +66,18 @@ export async function getCarouselPayload(
   }
 
   const supabase = createSupabaseServerClient();
-  if (options.rawAdmin && (options.selectionOnly || options.itemIds)) throw new Error("INVALID_ADMIN_PROJECTION");
+  if (options.rawAdmin && options.selectionOnly) throw new Error("INVALID_ADMIN_PROJECTION");
   const includeInactive = Boolean(options.includeInactive);
   let itemQuery = supabase
     .from("carousel_items")
     .select<string, ItemRow>(options.selectionOnly
-      ? "id,title,catalog_number,cover_image_path,cover_image_alt,display_order,is_active,tech_specs,carousel_item_angles(count)"
+      ? "id,title,description,catalog_number,source_url,cover_image_path,cover_image_alt,display_order,is_active,tech_specs"
       : "*")
     .order("display_order", { ascending: true });
 
   if (!includeInactive) {
     itemQuery = itemQuery.eq("is_active", true);
   }
-  if (options.itemIds) itemQuery = itemQuery.in("id", options.itemIds);
 
   // Public RLS-visible angles are independent of the items query. Start them
   // together, then attach only to returned item IDs. Admin retains its exact
@@ -90,11 +87,10 @@ export async function getCarouselPayload(
     itemQuery,
     supabase.from("shopify_gallery_public_links")
       .select("catalog_key,product_handle,variant_id,is_published"),
-    options.rawAdmin || options.selectionOnly ? Promise.resolve(null) : readCompletePages<AngleRow>((from, to) => {
-      let query = supabase
+    options.rawAdmin ? Promise.resolve(null) : readCompletePages<AngleRow>((from, to) => {
+      const query = supabase
       .from("carousel_item_angles")
-      .select("*", { count: "exact" });
-      if (options.itemIds) query = query.in("item_id", options.itemIds);
+      .select<string, AngleRow>(options.selectionOnly ? "id,item_id" : "*", { count: "exact" });
       return query
       .order("angle_order", { ascending: true })
       .order("id", { ascending: true })
@@ -139,10 +135,7 @@ export async function getCarouselPayload(
     };
   }
 
-  if (!options.rawAdmin && !options.selectionOnly && publicAngles === null) throw new Error("GALLERY_READ_INCOMPLETE");
-  if (options.selectionOnly && itemRows.some((row: ItemRow) => !Number.isInteger(row.carousel_item_angles?.[0]?.count) || row.carousel_item_angles![0].count < 0)) {
-    throw new Error("GALLERY_READ_INCOMPLETE");
-  }
+  if (!options.rawAdmin && publicAngles === null) throw new Error("GALLERY_READ_INCOMPLETE");
   const itemIds = itemRows.map((row: ItemRow) => row.id);
   // Supabase caps a response at 1,000 rows. Read every angle, including in the
   // editor: saving a truncated snapshot otherwise removes unreturned angles.
@@ -196,7 +189,7 @@ export async function getCarouselPayload(
       coverImageAlt: item.cover_image_alt ?? null,
       displayOrder: item.display_order,
       isActive: item.is_active,
-      ...(options.selectionOnly ? { angleCount: item.carousel_item_angles![0].count } : {}),
+      ...(options.selectionOnly ? { angleCount: (anglesByItem.get(item.id) ?? []).length } : {}),
       color: item.color ?? null,
       dimensions: item.dimensions ?? null,
       weight: item.weight ?? null,
@@ -204,7 +197,7 @@ export async function getCarouselPayload(
       availableColors: item.available_colors ?? null,
       techSpecs: item.tech_specs ?? null,
       colors: item.colors ?? null,
-      angles: (anglesByItem.get(item.id) ?? []).map((angle) => ({
+      angles: (options.selectionOnly ? [] : anglesByItem.get(item.id) ?? []).map((angle) => ({
         id: angle.id,
         itemId: angle.item_id,
         angleKey: angle.angle_key,

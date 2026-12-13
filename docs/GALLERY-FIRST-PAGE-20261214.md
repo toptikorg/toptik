@@ -5,11 +5,11 @@ Owner requested this separate Preview after Claude's V2 performance review. Prod
 
 ## Data path and boundaries
 
-`GET /api/carousel/first-page` uses the public anon/RLS reader. A fresh identity/filter projection includes inactive records and exact angle counts, so supplements cannot revive a manual hide and deduplication makes the same choice as `orderedPublicItems`. The shared public overlays, brand, series and category functions select at most twelve records. Only those database IDs have their full public rows and complete angles hydrated. Synthetic reviewed supplements retain their existing approved source.
+`GET /api/carousel/first-page` uses the public anon/RLS reader. A fresh card/filter projection includes inactive records and complete thin angle identities (`id,item_id`), so supplements cannot revive a manual hide and deduplication makes the same choice as `orderedPublicItems`. No angle image paths are downloaded for this projection. The shared public overlays, brand, series and category functions select at most twelve records. Synthetic reviewed supplements retain their existing approved source.
 
-The response uses an explicit card-field allowlist and `no-store`. It has no price or inventory fields, no HTML or SEO source, no new data cache, and no service-role path. Concurrent identity, cover, order or publication changes fail closed and leave the existing full read as fallback. No migration, write, queue, sync or paid service is involved.
+The response uses an explicit card-field allowlist and `no-store`. It has no price or inventory fields, no HTML or SEO source, no new data cache, and no service-role path. Missing/incomplete reads fail closed and leave the existing full read as fallback. No migration, write, queue, sync or paid service is involved. As with the existing API, a read is a fresh snapshot, not a transaction spanning every source.
 
-The client starts the existing complete read concurrently, so a slow/failed first-page read cannot delay it. A complete response wins over a late partial response; unmount aborts both. The first-page timeout is three seconds. A failed full read retains a successfully loaded first page with an explicit retry message. The total comes from the full fresh selection, not twelve. Filters and pagination stay disabled until the complete payload arrives, avoiding incomplete options and a pagination reset during expansion. Exact-SKU image decoding is unchanged. A query change via browser history cannot display the previous filtered subset.
+The client starts the existing complete read concurrently, so a slow/failed first-page read cannot delay it. A complete response wins over a late partial response; unmount aborts both. The first-page timeout is three seconds. A failed full read retains a successfully loaded first page with an explicit retry message. The total comes from the full fresh selection, not twelve. Filters, pagination, modal/colour controls stay disabled until the complete payload arrives, avoiding incomplete options and a pagination reset during expansion. Purchase links work immediately. Exact-SKU cover decoding is unchanged; a failed cover stays hidden until the complete response supplies the same item's angle fallbacks. A query change via browser history cannot display the previous filtered subset.
 
 ## Impact matrix
 
@@ -24,7 +24,9 @@ The client starts the existing complete read concurrently, so a slow/failed firs
 
 ## Validation status
 
-Unit tests cover twelve-item ordering, angle-count duplicate choice, filters, missing count failure, ID-scoped angle reads, concurrent withdrawal/identity/image changes and exclusion of commerce/source HTML fields. Existing tests protect public read isolation, manual hides, purchase links and decoding. Preview browser acceptance and Claude's read-only timing review are required before requesting release. A successful build alone is not performance evidence.
+Unit tests cover twelve-item ordering, angle-count duplicate choice, filters, incomplete thin reads, manual inactivity/publication checks and exclusion of commerce/source HTML fields. Existing tests protect public read isolation, manual hides, purchase links and decoding. Preview browser acceptance and Claude's read-only timing review are required before requesting release. A successful build alone is not performance evidence.
+
+The first prototype `e8d939d` was not accepted for performance: warm first-page TTFB was about 2.44 seconds, including 0.97 seconds for a correlated aggregate query and 0.74 seconds for a second hydration read. The full API won that race. The revision replaces the correlated aggregate with complete thin angle identities and removes the second round trip. Do not cite the prototype as a speed improvement.
 
 Compare Preview timing under the same conditions as PR260. Record first-page/full API durations and sizes, first card paint and LCP separately. An improved discovery time is not proof of mobile LCP improvement. Physical iPhone testing is separate from browser mobile width. Preview authentication must remain enabled.
 

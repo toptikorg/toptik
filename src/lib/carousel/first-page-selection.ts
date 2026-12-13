@@ -1,6 +1,6 @@
 import type { CarouselItem } from "./types";
 import { orderedPublicItems } from "./ordered-items";
-import { availableBrands, filterByBrand, parseBrandParam } from "./brands";
+import { availableBrands, brandForItem, filterByBrand, parseBrandParam } from "./brands";
 import { availableSeries, filterBySeries } from "./series";
 import { filterByCategory, parseCategoryParam } from "./categories";
 
@@ -19,18 +19,17 @@ export function selectFirstGalleryPage(items: CarouselItem[], params: URLSearchP
 }
 
 /** Explicit public card allowlist. No commerce/cache fields or source HTML. */
-export function firstPageCard(selected: CarouselItem, current: CarouselItem | undefined): CarouselItem {
-  if (!current || !current.isActive || current.shopifyLink?.isPublished === false ||
-      current.catalogNumber !== selected.catalogNumber || current.coverImagePath !== selected.coverImagePath ||
-      current.displayOrder !== selected.displayOrder) throw new Error("GALLERY_SELECTION_CHANGED");
+export function firstPageCard(current: CarouselItem): CarouselItem {
+  if (!current.isActive || current.shopifyLink?.isPublished === false) throw new Error("GALLERY_SELECTION_CHANGED");
+  const brand = brandForItem(current);
   return { id: current.id, title: current.title, description: current.description,
     catalogNumber: current.catalogNumber, shopifyLink: current.shopifyLink,
     sourceUrl: current.sourceUrl,
     coverImagePath: current.coverImagePath, coverImageAlt: current.coverImageAlt,
     displayOrder: current.displayOrder, isActive: current.isActive,
-    color: current.color, dimensions: current.dimensions, weight: current.weight,
-    sizes: current.sizes, availableColors: current.availableColors,
-    angles: current.angles, colors: current.colors,
-    techSpecs: selected.techSpecs, series: selected.series,
-    typedSpecsOverlay: selected.typedSpecsOverlay };
+    // The full response supplies interactive details. Until then only this
+    // exact cover may decode; a failed cover stays hidden until full recovery.
+    angles: [], techSpecs: { category: current.techSpecs?.category,
+      specs: brand ? [{ heading: "פרטי מוצר", items: [{ label: "מותג", value: brand.label }] }] : [],
+      colors: [] }, series: current.series };
 }

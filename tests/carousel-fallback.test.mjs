@@ -89,53 +89,31 @@ test('server refuses unavailable saves before parsing, client creation, or any D
   assert.equal(parses, 1, 'a legitimate manual zero-item catalog still reaches normal validation');
 });
 
-test('first-page selection reads exact angle counts without downloading every image; missing counts fail closed', async () => {
-  for (const count of [3, null, -1]) {
-    const calls = [];
+test('first-page selection counts complete thin angle identities and never downloads image paths', async () => {
+  for (const exactCount of [2, null]) {
+    const projections = [];
     const client = { from(table) {
-      calls.push(table);
-      if (table === 'carousel_item_angles') throw new Error('must not download all angles');
       const data = table === 'carousel_settings' ? { autoplay_ms: 4500, transition_mode: 'curtain-fade' }
         : table === 'shopify_gallery_public_links' ? []
-        : [{ id: 'row', title: 'Exact model', cover_image_path: 'same.jpg', display_order: 0, is_active: true,
-          carousel_item_angles: count === null ? undefined : [{ count }] }];
-      const chain = { select() { return chain; }, order() { return chain; }, eq() { return chain; },
-        maybeSingle() { return Promise.resolve({ data, error: null }); },
-        then(resolve, reject) { return Promise.resolve({ data, error: null }).then(resolve, reject); } };
+        : table === 'carousel_items' ? [{ id: 'row', title: 'Exact', cover_image_path: 'same.jpg', display_order: 0, is_active: true }]
+        : [{ id: 'a', item_id: 'row' }, { id: 'b', item_id: 'row' }];
+      const result = { data, error: null, count: table === 'carousel_item_angles' ? exactCount : null };
+      const chain = { select(columns) { projections.push({ table, columns }); return chain; },
+        order() { return chain; }, eq() { return chain; }, range() { return chain; },
+        maybeSingle() { return Promise.resolve(result); }, then(resolve, reject) { return Promise.resolve(result).then(resolve, reject); } };
       return chain;
     } };
     const get = makeReader({ hasSupabasePublicEnv: () => true, fallbackCarouselPayload,
       createSupabaseServerClient: () => client, applyReviewedCopy: item => item });
-    if (count === 3) {
+    if (exactCount === 2) {
       const result = await get({ includeInactive: true, selectionOnly: true });
-      assert.equal(result.items[0].angleCount, 3);
+      assert.equal(result.items[0].angleCount, 2);
       assert.deepEqual(result.items[0].angles, []);
       assert.equal(result.items[0].coverImagePath, 'same.jpg');
     } else await assert.rejects(get({ selectionOnly: true }), /GALLERY_READ_INCOMPLETE/);
-    assert.ok(!calls.includes('carousel_item_angles'));
+    assert.equal(projections.find(x => x.table === 'carousel_item_angles').columns, 'id,item_id');
+    await assert.rejects(get({ rawAdmin: true, selectionOnly: true }), /INVALID_ADMIN_PROJECTION/);
   }
-});
-
-test('first-page hydration scopes item and complete angle reads to exact selected IDs', async () => {
-  const filters = [];
-  const client = { from(table) {
-    const data = table === 'carousel_settings' ? { autoplay_ms: 4500, transition_mode: 'curtain-fade' }
-      : table === 'shopify_gallery_public_links' ? []
-      : table === 'carousel_items' ? [{ id: 'chosen', title: 'Exact', cover_image_path: 'same.jpg', display_order: 0, is_active: true }]
-      : [{ id: 'angle', item_id: 'chosen', image_path: 'same.jpg', angle_key: 'front', angle_order: 0 }];
-    const result = { data, error: null, count: Array.isArray(data) ? data.length : null };
-    const chain = { select() { return chain; }, order() { return chain; }, eq() { return chain; }, range() { return chain; },
-      in(column, ids) { filters.push({ table, column, ids }); return chain; },
-      maybeSingle() { return Promise.resolve(result); }, then(resolve, reject) { return Promise.resolve(result).then(resolve, reject); } };
-    return chain;
-  } };
-  const get = makeReader({ hasSupabasePublicEnv: () => true, fallbackCarouselPayload,
-    createSupabaseServerClient: () => client, applyReviewedCopy: item => item });
-  const result = await get({ itemIds: ['chosen'] });
-  assert.equal(result.items[0].angles[0].imagePath, 'same.jpg');
-  assert.deepEqual(filters, [ { table: 'carousel_items', column: 'id', ids: ['chosen'] },
-    { table: 'carousel_item_angles', column: 'item_id', ids: ['chosen'] } ]);
-  await assert.rejects(get({ rawAdmin: true, selectionOnly: true }), /INVALID_ADMIN_PROJECTION/);
 });
 
 test('authorized admin GET returns 503 for unavailable data, not a saveable HTTP 200 catalog', async () => {
