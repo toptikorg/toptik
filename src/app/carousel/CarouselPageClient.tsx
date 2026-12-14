@@ -311,7 +311,7 @@ export default function CarouselPageClient() {
       </p>
 
       {isLoading || !firstPageMatches ? (
-        <div className="carousel-loading" role="status" aria-live="polite"><h2>טוענים את המוצרים…</h2><p>אפשר להמתין כאן. הגלריה תופיע כשהטעינה תסתיים.</p></div>
+        <div className="carousel-loading carousel-loading--pending" role="status" aria-live="polite"><h2>טוענים את המוצרים…</h2><p>אפשר להמתין כאן. הגלריה תופיע כשהטעינה תסתיים.</p></div>
       ) : galleryUnavailable ? (
         <div id="carousel-brand-results" className="carousel-loading carousel-brand-empty" role="status" dir="rtl">
           <p>{CAROUSEL_UNAVAILABLE_MESSAGE}</p>
@@ -353,8 +353,10 @@ export default function CarouselPageClient() {
               </div>
             )}
           </div>
-          {firstPage && <p role="status">{catalogFailed ? "טעינת יתר המוצרים לא הושלמה." : "טוענים את יתר המוצרים…"}
-            {catalogFailed && <button type="button" onClick={() => window.location.reload()}>ניסיון נוסף</button>}</p>}
+          <p className="carousel-catalog-progress" role="status" aria-live="polite">
+            {firstPage ? (catalogFailed ? "טעינת יתר המוצרים לא הושלמה." : "טוענים את יתר המוצרים…") : ""}
+            {firstPage && catalogFailed && <button type="button" onClick={() => window.location.reload()}>ניסיון נוסף</button>}
+          </p>
         </div>
       )}
 

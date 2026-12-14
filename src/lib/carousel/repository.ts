@@ -5,6 +5,7 @@ import { hasSupabasePublicEnv } from "@/lib/supabase/public-env";
 import { applyReviewedCopy } from "./reviewed-copy";
 import { normalizeSyncSku } from "@/lib/shopify/sync-rules";
 import { readCompletePages } from "./read-complete-pages";
+import { readPublicAngleProjection } from "./read-public-angle-projection";
 
 // Public, read-only catalog access (anon client + RLS). The service-role save
 // path lives in ./repository-admin.ts so public routes never import it.
@@ -82,12 +83,15 @@ export async function getCarouselPayload(
   // Public RLS-visible angles are independent of the items query. Start them
   // together, then attach only to returned item IDs. Admin retains its exact
   // item-scoped read below. Counts/pagination still reject partial snapshots.
+  const readPublicAngles = options.selectionOnly
+    ? readPublicAngleProjection<AngleRow>
+    : (fetchPage: Parameters<typeof readPublicAngleProjection<AngleRow>>[0]) => readCompletePages(fetchPage, 100_000, 1000);
   const [{ data: settingsRow, error: settingsError }, { data: itemRows, error: itemsError }, { data: liveLinks, error: linksError }, publicAngles] = await Promise.all([
     supabase.from("carousel_settings").select("*").eq("id", 1).maybeSingle<SettingsRow>(),
     itemQuery,
     supabase.from("shopify_gallery_public_links")
       .select("catalog_key,product_handle,variant_id,is_published"),
-    options.rawAdmin ? Promise.resolve(null) : readCompletePages<AngleRow>((from, to) => {
+    options.rawAdmin ? Promise.resolve(null) : readPublicAngles((from, to) => {
       const query = supabase
       .from("carousel_item_angles")
       .select<string, AngleRow>(options.selectionOnly ? "id,item_id" : "*", { count: "exact" });
@@ -95,7 +99,7 @@ export async function getCarouselPayload(
       .order("angle_order", { ascending: true })
       .order("id", { ascending: true })
       .range(from, to);
-    }, 100_000, 1000).catch(() => null),
+    }).catch(() => null),
   ]);
 
   // Never let a partial editable snapshot be saved as intentional removal.

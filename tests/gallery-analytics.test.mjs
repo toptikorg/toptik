@@ -38,6 +38,10 @@ test('tag initializes once, pageviews are explicit and advertising stays denied'
   const events = h.run('window.dataLayer').map(a => Array.from(a));
   assert.equal(events.find(e => e[0] === 'config')[2].send_page_view, false);
   assert.equal(events.find(e => e[0] === 'config')[2].cookie_domain, 'toptik.co.il');
+  assert.equal(events.find(e => e[0] === 'config')[1], 'G-PEB07Y1DRC');
+  for (const event of events.filter(e => e[0] === 'event')) {
+    assert.equal(event[2].send_to, 'G-PEB07Y1DRC');
+  }
   assert.equal(events[0][2].analytics_storage, 'denied');
   assert.equal(events[0][2].ad_storage, 'denied');
   assert.equal(events.filter(e => e[0] === 'consent' && e[1] === 'update').at(-1)[2].analytics_storage, 'granted');
@@ -61,6 +65,7 @@ test('video purchase clicks add a bounded video id to the existing select_item e
   h.run("trackStoreSelection(link, '/videos')");
   const events = h.run('window.dataLayer').map(a => Array.from(a)).filter(e => e[0] === 'event' && e[1] === 'select_item');
   assert.equal(events.length, 1);
+  assert.equal(events[0][2].send_to, 'G-PEB07Y1DRC');
   assert.equal(events[0][2].video_id, 'samsonite-pro-dlx-6');
   assert.equal(events[0][2].link_url, 'https://www.toptik.co.il/products/km209008');
   h.context.link.dataset.videoId = 'not valid@example.com';
