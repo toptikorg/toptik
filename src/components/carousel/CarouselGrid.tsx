@@ -19,8 +19,6 @@ import type { CategoryKey } from "@/lib/carousel/categories";
 import { ReliableProductImage, type ProductImageState } from "./ReliableProductImage";
 
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
 type CarouselGridProps = {
   brandLabel: string;
@@ -289,7 +287,9 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
   const [unavailableImages, setUnavailableImages] = useState<Set<string>>(() => new Set());
   // Presentation-only filter. Keep the supplied catalog and persisted rows intact.
   const visibleItems = useMemo(
-    () => items.filter((item) => !unavailableImages.has(productImageIdentity(item))),
+    () => unavailableImages.size === 0
+      ? items
+      : items.filter((item) => !unavailableImages.has(productImageIdentity(item))),
     [items, unavailableImages],
   );
   const pages = useMemo(() => chunkItems(visibleItems, perPage), [visibleItems, perPage]);
@@ -297,7 +297,12 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
   // Other consumers keep their original behavior; filters/media failures reset.
   const swiperKey = useMemo(() => carouselRenderKey(perPage, visibleItems, selectionKey, unavailableImages.size),
     [visibleItems, perPage, selectionKey, unavailableImages.size]);
-  const modelSiblings = useMemo(() => buildModelSiblingSwatches(visibleItems), [visibleItems]);
+  // The first response already includes colours across the full selection.
+  // Fall back to a local map if a partial response lacks even one entry.
+  const modelSiblings = useMemo(() => {
+    if (initialSwatches && visibleItems.every(item => Array.isArray(initialSwatches[item.id]))) return null;
+    return buildModelSiblingSwatches(visibleItems);
+  }, [initialSwatches, visibleItems]);
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
@@ -392,41 +397,47 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
           if (!s.destroyed && !s.animating) syncInteraction(s, false);
         })}
       >
+        {/* Give Swiper lightweight page shells. Only virtual slides that mount
+            should resolve photos, keys and card props for their products. */}
         {pages.map((page, pageIndex) => (
           <SwiperSlide key={`page-${pageIndex}`} virtualIndex={pageIndex}>
-            <div
-              className="catalog-grid"
-              inert={pageIndex !== activeIndex || isTransitioning}
-              aria-hidden={pageIndex !== activeIndex || isTransitioning || undefined}
-              onClickCapture={(event) => {
-                // Also cover the interval before the inert render commits.
-                if (movingRef.current || swiperInstance?.animating || pageIndex !== swiperInstance?.activeIndex) {
-                  event.preventDefault();
-                  event.stopPropagation();
-                }
-              }}
-            >
-              {page.map((item) => (
-                <CatalogCard
-                  imageWidth={imageWidth}
-                  controlsDisabled={pending}
-                  priority={item.id === visibleItems[0]?.id}
-                  key={productImageIdentity(item)}
-                  item={item}
-                  swatches={initialSwatches?.[item.id] ?? resolveItemSwatches(modelSiblings.get(item.id))}
-                  onOpenItem={onOpenItem}
-                  onOpenTechSpecs={onOpenTechSpecs}
-                  onNavigate={onNavigateToItem}
-                  onImageUnavailable={(identity) => setUnavailableImages((previous) => {
-                    if (previous.has(identity)) return previous;
-                    return new Set([...previous, identity]);
-                  })}
-                  onImageReady={() => requestAnimationFrame(() => {
-                    if (swiperInstance) syncSlideHeight(swiperInstance, "image");
-                  })}
-                />
-              ))}
-            </div>
+            {() => (
+              <div
+                className="catalog-grid"
+                inert={pageIndex !== activeIndex || isTransitioning}
+                aria-hidden={pageIndex !== activeIndex || isTransitioning || undefined}
+                onClickCapture={(event) => {
+                  // Also cover the interval before the inert render commits.
+                  if (movingRef.current || swiperInstance?.animating || pageIndex !== swiperInstance?.activeIndex) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                  }
+                }}
+              >
+                {page.map((item) => (
+                  <CatalogCard
+                    imageWidth={imageWidth}
+                    controlsDisabled={pending}
+                    priority={item.id === visibleItems[0]?.id}
+                    key={productImageIdentity(item)}
+                    item={item}
+                    swatches={Array.isArray(initialSwatches?.[item.id])
+                      ? initialSwatches[item.id]
+                      : resolveItemSwatches(modelSiblings?.get(item.id))}
+                    onOpenItem={onOpenItem}
+                    onOpenTechSpecs={onOpenTechSpecs}
+                    onNavigate={onNavigateToItem}
+                    onImageUnavailable={(identity) => setUnavailableImages((previous) => {
+                      if (previous.has(identity)) return previous;
+                      return new Set([...previous, identity]);
+                    })}
+                    onImageReady={() => requestAnimationFrame(() => {
+                      if (swiperInstance) syncSlideHeight(swiperInstance, "image");
+                    })}
+                  />
+                ))}
+              </div>
+            )}
           </SwiperSlide>
         ))}
       </Swiper>
