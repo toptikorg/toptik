@@ -3,8 +3,9 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { GalleryAnalytics } from "@/components/GalleryAnalytics";
 
-// Keep the variables on body, including for portals. Let CSS request the
-// home and panel faces on demand instead of preloading them on every route.
+// Keep all faces on body, including for portals. Use the CSS asset URL only:
+// cached CSS and Next's preload tags can carry different deployment IDs for
+// the same file, making a cold visit download the same font twice.
 const italiana = localFont({
   src: "./fonts/Italiana-Regular.woff2",
   variable: "--font-italiana",
@@ -18,6 +19,7 @@ const rubik = localFont({
   variable: "--font-rubik",
   weight: "400 700",
   display: "swap",
+  preload: false,
 });
 
 const assistant = localFont({
@@ -46,6 +48,7 @@ const heebo = localFont({
   variable: "--font-heebo",
   weight: "300 700",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
