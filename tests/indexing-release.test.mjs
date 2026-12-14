@@ -79,5 +79,8 @@ test("public home keeps its wordmark and names the products in one Hebrew H1", a
   const home = await read("src/app/page.tsx");
   assert.match(home, /<div className="title">TOPTIK COLLECTION<\/div>/);
   assert.equal(home.match(/<h1\b/g)?.length, 1);
-  assert.match(home, /<h1 [^>]*dir="rtl"[^>]*>[^<]*מזוודות[^<]*תיקי[^<]*<\/h1>/);
+  const heading = home.match(/const heading = "([^"]+)";/)?.[1];
+  assert.ok(heading && /מזוודות.*תיקי/u.test(heading));
+  assert.match(home, /<h1 [^>]*dir="rtl"[^>]*>\{heading\}<\/h1>/);
+  assert.match(home, /<MobileLayer heading=\{heading\}/);
 });
