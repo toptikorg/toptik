@@ -42,7 +42,7 @@ export function SamsoniteFilms({ slug }: { slug?: string }) {
     {matches.map(item => <section key={item.slug} id={item.file} style={{ marginBlock: 28 }}>
       <h2 style={{ fontSize: "1.35rem", fontWeight: 700 }}>{item.title}</h2>
       <p>{slug ? item.tip : item.gallery}</p>
-      <video controls playsInline preload="none" poster={`/videos/${item.file}.webp`} aria-label={item.title}
+      <video controls playsInline preload="none" {...(!slug && { loading: "lazy" })} poster={`/videos/${item.file}.webp`} aria-label={item.title}
         style={{ display: "block", width: "100%", maxHeight: "55vh", marginBlock: 12, background: "#151515" }}>
         <source src={`/videos/${item.file}.mp4`} type="video/mp4" />
         <track default kind="captions" srcLang="he" label="עברית" src={`/videos/${item.file}.he.vtt`} />

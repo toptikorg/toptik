@@ -137,7 +137,6 @@ export function CatalogCard({
               disabled={controlsDisabled}
               tabIndex={controlsDisabled ? -1 : undefined}
               className={`catalog-card-color-dot${!swatch.hex ? " is-color-name" : ""}${swatch.isCurrent ? " is-current" : ""}${actionable ? " is-actionable" : ""}`}
-              style={colorSwatchStyle(swatch)}
               title={swatch.name}
               aria-label={swatch.name}
               aria-current={swatch.isCurrent || undefined}
@@ -151,7 +150,11 @@ export function CatalogCard({
                 if (!swatch.isCurrent && swatch.itemId) onNavigate(swatch.itemId, e.currentTarget);
               }}
               onKeyDown={(e) => e.stopPropagation()}
-            >{!swatch.hex ? swatch.name : null}</button>
+            >
+              {!swatch.hex ? swatch.name : (
+                <span aria-hidden="true" style={colorSwatchStyle(swatch)} />
+              )}
+            </button>
           );
         })}
       </div>
@@ -263,19 +266,20 @@ export function CatalogCard({
             <Image src="/magnifier.png" width={53} height={53} alt="" aria-hidden="true" className="catalog-card-cta-icon" />
           </button>}
 
-          {/* bottom: colour swatches */}
-          {colorChooser}
         </div>
-        {namedSwatches && <div className="catalog-card-name-colors-slot">{colorChooser}</div>}
+        {/* Keep colour buttons outside the image's keyboard and pointer target. */}
+        {colorChooser}
       </div>
     </article>
   );
 }
 
 export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTechSpecs, onNavigateToItem, pending = false, totalCount, selectionKey, initialSwatches }: CarouselGridProps) {
-  // Desktop shows 4 cards per slide (2×2); mobile shows 2 (stacked). Default to
-  // the desktop count for SSR, then adjust on mount + on viewport changes.
-  const [perPage, setPerPage] = useState(4);
+  // Mounted only after fresh data arrives on the client. Starting at four on
+  // a phone used to mount desktop images and immediately throw the slides away.
+  const [perPage, setPerPage] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? 2 : 4,
+  );
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
     const apply = () => setPerPage(mq.matches ? 2 : 4);
@@ -361,9 +365,9 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
         noSwiping={true}
         noSwipingClass="swiper-no-swiping"
         modules={[Keyboard, A11y, Virtual]}
-        // Mount only the current/adjacent pages. Eager image decode for the
-        // entire catalog exhausted mobile memory before customers could browse.
-        virtual={{ enabled: true, cache: false, addSlidesBefore: 1, addSlidesAfter: 1 }}
+        // One slide per view already keeps both immediate neighbours in the
+        // virtual window. Extra slides make far-off photos compete for decode.
+        virtual={{ enabled: true, cache: false, addSlidesBefore: 0, addSlidesAfter: 0 }}
         slidesPerView={1}
         autoHeight={true}
         initialSlide={0}
