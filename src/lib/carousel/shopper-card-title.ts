@@ -20,3 +20,12 @@ export function shopperCardTitle(
   }
   return label;
 }
+
+// The store index links to the parent page. Remove the colour only when
+// two titles for that same destination differ solely by their colour suffix.
+export function sharedStoreTitle(first: string, next: string): string {
+  if (first === next) return first;
+  const [base, firstColor, tail] = first.split(" בצבע ");
+  const [other, nextColor, extra] = next.split(" בצבע ");
+  return base && base === other && firstColor && nextColor && tail === undefined && extra === undefined ? base : first;
+}

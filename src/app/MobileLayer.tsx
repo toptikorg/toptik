@@ -30,7 +30,7 @@ const categories = [
     ),
   },
   {
-    label: "פונקציונליות חכמה",
+    label: "חלוקה פנימית",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6">
         <circle cx="12" cy="12" r="3" />
@@ -39,7 +39,7 @@ const categories = [
     ),
   },
   {
-    label: "חומרי גלם איכותיים",
+    label: "חומרי הגלם",
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M6 3l-4 6 10 12L22 9l-4-6H6z M11 3 L8 9 L12 21 L16 9 L13 3 M2 9h20" strokeLinejoin="round" strokeLinecap="round" />
@@ -50,10 +50,11 @@ const categories = [
 
 
 type MobileLayerProps = {
+  heading: string;
   isCarouselEnabled?: boolean;
 };
 
-export default function MobileLayer({ isCarouselEnabled = true }: MobileLayerProps) {
+export default function MobileLayer({ heading, isCarouselEnabled = true }: MobileLayerProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -72,10 +73,10 @@ export default function MobileLayer({ isCarouselEnabled = true }: MobileLayerPro
       <header className="m-topbar">
         <div className="m-brand">
           <div className="m-title">TOPTIK COLLECTION</div>
-          <div className="m-slogan" dir="rtl">מזוודות ותיקי נסיעות בטופ תיק</div>
+          <div className="m-slogan" role="heading" aria-level="1" dir="rtl">{heading}</div>
         </div>
         <div className="m-topbar-actions">
-          <span className="m-wa-label">צ&#39;וטטו עימנו</span>
+          <span className="m-wa-label">דברו איתנו</span>
           <a
             className="m-wa-icon"
             href="https://wa.me/"

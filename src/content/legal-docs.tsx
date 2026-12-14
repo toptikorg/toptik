@@ -510,7 +510,7 @@ export const DOCS: Record<DocId, Doc> = {
   webAccessibility: { title: "הצהרת נגישות", body: WebAccessibilityBody },
   terms: { title: "תקנון", body: TermsBody },
   privacy: { title: "מדיניות פרטיות", body: PrivacyBody },
-  about: { title: "אודותנו", body: AboutBody },
+  about: { title: "על טופ תיק", body: AboutBody },
   aboutMandarina: { title: "אודות Mandarina Duck", body: AboutMandarinaBody },
   aboutBrics: { title: "אודות Bric’s", body: AboutBricsBody },
 };

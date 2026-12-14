@@ -32,7 +32,7 @@ const navItems = [
 const bbCategories = [
   {
     label: "עיצוב איטלקי",
-    sublabel: "אלגנטיות על-זמנית",
+    sublabel: "תיקים ומזוודות",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M5 21V10l7-6 7 6v11M3 21h18M9 21v-6h6v6M9 8h.01M12 8h.01M15 8h.01" strokeLinecap="round" strokeLinejoin="round" />
@@ -40,8 +40,8 @@ const bbCategories = [
     ),
   },
   {
-    label: "פונקציונליות חכמה",
-    sublabel: "חכמת חדשנית",
+    label: "חלוקה פנימית",
+    sublabel: "תאים וכיסים",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6">
         <circle cx="12" cy="12" r="3" />
@@ -50,8 +50,8 @@ const bbCategories = [
     ),
   },
   {
-    label: "חומרי גלם איכותיים",
-    sublabel: "איכות יוצאת דופן",
+    label: "חומרי הגלם",
+    sublabel: "בד, עור ועוד",
     icon: (
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M6 3l-4 6 10 12L22 9l-4-6H6z M11 3 L8 9 L12 21 L16 9 L13 3 M2 9h20" strokeLinejoin="round" strokeLinecap="round" />
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
       url: shareImageUrl,
       width: 1200,
       height: Math.round(homePageImage.height * 1200 / homePageImage.width),
-      alt: "גלריית TopTik — מזוודות ותיקי נסיעות",
+      alt: "מזוודות ותיקי נסיעות בגלריית טופ תיק",
     }],
   },
   twitter: {
@@ -91,6 +91,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const carouselEnabled = isCarouselEnabled();
+  const heading = "מזוודות ותיקי נסיעות בטופ תיק";
 
   return (
     <div className={`page ${greatVibes.variable} ${playfair.variable}`}>
@@ -124,7 +125,7 @@ export default function Home() {
         <header className="navbar">
           <div className="brand">
             <div className="title">TOPTIK COLLECTION</div>
-            <h1 className="slogan" dir="rtl">מזוודות ותיקי נסיעות בטופ תיק</h1>
+            <h1 className="slogan" dir="rtl">{heading}</h1>
           </div>
 
           <nav aria-label="ניווט ראשי" dir="rtl">
@@ -145,7 +146,7 @@ export default function Home() {
               rel="noopener"
               aria-label="דברו איתנו בוואטסאפ"
             >
-              <span className="cta-text">צ&#39;וטטו עימנו</span>
+              <span className="cta-text">דברו איתנו</span>
               <span className="cta-icon-badge" aria-hidden>
                 <Image
                   src="/whatsapp.png"
@@ -198,7 +199,7 @@ export default function Home() {
         </div>
 
         {/* ═══ MOBILE LAYER (<768px only - hidden on desktop via CSS) ═══ */}
-        <MobileLayer isCarouselEnabled={carouselEnabled} />
+        <MobileLayer heading={heading} isCarouselEnabled={carouselEnabled} />
       </div>
 
       {/* Site-wide accessibility menu (floating button, bottom-left in RTL) */}

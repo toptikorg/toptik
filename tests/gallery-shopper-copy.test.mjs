@@ -103,3 +103,26 @@ test('card labels distinguish selected colours, preserve official model punctuat
     assert.match(shopperCardTitle({title:'מזוודה Bric’s Taormina 82 ס״מ מתרחב – כחול',catalogNumber}), /מתרחבת 82 ס״מ/);
   }
 });
+
+test('home presents one shared heading to desktop and mobile readers', () => {
+  const desktop = read('src/app/page.tsx');
+  const mobile = read('src/app/MobileLayer.tsx');
+  assert.match(desktop, /<h1[^>]*>\{heading\}<\/h1>/);
+  assert.match(desktop, /<MobileLayer heading=\{heading\}/);
+  assert.match(mobile, /className="m-slogan" role="heading" aria-level="1"[^>]*>\{heading\}/);
+  assert.doesNotMatch(desktop + mobile + read('src/content/legal-docs.tsx'), /חכמת חדשנית|אודותנו|צ&#39;וטטו/);
+});
+
+test('a shared shop destination cannot advertise the colour of its first variant', async () => {
+  const { sharedStoreTitle } = await import('data:text/javascript;base64,' +
+    Buffer.from(stripTypeScriptTypes(read('src/lib/carousel/shopper-card-title.ts'))).toString('base64'));
+  const name = 'פאוץ׳ עור Mandarina Duck Mellow Leather FZT73';
+  const black = name + ' בצבע שחור';
+  const blue = name + ' בצבע כחול';
+  assert.equal(sharedStoreTitle(black, blue), name);
+  assert.equal(sharedStoreTitle(blue, black), name);
+  assert.equal(sharedStoreTitle(name, blue), name);
+  assert.equal(sharedStoreTitle(black, black), black);
+  assert.equal(sharedStoreTitle(black, 'דגם אחר בצבע כחול'), black);
+  assert.match(read('src/components/carousel/CarouselStoreIndex.tsx'), /sharedStoreTitle\(prior\.title, title\)/);
+});
