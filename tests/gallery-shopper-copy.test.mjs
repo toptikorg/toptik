@@ -109,7 +109,7 @@ test('home presents one shared heading to desktop and mobile readers', () => {
   const mobile = read('src/app/MobileLayer.tsx');
   assert.match(desktop, /<h1[^>]*>\{heading\}<\/h1>/);
   assert.match(desktop, /<MobileLayer heading=\{heading\}/);
-  assert.match(mobile, /className="m-slogan" role="heading" aria-level="1"[^>]*>\{heading\}/);
+  assert.match(mobile, /className="m-slogan" role="heading" aria-level=\{1\}[^>]*>\{heading\}/);
   assert.doesNotMatch(desktop + mobile + read('src/content/legal-docs.tsx'), /חכמת חדשנית|אודותנו|צ&#39;וטטו/);
 });
 

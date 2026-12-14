@@ -73,7 +73,7 @@ export default function MobileLayer({ heading, isCarouselEnabled = true }: Mobil
       <header className="m-topbar">
         <div className="m-brand">
           <div className="m-title">TOPTIK COLLECTION</div>
-          <div className="m-slogan" role="heading" aria-level="1" dir="rtl">{heading}</div>
+          <div className="m-slogan" role="heading" aria-level={1} dir="rtl">{heading}</div>
         </div>
         <div className="m-topbar-actions">
           <span className="m-wa-label">דברו איתנו</span>
