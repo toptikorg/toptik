@@ -4,9 +4,15 @@ import { VideoCard } from "@/components/video-gallery/VideoCard";
 import { VideoHeader } from "@/components/video-gallery/VideoHeader";
 import styles from "@/components/video-gallery/VideoGallery.module.css";
 
+const copy = {
+  title: "מזוודות, תיקים ומטריות בסרטונים קצרים | טופ תיק",
+  description: "צפו בתא הקדמי של טרולי סמסונייט, בחלוקה של תיק בריקס ובמטרייה מתקפלת של קנירפס. מכל סרטון אפשר להמשיך לבחירה בחנות טופ תיק.",
+};
+
 export const metadata: Metadata = {
-  title: "גלריית סרטוני TopTik | מזוודות, תיקים ומטריות",
-  description: "גלו מזוודות, טרולי, תיקים ומטריות Knirps בסרטונים קצרים עם קישורים לרכישה בחנות TopTik.",
+  ...copy,
+  openGraph: { ...copy, type: "website", locale: "he_IL", siteName: "TopTik", url: "/videos" },
+  twitter: { ...copy, card: "summary" },
   robots: { index: true, follow: true },
   alternates: { canonical: "/videos" },
 };

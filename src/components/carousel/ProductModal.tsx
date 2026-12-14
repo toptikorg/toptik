@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CarouselItem } from "@/lib/carousel/types";
+import { shopperCardTitle } from "@/lib/carousel/shopper-card-title";
 import { colorSwatchStyle, type ResolvedSwatch } from "@/lib/carousel/colors";
 import { trimmedProductSrc, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
@@ -134,6 +135,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
 
   if (!item) return null;
 
+  const label = shopperCardTitle(item, colors);
   const displayed = gallery[safeIdx] ?? item.coverImagePath;
   const resolvedAngle = resolvedPath ? gallery.indexOf(resolvedPath) : -1;
   const catalogLabel = item.catalogNumber ? `דגם ${item.catalogNumber}` : "דגם";
@@ -161,7 +163,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
       className="product-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label={`תצוגת מוצר ${item.title}`}
+      aria-label={`תמונות של ${label}`}
       onClick={onClose}
     >
       <div className="product-modal" onClick={(e) => e.stopPropagation()}>
@@ -179,7 +181,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
                 onTouchEnd={(event) => onTouchEnd(event.changedTouches[0]?.clientX ?? 0)}
                 role="button"
                 tabIndex={0}
-                aria-label="דפדף לזווית הבאה"
+                aria-label="מעבר לתמונה הבאה"
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") next();
                 }}
@@ -193,7 +195,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
                   onResolved={setResolvedPath}
                 />
                 {imageState === "unavailable" && <p role="status">תמונות המוצר אינן זמינות כרגע.</p>}
-                <div className="product-modal-cycle-btn product-modal-cycle-btn--icon" aria-label="לזוויות נוספות דפדפו">
+                <div className="product-modal-cycle-btn product-modal-cycle-btn--icon" aria-label="דפדפו לתמונות נוספות">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/360.png" alt="" aria-hidden="true" className="product-modal-cycle-icon" />
                 </div>
@@ -202,28 +204,28 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
                 <button
                   className="product-modal-side-arrow product-modal-side-arrow--prev"
                   onClick={(e) => { e.stopPropagation(); prev(); }}
-                  aria-label="זווית קודמת"
+                  aria-label="התמונה הקודמת"
                 >
                   ‹
                 </button>
                 <button
                   className="product-modal-side-arrow product-modal-side-arrow--next"
                   onClick={(e) => { e.stopPropagation(); next(); }}
-                  aria-label="זווית הבאה"
+                  aria-label="התמונה הבאה"
                 >
                   ›
                 </button>
               </div>
 
               {/* dots */}
-              <div className="product-modal-slider" aria-label="דפדוף זוויות מוצר">
+              <div className="product-modal-slider" aria-label="תמונות המוצר">
                 <div className="product-modal-slider-dots">
                   {gallery.map((path, index) => (
                     <button
                       key={`${path}-${index}`}
                       className={`product-modal-slider-dot${index === resolvedAngle ? " is-active" : ""}`}
                       onClick={() => setAngleIdx(index)}
-                      aria-label={`עבור לזווית ${index + 1}`}
+                      aria-label={`תמונה ${index + 1} מתוך ${gallery.length}`}
                       aria-current={index === resolvedAngle ? "true" : undefined}
                     />
                   ))}
@@ -265,7 +267,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
 
           <div className="product-modal-meta">
             <div className="product-modal-catalog">{catalogLabel}</div>
-            <div className="product-modal-title">{item.title}</div>
+            <div className="product-modal-title">{label}</div>
             {description && <div className="product-modal-description">{description}</div>}
             <div className="product-modal-angle">
               {resolvedAngle >= 0 ? `${resolvedAngle + 1} / ${count}` : imageState === "ready" ? "תמונת מוצר" : ""}
@@ -277,7 +279,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
                   /* GAL-027: same tab; one Back returns to the gallery */
               href={purchaseUrl}
                   onClick={(e) => e.stopPropagation()}
-                  aria-label={`להמשך רכישה בחנות TopTik: ${item.title}`}
+                  aria-label={`להמשך רכישה בחנות TopTik: ${label}`}
                 >
                   להמשך רכישה בחנות TopTik
                 </a>
@@ -286,9 +288,9 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
                 <button
                   className="product-modal-tech-btn"
                   onClick={(e) => { e.stopPropagation(); onOpenTechSpecs(item); }}
-                  aria-label="פרטים טכניים"
+                  aria-label="פרטי הדגם"
                 >
-                  לנתונים טכנים
+                  פרטי הדגם
                 </button>
               )}
             </div>

@@ -164,7 +164,7 @@ test("page wires the labeled brand control, URL restoration, combined filtering 
   assert.match(source, /<BrandPicker/);
   assert.match(source, /onChange=\{onChangeBrand\}/);
   assert.match(source, /id="carousel-brand-help"/);
-  assert.match(source, /לחצו על שם המותג מעל הקולקציה/);
+  assert.match(source, /לחצו על שם המותג בראש העמוד/);
   assert.match(source, /orderedPublicItems\(payload.items\)/);
   assert.match(await read("src/lib/carousel/ordered-items.ts"), /publicCollectionItems\(/);
   assert.match(source, /filterByBrand\(activeItems, activeBrand\)/);

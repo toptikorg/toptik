@@ -24,8 +24,8 @@ export const galleryVideos: readonly GalleryVideo[] = [
     file: "06-bellagio-legacy",
     firstPublishedOn: "2026-12-07",
     durationSeconds: 18.3,
-    title: "תיק Bric’s Bellagio Legacy קרם: מבט בחלוקה הפנימית",
-    seoTitle: "תיק בריקס Bellagio Legacy קרם: סרטון מבט פנימי",
+    title: "איך מחולק תיק בריקס Bellagio Legacy בצבע קרם?",
+    seoTitle: "תיק בריקס Bellagio Legacy בצבע קרם מבפנים",
     seoDescription: "צפו בתיק Bric’s Bellagio Legacy קרם מבחוץ ומבפנים: שני תאים וכיס רוכסן ביניהם. מדריך לבדיקת התאמה לפריטים האישיים וקישור לדגם BB608370.014 בטופ תיק.",
     liveCopy: ["מבט בתיק הקרם ובשני התאים הפנימיים.", "לפני הבחירה משווים את המידות לפריטים שלוקחים בכל יום."],
     eyebrow: "תיקי צד קטנים",
@@ -49,7 +49,7 @@ export const galleryVideos: readonly GalleryVideo[] = [
   "firstPublishedOn": "2026-12-04",
   "durationSeconds": 21.7,
   "title": "מנדרינה דאק בפירנצה: סיור בחנות והשראה לבחירת תיק",
-  "seoTitle": "מנדרינה דאק בפירנצה: סיור וידאו בחנות ותיקים בישראל",
+  "seoTitle": "סיור בחנות מנדרינה דאק בפירנצה ובחירת תיק",
   "seoDescription": "צפו בסיור בחנות Mandarina Duck בפירנצה: תיקים צבעוניים, תיקי גב ומזוודות. קבלו רעיונות לבחירת תיק ועברו למבחר מנדרינה דאק בחנות טופ תיק בישראל.",
   "liveCopy": [
     "סיור קצר בין תיקים ומזוודות בחנות Mandarina Duck בפירנצה.",
@@ -79,7 +79,7 @@ export const galleryVideos: readonly GalleryVideo[] = [
       "text": "כדאי להתחיל במה שנושאים בכל יום: טלפון וארנק, בקבוק, מסמכים או מחשב. לאחר מכן בודקים בעמוד המוצר את המידות, החלוקה הפנימית ודרך הנשיאה. תיק צד, תיק יד ותיק גב נותנים מענה שונה; הצבע הוא חלק מהבחירה, לצד המבנה והנוחות."
     },
     {
-      "heading": "מנדרינה דאק בישראל: לבדוק דגם, צבע וזמינות",
+      "heading": "אילו תיקים של מנדרינה דאק אפשר לקנות בישראל?",
       "text": "אפשר לעבור למבחר Mandarina Duck בטופ תיק ולבחון את תמונות הדגם מכמה זוויות. המחיר, המפרט והזמינות העדכניים מופיעים בחנות. הסרטון צולם בחנות בפירנצה; המבחר בטופ תיק נפרד, ואין להסיק שכל תיק שנראה בסיור מוצע בישראל. קישור הטרולי כאן הוא הצעה מתוך המבחר המקומי, ולא זיהוי של דגם מסוים בסרטון."
     }
   ],
@@ -104,7 +104,7 @@ export const galleryVideos: readonly GalleryVideo[] = [
     firstPublishedOn: "2026-11-22",
     durationSeconds: 20,
     title: "מטריית Knirps מתקפלת ליום גשום בעיר",
-    seoTitle: "מטרייה מתקפלת Knirps ליום בעיר",
+    seoTitle: "מטרייה מתקפלת Knirps US.050 ליום בעיר",
     seoDescription: "מטריית קנירפס US.050 אדומה בתנועה בעיר ובתמונות פתוחות וסגורות. צפו בסרטון ובחרו מטרייה מתקפלת בחנות טופ תיק.",
     liveCopy: ["גשם בעיר, וקצת צבע בדרך.", "מטריית Knirps US.050 אדומה עם פתיחה ידנית."],
     eyebrow: "מטריות ליום יום",
@@ -134,8 +134,8 @@ export const galleryVideos: readonly GalleryVideo[] = [
     slug: "choosing-55cm-trolley",
     file: "02-cabin-trolley",
     firstPublishedOn: "2026-11-06",
-    title: "מזוודת סמסונייט Intuo 55 ס״מ לנסיעות עבודה וחופשות",
-    seoTitle: "מזוודת סמסונייט Intuo 55 ס״מ: טרולי עם תא למחשב",
+    title: "טרולי סמסונייט Intuo Easy Access עם תא קדמי למחשב",
+    seoTitle: "טרולי סמסונייט Intuo Easy Access בגודל 55 ס״מ עם תא למחשב",
     seoDescription: "מחפשים מזוודה לנסיעת עבודה או לחופשה קצרה? הכירו את Samsonite Intuo Easy Access בגודל 55 ס״מ, עם תא קדמי למחשב ואפשרות הרחבה.",
     liveCopy: ["מזוודת טרולי למי שרוצים שהמחשב יהיה נגיש במהלך הנסיעה.", "Samsonite Intuo Easy Access: תא קדמי למחשב ולטאבלט ואפשרות הרחבה."],
     eyebrow: "מדריך לנסיעה",

@@ -112,7 +112,7 @@ body {
     white-space: nowrap;
   }
   .m-slogan {
-    font-family: var(--font-great-vibes), cursive;
+    font-family: inherit;
     font-size: 14px;
     color: var(--ink-soft);
     margin-top: 1px;

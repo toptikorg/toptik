@@ -24,15 +24,15 @@ export const lifestyleArticles: readonly GalleryArticle[] = stories.map((story) 
       alt: story.alt,
       width: 1536,
       height: 1024,
-      caption: "המחשת אווירה שנוצרה בבינה מלאכותית; הדמויות והמקום בדיוניים.",
+      caption: "תמונת אווירה להמחשה. את צילומי הדגמים עצמם תוכלו לראות בעמודי המוצרים.",
     },
     content: <>
       {story.sections.map((section) => <section key={section.heading}>
         <h2>{section.heading}</h2>
         {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </section>)}
-      <aside aria-label="מוצר מהגלריה בהקשר לכתבה">
-        <h2>מהגלריה, לדרך שלכם</h2>
+      <aside aria-label="ציוד לנסיעה">
+        <h2>מה כדאי לקחת לנסיעה?</h2>
         <p>{story.productIntro}</p>
         <ArticleProductCards skus={[story.productSku]} descriptionOverrides={{ [story.productSku.replace(/[^A-Z0-9]/g, "").replace(/TU$/, "")]: story.productIntro }} />
       </aside>

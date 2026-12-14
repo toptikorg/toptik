@@ -11,8 +11,10 @@ test("multi-brand gallery keeps one short visible note; status line carries the 
   assert.doesNotMatch(source, /className="brand-wordmark">MANDARINA DUCK/);
   // 2026-09-30: the long explanation was replaced, per the owner, with this short note;
   // the dynamic status line (brand › category · range of total) in CarouselGrid carries the numbers.
-  assert.match(source, /הגלריה של TopTik מאפשרת להכיר כל דגם, להשוות תמונות, זוויות ומידות, ולבחור בביטחון/);
-  assert.match(source, /לבחירת מותג, לחצו על שם המותג מעל הקולקציה/);
+  const note = source.match(/<p className="carousel-showroom-note"[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(note && note.replace(/<[^>]+>/g, "").trim().length < 180);
+  assert.match(note, /תמונ[^.]*הגדל/);
+  assert.match(note, /לחצו על שם המותג בראש העמוד/);
   assert.match(source, /carousel-showroom-note/);
   assert.match(source, /brandLabel=\{brandLabel\}/);
   assert.match(source, /category=\{activeCategory\}/);

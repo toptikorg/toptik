@@ -1,3 +1,4 @@
+import { shopperCardTitle } from "@/lib/carousel/shopper-card-title";
 import { getPublicCarouselPayload } from "@/lib/carousel/public-payload";
 import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
@@ -28,7 +29,7 @@ async function loadEntries(): Promise<readonly IndexEntry[]> {
       if (hrefKey) seenHrefs.add(hrefKey);
       seenTitles.add(titleKey);
       const key = hrefKey ?? `title:${titleKey}`;
-      entries.push({ key, title: item.title, href });
+      entries.push({ key, title: shopperCardTitle(item), href });
     }
     return entries;
   } catch (error) {

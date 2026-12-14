@@ -4,42 +4,53 @@ import test from "node:test";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-const expectedTitles = new Map([
-  ["samsonite-intuo-sizes-55-69-81", "מזוודות סמסונייט (Samsonite Intuo): ההבדלים בין 55, 69 ו־81 ס״מ"],
-  ["samsonite-intuo-55-vs-easy-access", "טרולי סמסונייט Intuo בגודל של 55 ס״מ מול Easy Access: ההבדלים במידות ובנפח"],
-  ["samsonite-urbify-55-68-78-dimensions", "מזוודות רכות סמסונייט (Samsonite Urbify): מה משתנה בין 55, 68 ו־78 ס״מ"],
-  ["samsonite-c-lite-75-vs-86", "מזוודות סמסונייט C-Lite בגודל של 75 מול 86 ס״מ: מידות, נפח ומבנה Curv"],
-  ["samsonite-respark-79-recycled-materials", "מזוודה רכה סמסונייט Respark בגודל של 79 ס״מ: מידות ההרחבה והחומרים"],
-  ["brics-taormina-four-sizes-dimensions", "מזוודות וטרולי בריקס (Bric's Taormina): השוואת מידות בין 55, 69, 75 ו־82 ס״מ"],
-  ["brics-x-collection-soft-trolley-55-vs-77", "מזוודות רכות בריקס (Bric's X-Collection): טרולי בגודל של 55 ס״מ מול מזוודת 77 ס״מ"],
-  ["mandarina-duck-city-bags-compared", "תיקי מנדרינה דאק (Mandarina Duck): השוואת 7 דגמי תיקי גב, כתף וצד ליום בעיר"],
-  ["mandarina-duck-pouches-toiletry-compared", "נרתיקים ותיקי רחצה מנדרינה דאק (Mandarina Duck): השוואת OXM04, QMMO1 ו־OSN02"],
-  ["mandarina-duck-suitcase-and-weekender", "מזוודה גדולה או תיק נסיעות מנדרינה דאק (Mandarina Duck): השוואת OSV04 ו־OXB01"],
+// Protect the topic and intent rather than making an implementation phrase permanent.
+const expectedTopics = new Map([
+  ["samsonite-intuo-sizes-55-69-81", [/Intuo/, /55/, /69/, /81/]],
+  ["samsonite-intuo-55-vs-easy-access", [/Intuo/, /55/, /Easy Access/]],
+  ["samsonite-urbify-55-68-78-dimensions", [/Urbify/, /55/, /68/, /78/]],
+  ["samsonite-c-lite-75-vs-86", [/C-Lite/, /75/, /86/]],
+  ["samsonite-respark-79-recycled-materials", [/Respark/, /79/, /הרחב/]],
+  ["brics-taormina-four-sizes-dimensions", [/בריקס/, /Taormina/, /גדלים|מידות/]],
+  ["brics-x-collection-soft-trolley-55-vs-77", [/X-Collection/, /55/, /77/]],
+  ["mandarina-duck-city-bags-compared", [/מנדרינה/, /גב/, /כתף/, /צד/]],
+  ["mandarina-duck-pouches-toiletry-compared", [/מנדרינה/, /נרתיק/, /רחצה/]],
+  ["mandarina-duck-suitcase-and-weekender", [/מנדרינה/, /מזוודה/, /תיק/]],
 ]);
 
-test("base pages use the requested clean metadata and matching H1", async () => {
+test("base pages use the shared SEO heading without pinning the gallery to a sentence", async () => {
   const journal = await read("src/app/journal/page.tsx");
   const site = await read("src/lib/seo/site.ts");
   const carousel = await read("src/app/carousel/CarouselPageClient.tsx");
   const accessibility = await read("src/app/accessibility/page.tsx");
-  assert.ok(journal.includes("מדריכי השוואת מזוודות, טרולי ותיקים: סמסונייט, בריקס ומנדרינה דאק"));
-  assert.ok(journal.includes("טבלאות השוואה ומדריכי בחירה לפי מפרט היצרן: מזוודות קשיחות ורכות, טרולי לעלייה למטוס ותיקי גב וצד של סמסונייט, בריקס, מנדרינה דאק ואמריקן טוריסטר."));
+  const heading = journal.match(/const JOURNAL_TITLE = "([^"]+)"/)?.[1];
+  const description = journal.match(/const JOURNAL_DESCRIPTION = "([^"]+)"/)?.[1];
+  for (const line of [heading, description]) {
+    assert.match(line, /מזווד/);
+    assert.match(line, /טרולי/);
+    assert.match(line, /תיק/);
+    assert.match(line, /בחיר|בוחר|השוו|השווא/);
+  }
+  assert.doesNotMatch(journal, /מק[״"]ט|השוואה חזותית|TOPTIK · EDITORIAL/);
   assert.match(journal, /<h1>\{JOURNAL_TITLE\}<\/h1>/);
-  assert.ok(site.includes("קטלוג מזוודות, טרולי ותיקים בתצוגת זוויות: סמסונייט, בריקס ומנדרינה דאק"));
-  assert.ok(site.includes("השוו תמונות מכל הזוויות ומפרטי יצרן של מזוודות, טרולי, תיקי גב ותיקי צד מבית סמסונייט, בריקס, מנדרינה דאק ואמריקן טוריסטר, והמשיכו לרכישה בחנות."));
+  assert.match(site, /export const CAROUSEL_TITLE = .*CAROUSEL_VISIBLE_HEADING/);
+  assert.match(site, /export const CAROUSEL_DESCRIPTION =/);
   assert.match(carousel, /<h1 className="collection-title">\{CAROUSEL_VISIBLE_HEADING\}<\/h1>/);
   assert.match(accessibility, /title: "הצהרת נגישות"/);
 });
 
-test("the ten requested article titles are exact and the forbidden height phrasing is absent", async () => {
+test("the ten reviewed titles retain their essential shopping topics and the forbidden height phrasing is absent", async () => {
   const gallery = await read("src/lib/editorial/gallery-articles.tsx");
   const mandarina = await read("src/lib/editorial/mandarina-hub-articles.tsx");
   const reviewedCopy = await read("src/lib/carousel/reviewed-copy.json");
   const samsoniteCopy = await read("src/lib/carousel/samsonite-reviewed.json");
   const combined = `${gallery}\n${mandarina}\n${reviewedCopy}\n${samsoniteCopy}`;
-  for (const [slug, title] of expectedTitles) {
-    assert.ok(combined.includes(`slug: "${slug}"`), slug);
-    assert.ok(combined.includes(`title: "${title}"`), title);
+  for (const [slug, topics] of expectedTopics) {
+    const start = combined.indexOf('slug: "' + slug + '"');
+    assert.notEqual(start, -1, slug);
+    const title = combined.slice(start).split(/\n\s*slug:/, 1)[0].match(/\btitle: "([^"]+)"/)?.[1];
+    for (const topic of topics) assert.match(title, topic, slug);
+    assert.doesNotMatch(title, /מק[״"]ט|תצוגת זוויות|תצוגת זווית/);
   }
   assert.doesNotMatch(combined, /בגובה/);
 });

@@ -27,7 +27,7 @@ const common = {
 
 const intuoUpscapeContent = <>
   <p>סדרות Intuo ו־Upscape של סמסונייט (Samsonite) הן שתי סדרות מזוודות קשיחות מרכזיות, העשויות מפוליפרופילן עם אפשרות הרחבה ובטנה פנימית נשלפת הניתנת לשטיפה. ההשוואה מציגה את נתוני היצרן של שתי הסדרות זו לצד זו בדגמי העלייה למטוס בגודל של 55 ס״מ, כולל גרסאות Easy Access עם תא מחשב קדמי, ובדגמים הגדולים בגודל של 81 ס״מ.</p>
-  <h2>טבלת השוואת מפרט יצרן: Samsonite Intuo מול Samsonite Upscape</h2>
+  <h2>מידות, משקל ונפח בכל דגם</h2>
   <Table label="השוואת Samsonite Intuo מול Upscape" headings={["דגם וגודל", "מק״ט בגלריה", "מידות חיצוניות", "נפח", "משקל", "מאפיינים בולטים"]} rows={[
     ["Intuo בגודל של 55 ס״מ", "KL909001", "55 × 40 × 20 / 23 ס״מ", "39 / 45 ליטר", "2.3 ק״ג", "גלגלים כפולים, מנעול TSA ובטנה נשלפת"],
     ["Upscape בגודל של 55 ס״מ", "KJ109001", "55 × 40 × 20 / 23 ס״מ", "39 / 45 ליטר", "2.3 ק״ג", "גלגלים כפולים בולמי זעזועים ובטנה נשלפת"],
@@ -45,7 +45,7 @@ const intuoUpscapeContent = <>
 
 const hardSoftContent = <>
   <p>כאשר משווים בין מזוודה קשיחה למזוודה רכה בתוך קטלוג סמסונייט, שתי הסדרות המקבילות המלאות בגלריה הן Intuo, בעלת מעטפת פוליפרופילן קשיחה, ו־Urbify, בעלת מעטפת בד מפוליאסטר ממוחזר. שתיהן כוללות ארבעה גלגלים כפולים, מנעול TSA ואפשרות הרחבה בכל המידות.</p>
-  <h2>טבלת גדלים מקבילים: Intuo מול Urbify</h2>
+  <h2>מידות, נפח ומשקל של מזוודות בגודל דומה</h2>
   <Table label="השוואת Intuo הקשיחה מול Urbify הרכה" headings={["קטגוריית גודל", "דגם ומק״ט", "חומר", "מידות סגור / מורחב", "נפח", "משקל"]} rows={[
     ["טרולי עלייה למטוס", "Intuo 55, KL909001", "פוליפרופילן", "55 × 40 × 20 / 23 ס״מ", "39 / 45 ליטר", "2.3 ק״ג"],
     ["טרולי עלייה למטוס", "Urbify 55, KO709005", "פוליאסטר ממוחזר", "55 × 40 × 23 / 26 ס״מ", "39 / 46 ליטר", "2.3 ק״ג"],
@@ -64,7 +64,7 @@ const hardSoftContent = <>
 
 const largeSuitcasesContent = <>
   <p>בבחירת מזוודה קשיחה גדולה לבטן המטוס, המשקל העצמי של המזוודה הריקה הוא נתון חשוב. בגלריה מוצגות שתי גישות של Samsonite: סדרת C-Lite העשויה מחומר Curv™, פוליפרופילן ארוג, וסדרת Intuo העשויה מפוליפרופילן קשיח עם מנגנון הרחבה.</p>
-  <h2>נתוני היצרן בגדלים הגדולים</h2>
+  <h2>משקל, נפח ואחריות בכל גודל</h2>
   <Table label="השוואת C-Lite מול Intuo בגדלים הגדולים" headings={["דגם וגודל", "מק״ט", "מידות", "נפח", "משקל", "אחריות"]} rows={[
     ["C-Lite בגודל של 75 ס״מ", "S209004", "75 × 51 × 31 ס״מ", "94 ליטר", "2.8 ק״ג", "10 שנים"],
     ["Intuo בגודל של 75 ס״מ", "KL909003", "75 × 52 × 31 / 34 ס״מ", "105 / 115 ליטר", "3.6 ק״ג", "5 שנים"],
@@ -79,7 +79,7 @@ const largeSuitcasesContent = <>
 
 const laptopBackpacksContent = <>
   <p>בחירת תיק גב למחשב נייד של סמסונייט תלויה בגודל המחשב, במשקל העצמי על הגב ובשאלה אם התיק משמש רק למשרד או גם לנסיעות עבודה. בגלריה זמינות חמש סדרות עסקיות: PRO-DLX 6, Biz2Go, Guardit Classy 2.0, Guardit 3.0 ו־Mysight.</p>
-  <h2>מפרט יצרן של תיקי הגב</h2>
+  <h2>מידות, נפח ומשקל לפי גודל המחשב</h2>
   <Table label="השוואת תיקי גב למחשב של Samsonite" headings={["דגם", "מק״ט", "מחשב וטאבלט", "מידות", "נפח", "משקל"]} rows={[
     ["Guardit 3.0", "KR209001 / KR201001", "14.1 ו־10.5 אינץ׳", "40 × 29 × 18 ס״מ", "17.5 ליטר", "0.7 ק״ג"],
     ["Guardit 3.0", "KR209002", "15.6 ו־10.5 אינץ׳", "44 × 30 × 20 ס״מ", "22.5 ליטר", "0.7 ק״ג"],
@@ -107,7 +107,7 @@ const urbanGrooveBackpacksContent = <>
   ]} />
   <h2>מה ההבדל בשימוש?</h2>
   <p>UG16 קטן וקל יותר, ולכן מתאים למי שמחפש תיק יום יומי בסיסי. UG25 Tote מוסיף נפח, תא למחשב בגודל של עד 15.6 אינץ׳, כיס לבקבוק ושרוול לחיבור לידית מזוודה. המבנה העליון המתקפל מאפשר לסגור את התיק באבזם.</p>
-  <h2>הצבעים הזמינים בגלריה</h2>
+  <h2>אילו צבעים יש לכל דגם?</h2>
   <p>UG16 מופיע בשחור. UG25 Tote מופיע בשחור, ירוק, כחול אבן וכחול כהה. ההבדל בין ארבעת המק״טים הוא הצבע, בעוד המידות, הנפח והמשקל זהים לפי דפי הסדרה.</p>
   <ArticleProductCards skus={["24G09048", "24G09057", "24G54057", "24GA4057", "24G77057"]} />
 </>;
@@ -160,13 +160,13 @@ const mandarinaTrolleysContent = <>
 
 const md20Content = <>
   <p>סדרת MD20 מזוהה עם מנדרינה דאק בזכות הלוגו התלת־ממדי וחלוקת הכיסים. בגלריה מופיעה הקולקציה בשלוש מהדורות חומר השומרות על גזרות מבוקשות של תיקי צד ותיקי גב: MD20 הקלאסית, MD20 Leather ו־MD20 Lux 2.0.</p>
-  <h2>שלוש מהדורות MD20</h2>
+  <h2>במה נבדלים החומרים והגימורים?</h2>
   <Table label="השוואת מהדורות MD20" headings={["תת־סדרה", "חומר וגימור", "דגמי תיקי גב", "תיקי צד", "גוונים"]} rows={[
     ["MD20", "בד Mitrix סינתטי קל", "QMT39, QMT71, QMTZ4", "QMTX5, QMT58, QMTV8", "שחור, פלדה, טאופ, ענבר, בורדו ועוד"],
     ["MD20 Leather", "עור במרקם טבעי", "TKTZ4", "TKTV8, TKT34", "שחור וטאופ חם"],
     ["MD20 Lux 2.0", "בד בגימור מבריק ומתכתי", "UYT39, UYTT1, UYTZ4", "UYTX5, UYTV1, UYTV8", "כסוף וחום עמוק"],
   ]} />
-  <h2>איך להתאים את הדגם המדויק?</h2>
+  <h2>איך מוצאים את אותה גזרה בחומר אחר?</h2>
   <p>הסיומת של דגם המשפחה מסמנת גזרה מקבילה. כך, גזרת תיק הגב 39 קיימת ב־MD20 וב־Lux 2.0, וגזרת Z4 קיימת בשלוש המהדורות. גם גזרת תיק הצד V8 קיימת בבד, בעור וב־Lux 2.0.</p>
   <p>בסדרת MD20 הקלאסית אפשר להשלים את התיק בנרתיק ארגון, תיק רחצה או פאוץ׳ בגוונים תואמים.</p>
   <ArticleProductCards skus={["P10QMT3901V", "P10QMTX501V", "P10QMT5809K", "P10TKTV8001", "P10TKTZ4001", "P10UYT39466", "P10UYTX5466"]} />
@@ -207,7 +207,7 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     updatedAt: "2026-11-05",
     category: "השוואת דגמים",
     title: "סמסונייט Intuo או Upscape? השוואת משקל ונפח בגדלים 55 ו־81 ס״מ",
-    description: "השוואה בין סדרות המזוודות הקשיחות Samsonite Intuo ו־Upscape מפוליפרופילן: מידות, נפח בליטרים, משקל, גלגלים וגרסאות Easy Access בגודל של 55 ו־81 ס״מ.",
+    description: "השוו משקל, נפח ומידות של מזוודות סמסונייט Intuo ו־Upscape בגודל 55 ו־81 ס״מ, כולל גרסאות Easy Access בגודל 55 ס״מ עם תא קדמי למחשב.",
     standfirst: "נתוני היצרן של Intuo ו־Upscape זה לצד זה, מטרולי עלייה למטוס ועד מזוודה גדולה בגודל של 81 ס״מ.",
     readingMinutes: 4,
     hero: { src: `${STORE}/cdn/shop/files/01-868538ee7e64.jpg?v=1788460841&width=1200`, alt: "מזוודת טרולי קשיחה סמסונייט Upscape בגודל של 55 ס״מ בצבע שחור", width: 1200, height: 1200, caption: "Samsonite Upscape בגודל של 55 ס״מ" },
@@ -220,7 +220,7 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     slug: "samsonite-hard-vs-soft-intuo-vs-urbify",
     updatedAt: "2026-11-05",
     category: "השוואת דגמים",
-    title: "מזוודה קשיחה או רכה של סמסונייט: השוואת Samsonite Intuo מול Urbify",
+    title: "מזוודה קשיחה או רכה? סמסונייט Intuo מול Urbify",
     description: "מתלבטים בין מזוודה קשיחה למזוודת בד של סמסונייט? השוואת Samsonite Intuo מפוליפרופילן מול Urbify מפוליאסטר ממוחזר לפי מידות, נפח ומשקל בכל הגדלים.",
     standfirst: "השוואה בין מעטפת קשיחה למעטפת בד, לפי מידות, נפח, משקל ואופן הפתיחה בכל גודל.",
     readingMinutes: 4,
@@ -234,8 +234,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     slug: "samsonite-c-lite-curv-vs-intuo-large-suitcases",
     updatedAt: "2026-11-05",
     category: "השוואת מידות וארגון",
-    title: "מזוודות גדולות של סמסונייט: השוואת C-Lite מחומר Curv מול Intuo בגודל של 75 ו־81 ס״מ",
-    description: "השוואת מזוודות גדולות Samsonite C-Lite מחומר Curv מול Samsonite Intuo מפוליפרופילן: פערי משקל, נפח בליטרים ואחריות בגודל של 75 עד 86 ס״מ.",
+    title: "מזוודות גדולות של סמסונייט, מה ההבדל בין C-Lite ל־Intuo?",
+    description: "השוואת משקל ונפח בין שתי מזוודות בגודל 75 ס״מ, וגם בין C-Lite בגודל 86 ס״מ לבין Intuo בגודל 81 ס״מ. מה מוסיפה ההרחבה של Intuo?",
     standfirst: "C-Lite הקלה מול Intuo המתרחבת, עם נתוני משקל, נפח, חומר ואחריות בגדלים הגדולים.",
     readingMinutes: 3,
     hero: { src: `${STORE}/cdn/shop/files/01-ed7a6e3065b6.jpg?v=1787390986&width=1200`, alt: "מזוודה קשיחה גדולה Samsonite C-Lite מחומר Curv לצד Samsonite Intuo", width: 1200, height: 1200, caption: "Samsonite C-Lite לצד Samsonite Intuo" },
@@ -247,8 +247,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "samsonite-laptop-backpacks-pro-dlx-6-vs-biz2go-vs-guardit",
     category: "תיקים ליום יום ולעבודה",
-    title: "תיקי גב למחשב נייד סמסונייט: השוואת Guardit 3.0, Mysight, Biz2Go ו־PRO-DLX 6",
-    description: "השוואת תיקי גב למחשב של סמסונייט בגודל של 14.1, 15.6 ו־17.3 אינץ׳: Guardit 3.0, Mysight, Guardit Classy 2.0, Biz2Go ו־PRO-DLX 6 לפי מידות, נפח ומשקל.",
+    title: "תיק גב למחשב של סמסונייט, איזו מחמש הסדרות מתאימה לכם?",
+    description: "מה גודל המחשב שמתאים לכל תיק וכמה התיק שוקל? השוואה בין Guardit 3.0, Guardit Classy 2.0, Mysight, Biz2Go וגם PRO-DLX 6 של סמסונייט.",
     standfirst: "חמש סדרות עסקיות של Samsonite בהשוואת גודל מחשב, מידות, נפח, משקל ואבזור.",
     readingMinutes: 5,
     hero: { src: `${STORE}/cdn/shop/files/KM203009-front.jpg?v=1790926266&width=1200`, alt: "תיקי גב למחשב נייד של סמסונייט מסדרות PRO-DLX 6, Biz2Go, Guardit ו־Mysight", width: 1200, height: 1200, caption: "תיקי גב למחשב של Samsonite" },
@@ -267,7 +267,7 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     slug: "american-tourister-urban-groove-ug16-vs-ug25-backpacks",
     category: "תיקים ליום יום ולעבודה",
     title: "תיקי גב אמריקן טוריסטר Urban Groove: השוואת UG16 מול UG25 Tote",
-    description: "השוואת תיקי הגב American Tourister Urban Groove UG16 ו־UG25 Tote לפי מידות, נפח, משקל, תא מחשב וצבעים, עם קישורים לחמשת הדגמים בגלריה ובחנות.",
+    description: "מה ההבדל בין תיקי הגב Urban Groove של אמריקן טוריסטר? השוואת מידות, משקל ונפח של UG16 ושל UG25 Tote, כולל תא המחשב בדגם הגדול יותר.",
     standfirst: "UG16 הקל לשימוש יום יומי מול UG25 Tote עם תא למחשב בגודל של עד 15.6 אינץ׳, בארבעה צבעים.",
     readingMinutes: 3,
     hero: { src: `${STORE}/cdn/shop/files/24G09057.webp?v=1792839461&width=1200`, alt: "תיק גב למחשב American Tourister Urban Groove UG25 Tote בצבע שחור", width: 1200, height: 1200, caption: "American Tourister Urban Groove UG25 Tote" },
@@ -295,8 +295,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "brics-taormina-vs-x-collection-hard-and-soft-luggage",
     category: "השוואת דגמים",
-    title: "מזוודות וטרולי בריקס (Bric's): השוואת Taormina הקשיחה מול X-Collection הרכה",
-    description: "השוואה בין שתי סדרות המזוודות של בית העיצוב האיטלקי Bric's: סדרת Taormina הקשיחה מפוליקרבונט מול X-Collection הרכה בגודל של 55 עד 82 ס״מ.",
+    title: "מזוודות בריקס, Taormina קשיחה או X-Collection רכה?",
+    description: "השוו את המשקל, המידות והכיסים של מזוודות בריקס בשתי הסדרות. מה מקבלים בטרולי בגודל 55 ס״מ ומה משתנה בדגמים הגדולים?",
     standfirst: "Taormina הקשיחה מול X-Collection הרכה, מהטרולי בגודל של 55 ס״מ ועד מזוודה גדולה בגודל של 82 ס״מ.",
     readingMinutes: 4,
     hero: { src: `${STORE}/cdn/shop/files/bah08454078-front.jpg?v=1791050091&width=1200`, alt: "מזוודות בריקס Bric's Taormina בירוק זית לצד קולקציית X-Collection", width: 1200, height: 1200, caption: "Bric's Taormina ו־X-Collection" },
@@ -308,8 +308,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "mandarina-duck-trolleys-logoduck-vs-zephyr-vs-eco-coated",
     category: "השוואת דגמים",
-    title: "טרולי מנדרינה דאק (Mandarina Duck) לעלייה למטוס: Logoduck+, Zephyr, Eco Coated ו־Smile & Go",
-    description: "השוואת דגמי הטרולי של Mandarina Duck לעלייה למטוס בגודל של 55 ס״מ: Logoduck+ הקשיח, Zephyr ו־Eco Coated הרכים, ודגם Smile & Go המשלב טרולי ותרמיל גב.",
+    title: "איך בוחרים טרולי של מנדרינה דאק לעלייה למטוס?",
+    description: "במה נבדלים ארבעה דגמי טרולי של מנדרינה דאק? השוו בין מעטפת קשיחה, בד רך וטרולי שאפשר לשאת גם על הגב.",
     standfirst: "ארבע סדרות טרולי של Mandarina Duck, עם השוואת חומר, משקל ואופן נשיאה.",
     readingMinutes: 4,
     hero: { src: `${STORE}/cdn/shop/files/P10OTV01651-01.jpg?v=1790853604&width=1200`, alt: "טרולי מנדרינה דאק Mandarina Duck לעלייה למטוס בגודל של 55 ס״מ", width: 1200, height: 1200, caption: "טרולי Mandarina Duck לעלייה למטוס" },
@@ -321,8 +321,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "mandarina-duck-md20-vs-md20-leather-vs-md20-lux-bags",
     category: "תיקים ליום יום ולעבודה",
-    title: "תיקי מנדרינה דאק מסדרת MD20: השוואת בד MD20 מול MD20 Leather ו־MD20 Lux 2.0",
-    description: "השוואה בין שלוש גרסאות סדרת MD20 של Mandarina Duck: בד ה־Mitrix הקל, גרסת העור MD20 Leather וגרסת MD20 Lux 2.0 בתיקי גב, תיקי צד ונרתיקים.",
+    title: "תיקי MD20 של מנדרינה דאק בבד, בעור ובגימור מבריק",
+    description: "מה ההבדל בין MD20, גרסת העור MD20 Leather וגרסת הבד המבריקה MD20 Lux 2.0? כך מוצאים את אותה גזרה של תיק גב או תיק צד בגימורים שונים.",
     standfirst: "אותן גזרות מבוקשות בשלוש מהדורות חומר וגימור שונות של משפחת MD20.",
     readingMinutes: 4,
     hero: { src: "https://cdn.shopify.com/s/files/1/0622/8082/7130/files/P10QMT3901V-01.jpg?v=1790851433", alt: "תיקי גב ותיקי צד מנדרינה דאק Mandarina Duck מסדרת MD20", width: 1200, height: 1200, caption: "משפחת תיקי Mandarina Duck MD20" },
@@ -334,8 +334,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "mandarina-duck-mellow-leather-vs-revival-vs-daisy-bags",
     category: "תיקים ליום יום ולעבודה",
-    title: "תיקי צד ותיקי גב מנדרינה דאק: השוואת Mellow Leather מעור מול Revival 2.0 ו־Daisy",
-    description: "איך לבחור תיק של Mandarina Duck ליום יום? השוואת סדרת העור הרך Mellow Leather מול סדרת Revival 2.0 הקלה לנסיעות וסדרת תיקי הצד Daisy לפי חומר ושימוש.",
+    title: "תיק בד או תיק עור של מנדרינה דאק? Mellow Leather מול Revival ו־Daisy",
+    description: "השוו את תיקי העור של Mellow Leather לתיקי הבד של Revival 2.0 ולתיקי הצד של Daisy לפי צורת הנשיאה והשימוש היומיומי.",
     standfirst: "שלוש משפחות תיקים של Mandarina Duck, מעור רך ועד בד קל וגמיש ליום יום ולנסיעות.",
     readingMinutes: 4,
     hero: { src: `${STORE}/cdn/shop/files/P10FZP61B09-01.jpg?v=1790852586&width=1200`, alt: "קולקציית Mandarina Duck Mellow Leather לצד סדרות Revival 2.0 ו־Daisy", width: 1200, height: 1200, caption: "Mellow Leather, Revival 2.0 ו־Daisy" },
@@ -347,8 +347,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "underseat-and-wheeled-business-bags-urbify-vs-brics-vs-eco-coated",
     category: "תיקים ליום יום ולעבודה",
-    title: "תיקי נסיעות, תיק פיילוט ותיק גב על גלגלים: השוואת סמסונייט Urbify, בריקס X-Collection ומנדרינה דאק",
-    description: "מחפשים תיק נסיעות לתא הנוסעים או תיק פיילוט על גלגלים? השוואת תיק בשלוש דרכים Samsonite Urbify, תיק פיילוט Bric's X-Collection ותיקי Mandarina Duck.",
+    title: "מה מתאים לנסיעה קצרה, תיק נסיעות, תיק פיילוט או תיק גב על גלגלים?",
+    description: "תיק נסיעות של סמסונייט, תיק פיילוט של בריקס או אחד משלושת התיקים של מנדרינה דאק? השוו דרכי נשיאה ואפשרויות חיבור לטרולי.",
     standfirst: "פתרונות לנסיעה קצרה ולעבודה, מתיק אישי מתחת למושב ועד תיק פיילוט ותיק גב על גלגלים.",
     readingMinutes: 4,
     hero: { src: `${STORE}/cdn/shop/files/P10OXB01001-01.jpg?width=1200`, alt: "תיקי נסיעות, תיקי פיילוט ותיקי גב על גלגלים של סמסונייט, בריקס ומנדרינה דאק", width: 1200, height: 1200, caption: "תיקי נסיעות ועבודה של Samsonite, Bric's ו־Mandarina Duck" },

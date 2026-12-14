@@ -3,9 +3,15 @@ import Link from "next/link";
 import { AccessibilityStatement } from "@/components/AccessibilityStatement";
 import { AccessibilityWidget } from "@/components/AccessibilityWidget";
 
-export const metadata: Metadata = {
+const copy = {
   title: "הצהרת נגישות",
-  description: "אמצעי נגישות ועזרה ברורה לגלישה בגלריה ובמגזין של טופ תיק בטלפון ובמחשב.",
+  description: "איך מגדילים את הטקסט, מנווטים במקלדת ומקבלים עזרה בגלישה באתר טופ תיק? פרטי הנגישות באתר ובסניפים ודרכי יצירת קשר.",
+};
+
+export const metadata: Metadata = {
+  ...copy,
+  openGraph: { ...copy, type: "website", locale: "he_IL", siteName: "TopTik", url: "/accessibility" },
+  twitter: { ...copy, card: "summary" },
   alternates: { canonical: "/accessibility" },
 };
 

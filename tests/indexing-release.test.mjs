@@ -22,11 +22,12 @@ test("public root metadata allows indexing and contains the GSC ownership token"
   ]);
 });
 
-test("robots permits public HTML and its two render resources, blocks other APIs, and advertises the canonical sitemap", () => {
+test("robots permits public HTML and its render resources, blocks other APIs, and advertises the canonical sitemap", () => {
   const result = robots();
   assert.deepEqual(result.rules, {
     userAgent: "*",
-    allow: ["/", "/api/carousel$", "/api/carousel?", "/api/img-trim?"],
+    allow: ["/", "/api/carousel$", "/api/carousel?",
+      "/api/carousel/first-page$", "/api/carousel/first-page?", "/api/img-trim?"],
     disallow: "/api/",
   });
   assert.equal(result.sitemap, "https://landing.toptik.co.il/sitemap.xml");
@@ -74,7 +75,9 @@ test("private surfaces remain nofollow while the public gallery explicitly allow
   }
 });
 
-test("public home title remains a semantic H1 without changing its visual class", async () => {
+test("public home keeps its wordmark and names the products in one Hebrew H1", async () => {
   const home = await read("src/app/page.tsx");
-  assert.match(home, /<h1 className="title">TOPTIK COLLECTION<\/h1>/);
+  assert.match(home, /<div className="title">TOPTIK COLLECTION<\/div>/);
+  assert.equal(home.match(/<h1\b/g)?.length, 1);
+  assert.match(home, /<h1 [^>]*dir="rtl"[^>]*>[^<]*מזוודות[^<]*תיקי[^<]*<\/h1>/);
 });

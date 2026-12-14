@@ -7,9 +7,15 @@ import stories from "@/lib/editorial/knirps-stories.json";
 import styles from "@/components/editorial/Journal.module.css";
 import local from "./page.module.css";
 
+const copy = {
+  title: "מטריות Knirps מתקפלות, פתיחה ידנית או אוטומטית? | טופ תיק",
+  description: "השוו בין מטריות קנירפס לפי האורך כשהן סגורות, רוחב הכיסוי בגשם ואופן הפתיחה. בחרו דגם שמתאים לתיק שלכם ועברו לחנות טופ תיק לרכישה.",
+};
+
 export const metadata: Metadata = {
-  title: "מטריות Knirps: דגמים, מנגנוני פתיחה וצבעים | TopTik",
-  description: "מטריות קנירפס מתקפלות, השוואת פתיחה ידנית ו־Duomatic, תמונות פתוחות וסגורות ומדריכים לבחירה ולטיפול. לפרטים ולרכישה בחנות טופ תיק.",
+  ...copy,
+  openGraph: { ...copy, type: "website", locale: "he_IL", siteName: "TopTik", url: "/knirps" },
+  twitter: { ...copy, card: "summary" },
   alternates: { canonical: "/knirps" },
   robots: { index: true, follow: true },
 };
@@ -23,7 +29,7 @@ export default function KnirpsPage() {
     </nav>
     <header className={styles.archiveHero}>
       <p className={styles.eyebrow}>KNIRPS</p>
-      <h1>מטריות Knirps ליום בעיר</h1>
+      <h1>איך בוחרים מטרייה מתקפלת של Knirps?</h1>
       <p>לדרך לעבודה, ליום בעיר ולתיק שמלווה אותך. כאן אפשר להשוות מנגנוני פתיחה, לראות את המטרייה פתוחה וסגורה ולבחור דגם וצבע. המחיר, המפרט והזמינות העדכניים מופיעים בחנות.</p>
     </header>
     <KnirpsFit gallery />

@@ -14,6 +14,18 @@ export function syncSlideHeight(swiper: Swiper, source: "slides" | "image") {
   }
 }
 
+// A batch of decoded images changes one active slide. Measure its final height
+// once per frame per instance, including after filters replace the Swiper.
+const pendingHeight = new WeakSet<Swiper>();
+export function scheduleImageHeight(swiper: Swiper) {
+  if (swiper.destroyed || pendingHeight.has(swiper)) return;
+  pendingHeight.add(swiper);
+  requestAnimationFrame(() => {
+    pendingHeight.delete(swiper);
+    syncSlideHeight(swiper, "image");
+  });
+}
+
 /** Swiper transforms pages; they must never acquire a second native scroll offset.
  * Keep this synchronous with Swiper events, before React commits the next render.
  */

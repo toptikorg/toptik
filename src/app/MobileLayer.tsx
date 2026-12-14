@@ -72,7 +72,7 @@ export default function MobileLayer({ isCarouselEnabled = true }: MobileLayerPro
       <header className="m-topbar">
         <div className="m-brand">
           <div className="m-title">TOPTIK COLLECTION</div>
-          <div className="m-slogan">Move in Style.</div>
+          <div className="m-slogan" dir="rtl">מזוודות ותיקי נסיעות בטופ תיק</div>
         </div>
         <div className="m-topbar-actions">
           <span className="m-wa-label">צ&#39;וטטו עימנו</span>

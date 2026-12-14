@@ -98,7 +98,7 @@ export default function Home() {
         {/* Hero — desktop landscape (1366x666) */}
         <Image
           src={homePageImage}
-          alt="TopTik Hero"
+          alt=""
           fill
           preload
           sizes="100vw"
@@ -108,7 +108,7 @@ export default function Home() {
         {/* Hero — mobile portrait — Next image pipeline serves AVIF/WebP at deviceSize widths */}
         <Image
           src="/hero-mobile-sizes/hero-mobile-414.png"
-          alt="TopTik Hero Mobile"
+          alt=""
           fill
           sizes="(max-width: 414px) 100vw, 414px"
           className="hero-img hero-mobile"
@@ -123,11 +123,11 @@ export default function Home() {
         {/* ─── TOP NAVBAR (restored to original) ─── */}
         <header className="navbar">
           <div className="brand">
-            <h1 className="title">TOPTIK COLLECTION</h1>
-            <div className="slogan">Move in Style. Travel with Purpose.</div>
+            <div className="title">TOPTIK COLLECTION</div>
+            <h1 className="slogan" dir="rtl">מזוודות ותיקי נסיעות בטופ תיק</h1>
           </div>
 
-          <nav aria-label="Primary" dir="rtl">
+          <nav aria-label="ניווט ראשי" dir="rtl">
             {navItems.map((item) => (
               <a key={item.href} href={item.href}>
                 {item.label}
@@ -324,7 +324,9 @@ export default function Home() {
           white-space: nowrap;
         }
         .brand .slogan {
-          font-family: var(--font-great-vibes), cursive;
+          font-family: inherit;
+          margin: 0;
+          font-weight: 400;
           font-size: clamp(13px, 1.5vw, 19px);
           color: var(--ink-soft);
           margin-top: 2px;

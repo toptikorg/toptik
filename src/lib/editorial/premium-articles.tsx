@@ -19,7 +19,7 @@ export const premiumArticles: readonly GalleryArticle[] = stories.map((story) =>
     width: 1536,
     height: 1024,
     href: "/carousel",
-    caption: "תמונת אווירה שנוצרה בבינה מלאכותית; הדמויות, המקום והכבודה להמחשה. לצפייה בדגמים האמיתיים לחצו על הקישורים בהמשך.",
+    caption: "תמונת אווירה להמחשה. את צילומי הדגמים עצמם תוכלו לראות בעמודי המוצרים.",
   },
   content: <>
     {story.sections.map((section) => <section key={section.heading}>

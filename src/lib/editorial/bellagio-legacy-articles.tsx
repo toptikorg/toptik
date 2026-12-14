@@ -22,7 +22,7 @@ export const bellagioLegacyArticles: readonly GalleryArticle[] = [{
       {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </section>)}
     <section>
-      <h2>הפרטים של התיק הקרמי</h2>
+      <h2>מידות ופרטים של התיק בצבע קרם</h2>
       <ul>{story.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
       {story.images.map(image => <figure key={image.src}>
         <Image src={image.src} alt={image.alt} width={image.width} height={image.height}

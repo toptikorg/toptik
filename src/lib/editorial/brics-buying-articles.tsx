@@ -9,9 +9,9 @@ import { EditorialProductLink } from "@/components/editorial/EditorialProductRef
 export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story) => ({
   slug: story.slug,
   category: "מכירים את הדגם",
-  title: `${story.name} של בריקס | ${story.family} בתמונות`,
+  title: story.galleryTitle,
   description: story.description,
-  standfirst: story.gallery[0][1],
+  standfirst: story.description,
   publishedAt: "2026-12-06",
   updatedAt: "2026-12-12",
   readingMinutes: 3,
@@ -24,12 +24,12 @@ export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story
       {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
     </section>)}
     <section>
-      <h2>הפרטים של {story.family}</h2>
+      <h2>{story.detailsHeading}</h2>
       <ul>{story.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
     </section>
     <section>
-      <h2>התמונות והמק״טים לבחירה</h2>
-      <p>כל תמונה כאן שייכת לצבע ולמק״ט שמופיעים לצדה. בעמוד החנות אפשר לבדוק את המחיר והזמינות העדכניים לפני הבחירה.</p>
+      <h2>{story.products.length > 1 ? "השוואת הצבעים בתמונות" : "תמונות הדגם ופרטים בחנות"}</h2>
+      <p>בחרו את הקישור שמתחת לתמונה כדי לבדוק את המחיר ואת הזמינות בחנות.</p>
       {story.products.map((product) => <figure key={product.sku}>
         <Image src={product.image.src} alt={product.image.alt} width={product.image.width} height={product.image.height} sizes="(max-width: 780px) 94vw, 560px" loading="lazy" unoptimized />
         <figcaption>{product.title}. מק״ט <span dir="ltr">{product.sku}</span>.</figcaption>
@@ -38,8 +38,8 @@ export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story
     </section>
     <section>
       <h2>איך בודקים התאמה לפני הרכישה?</h2>
-      <p>התמונות עוזרות להכיר את המבנה ואת הגימורים. כדי להעריך נוחות, כדאי להשוות את המידות לציוד הרגיל שלך ולבדוק את הגישה לפתחים ואת התחושה עם משקל. אין להסיק מצילום לבדו על עמידות, אטימות או התאמה למכשיר שלא נבדקו.</p>
-      <p><a href={story.storeUrl}>למדריך הבחירה של הדגם בחנות טופ תיק</a>, עם הסבר נוסף על השימוש ועל השאלות שכדאי לבדוק.</p>
+      <p>השוו את המידות לדגם שכבר נוח לכם לשאת. אם אתם לוקחים נרתיק קשיח או מחשב, כדאי למדוד גם אותם ולבדוק שהם עוברים בפתח התא.</p>
+      <p><a href={story.storeUrl}>למדריך הבחירה של הדגם בחנות טופ תיק</a></p>
       <p><Link href="/carousel?brand=brics">להשוואת המוצרים בגלריית Bric’s</Link> · <a href="https://www.toptik.co.il/collections/brics">למבחר Bric’s בחנות</a></p>
     </section>
   </>,
