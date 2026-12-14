@@ -12,12 +12,14 @@ const { fallbackCarouselPayload, isUnavailableCarouselPayload, CAROUSEL_UNAVAILA
 const repository = await read('src/lib/carousel/repository.ts');
 const repositoryAdmin = await read('src/lib/carousel/repository-admin.ts');
 const completePages = await read('src/lib/carousel/read-complete-pages.ts');
+const publicProjection = await read('src/lib/carousel/read-public-angle-projection.ts');
 const readStart = repository.indexOf('export async function getCarouselPayload');
 const saveStart = repositoryAdmin.indexOf('export async function saveCarouselPayload');
 assert.ok(readStart > 0 && saveStart > 0);
 assert.ok(!repository.includes('saveCarouselPayload'), 'save path must not live in the public read module');
 const { makeReader, makeSaver, makeAngleReader } = await moduleFrom(`
   ${completePages.replace(/^export /gm, '')}
+  ${publicProjection.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')}
   export function makeReader(deps) {
     const { hasSupabasePublicEnv, createSupabaseServerClient, fallbackCarouselPayload, applyReviewedCopy } = deps;
     ${repository.slice(readStart).replace(/^export /gm, '')}

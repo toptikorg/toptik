@@ -1200,6 +1200,21 @@ body:has(.carousel-page) {
   font-size: 16px;
 }
 
+/* Reserve the first viewport while the fresh catalog loads. Keep the same
+   width and top edge as the real body, without changing product geometry. */
+.carousel-loading--pending {
+  width: 100%;
+  margin: 0 auto;
+  padding-block: 40px;
+  min-height: max(360px, calc(100svh - 280px));
+}
+
+/* Partial -> complete must not remove a line and move the content below it. */
+.carousel-catalog-progress {
+  min-height: 24px;
+  margin: 0;
+}
+
 .product-modal-backdrop {
   position: fixed;
   inset: 0;

@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const ID = "G-LHWB69CV2M";
+// One web stream across the gallery and Shopify preserves the journey's session.
+// Keep the previous stream's historical data; do not dual-send current events.
+const ID = "G-PEB07Y1DRC";
 const KEY = "toptik-analytics-consent-v1";
 type Choice = "granted" | "denied";
 type AnalyticsWindow = Window & {
-  "ga-disable-G-LHWB69CV2M"?: boolean;
+  "ga-disable-G-PEB07Y1DRC"?: boolean;
   toptikGalleryAnalyticsConfigured?: boolean;
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
@@ -21,7 +23,7 @@ function permitted(path: string) {
 function setConsent(choice: Choice) {
   const w = window as AnalyticsWindow;
   // Consent Mode keeps measurement cookieless until the visitor opts in.
-  w["ga-disable-G-LHWB69CV2M"] = false;
+  w["ga-disable-G-PEB07Y1DRC"] = false;
   if (!w.gtag) {
     w.dataLayer = w.dataLayer || [];
     // Google tag's documented queue uses Arguments objects.
@@ -62,6 +64,7 @@ function startMeasurement(path: string, choice: Choice) {
   setConsent(choice);
   // Deliberately omit query strings, hashes and titles that might contain input.
   w.gtag!("event", "page_view", {
+    send_to: ID,
     page_location: `https://landing.toptik.co.il${path}`,
     page_title: document.title || "גלריית TopTik",
     page_referrer: document.referrer ? new URL(document.referrer).origin : "",
@@ -80,6 +83,7 @@ function trackStoreSelection(link: HTMLAnchorElement, path: string) {
   const videoId = link.dataset.videoId;
   const listId = path.replace(/^\//, "").slice(0, 90) || "home";
   w.gtag("event", "select_item", {
+    send_to: ID,
     item_list_id: listId,
     item_list_name: path.startsWith("/journal") ? "TopTik Journal" : "TopTik Gallery",
     link_url: `https://www.toptik.co.il${url.pathname}`,
@@ -111,6 +115,7 @@ export function GalleryAnalytics() {
       const destination = new URL(link.getAttribute("href")!, window.location.href);
       if (destination.origin === window.location.origin && /^\/journal\/[a-z0-9-]+$/.test(destination.pathname)) {
         (window as AnalyticsWindow).gtag?.("event", "select_content", {
+          send_to: ID,
           content_type: path === "/carousel" ? "gallery_guide" : "journal_guide",
           content_id: destination.pathname.slice(9), source_path: path,
         });
