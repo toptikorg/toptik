@@ -1,4 +1,4 @@
-import { getCarouselPayload } from "@/lib/carousel/repository";
+import { getCarouselPayload, type GetCarouselPayloadOptions } from "@/lib/carousel/repository";
 import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
 import { appendSamsoniteItems } from "@/lib/carousel/samsonite-catalog";
 import { appendKnirpsItems } from "./knirps-catalog";
@@ -11,7 +11,7 @@ import { appendLuggageScale, readPublicLuggageScale } from "./luggage-scale";
  * excludes rows hidden by an editor. Reuse this in every public surface so
  * article product cards resolve against the same active SKUs as /api/carousel.
  */
-export async function getPublicCarouselPayload(onTiming?: (name: string, ms: number) => void) {
+export async function getPublicCarouselPayload(onTiming?: (name: string, ms: number) => void, options: Pick<GetCarouselPayloadOptions, "selectionOnly"> = {}) {
   const timed = async <T>(name: string, promise: Promise<T>): Promise<T> => {
     const start = performance.now();
     try { return await promise; }
@@ -21,7 +21,7 @@ export async function getPublicCarouselPayload(onTiming?: (name: string, ms: num
     ? import("@/lib/shopify/typed-spec-public").then(module => module.readPublicTypedSpecOverlay())
     : Promise.resolve(null);
   const [payload, classification, applySpecs, luggageScale] = await Promise.all([
-    timed("catalog", getCarouselPayload({ includeInactive: true })),
+    timed("catalog", getCarouselPayload({ includeInactive: true, ...options })),
     timed("classification", readStoreClassification()),
     timed("specs", specs),
     timed("luggageScale", readPublicLuggageScale()),

@@ -16,7 +16,7 @@ const readStart = repository.indexOf('export async function getCarouselPayload')
 const saveStart = repositoryAdmin.indexOf('export async function saveCarouselPayload');
 assert.ok(readStart > 0 && saveStart > 0);
 assert.ok(!repository.includes('saveCarouselPayload'), 'save path must not live in the public read module');
-const { makeReader, makeSaver } = await moduleFrom(`
+const { makeReader, makeSaver, makeAngleReader } = await moduleFrom(`
   ${completePages.replace(/^export /gm, '')}
   export function makeReader(deps) {
     const { hasSupabasePublicEnv, createSupabaseServerClient, fallbackCarouselPayload, applyReviewedCopy } = deps;
@@ -27,6 +27,10 @@ const { makeReader, makeSaver } = await moduleFrom(`
     const { isUnavailableCarouselPayload, adminCarouselPayloadSchema, createSupabaseServiceRoleClient, applyReviewedCopy } = deps;
     ${repositoryAdmin.slice(saveStart).replace(/^export /gm, '')}
     return saveCarouselPayload;
+  }
+  export function makeAngleReader(createSupabaseServerClient) {
+    ${repository.slice(repository.indexOf('export async function readFirstPageAngles')).replace(/^export /gm, '')}
+    return readFirstPageAngles;
   }
 `);
 
@@ -89,6 +93,60 @@ test('server refuses unavailable saves before parsing, client creation, or any D
   assert.equal(parses, 1, 'a legitimate manual zero-item catalog still reaches normal validation');
 });
 
+test('first-page selection counts complete thin angle identities and never downloads image paths', async () => {
+  for (const exactCount of [2, null]) {
+    const projections = [];
+    const client = { from(table) {
+      const data = table === 'carousel_settings' ? { autoplay_ms: 4500, transition_mode: 'curtain-fade' }
+        : table === 'shopify_gallery_public_links' ? []
+        : table === 'carousel_items' ? [{ id: 'row', title: 'Exact', cover_image_path: 'same.jpg', display_order: 0, is_active: true }]
+        : [{ id: 'a', item_id: 'row' }, { id: 'b', item_id: 'row' }];
+      const result = { data, error: null, count: table === 'carousel_item_angles' ? exactCount : null };
+      const chain = { select(columns) { projections.push({ table, columns }); return chain; },
+        order() { return chain; }, eq() { return chain; }, range() { return chain; },
+        maybeSingle() { return Promise.resolve(result); }, then(resolve, reject) { return Promise.resolve(result).then(resolve, reject); } };
+      return chain;
+    } };
+    const get = makeReader({ hasSupabasePublicEnv: () => true, fallbackCarouselPayload,
+      createSupabaseServerClient: () => client, applyReviewedCopy: item => item });
+    if (exactCount === 2) {
+      const result = await get({ includeInactive: true, selectionOnly: true });
+      assert.equal(result.items[0].angleCount, 2);
+      assert.deepEqual(result.items[0].angles, []);
+      assert.equal(result.items[0].coverImagePath, 'same.jpg');
+    } else await assert.rejects(get({ selectionOnly: true }), /GALLERY_READ_INCOMPLETE/);
+    assert.equal(projections.find(x => x.table === 'carousel_item_angles').columns, 'id,item_id');
+    await assert.rejects(get({ rawAdmin: true, selectionOnly: true }), /INVALID_ADMIN_PROJECTION/);
+  }
+});
+
+test('first-page angle paths are complete, scoped to selected identities and bounded to twelve items', async () => {
+  const id = '0edafff6-afe3-48b1-9bb5-c71c8a0b0ca1';
+  let reads = 0;
+  let receivedIds;
+  const rows = [{ id: 'a', item_id: id, image_path: 'exact-front.jpg', angle_key: 'front', angle_order: 0 },
+    { id: 'b', item_id: id, image_path: 'exact-back.jpg', angle_key: 'back', angle_order: 1 }];
+  const result = { data: rows, error: null, count: 2 };
+  const reader = makeAngleReader(() => ({ from(table) {
+    reads++;
+    assert.equal(table, 'carousel_item_angles');
+    const chain = { select() { return chain; }, in(column, ids) { assert.equal(column, 'item_id'); receivedIds = ids; return chain; },
+      order() { return chain; }, range() { return chain; }, then(resolve, reject) { return Promise.resolve(result).then(resolve, reject); } };
+    return chain;
+  } }));
+  assert.equal((await reader([])).size, 0);
+  assert.equal(reads, 0);
+  assert.deepEqual((await reader([id])).get(id).map(x => x.imagePath), ['exact-front.jpg', 'exact-back.jpg']);
+  assert.deepEqual(receivedIds, [id]);
+  await assert.rejects(reader(Array(13).fill(id)), /GALLERY_SELECTION_INVALID/);
+  await assert.rejects(reader(['not-an-id']), /GALLERY_SELECTION_INVALID/);
+  result.count = null;
+  await assert.rejects(reader([id]), /GALLERY_READ_INCOMPLETE/);
+  result.count = 2;
+  rows[1].item_id = 'another-product';
+  await assert.rejects(reader([id]), /GALLERY_SELECTION_INVALID/);
+});
+
 test('authorized admin GET returns 503 for unavailable data, not a saveable HTTP 200 catalog', async () => {
   const route = await read('src/app/api/admin/carousel/route.ts');
   const body = route.slice(route.indexOf('export async function GET'), route.indexOf('export async function PUT')).replace(/^export /gm, '');
@@ -134,8 +192,8 @@ test('admin initial/failed read cannot unlock the editor or send a replacement c
 test('public client distinguishes loading, temporary unavailable, and confirmed empty results', async () => {
   const client = await read('src/app/carousel/CarouselPageClient.tsx');
   assert.match(client, /const galleryUnavailable = isUnavailableCarouselPayload\(payload\)/);
-  assert.match(client, /isLoading \?[\s\S]*?: galleryUnavailable \?[\s\S]*?CAROUSEL_UNAVAILABLE_MESSAGE/);
-  assert.match(client, /disabled=\{isLoading \|\| galleryUnavailable\}/);
+  assert.match(client, /isLoading \|\| !firstPageMatches \?[\s\S]*?: galleryUnavailable \?[\s\S]*?CAROUSEL_UNAVAILABLE_MESSAGE/);
+  assert.match(client, /disabled=\{isLoading \|\| galleryUnavailable \|\| Boolean\(firstPage\)\}/);
   assert.match(client, /setPayload\(fallbackCarouselPayload\)/);
   assert.match(client, /אין כרגע מוצרים להצגה בגלריה/);
 });

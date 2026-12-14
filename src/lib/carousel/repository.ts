@@ -49,10 +49,12 @@ type AngleRow = {
   image_alt?: string | null;
 };
 
-type GetCarouselPayloadOptions = {
+export type GetCarouselPayloadOptions = {
   includeInactive?: boolean;
   /** Only authenticated admin routes may request stored copy and rich HTML. */
   rawAdmin?: boolean;
+  /** Fresh identity/filter projection, without downloading every image angle. */
+  selectionOnly?: boolean;
 };
 
 export async function getCarouselPayload(
@@ -64,10 +66,13 @@ export async function getCarouselPayload(
   }
 
   const supabase = createSupabaseServerClient();
+  if (options.rawAdmin && options.selectionOnly) throw new Error("INVALID_ADMIN_PROJECTION");
   const includeInactive = Boolean(options.includeInactive);
   let itemQuery = supabase
     .from("carousel_items")
-    .select("*")
+    .select<string, ItemRow>(options.selectionOnly
+      ? "id,title,description,description_html,catalog_number,source_url,cover_image_path,cover_image_alt,display_order,is_active,tech_specs,color"
+      : "*")
     .order("display_order", { ascending: true });
 
   if (!includeInactive) {
@@ -82,12 +87,15 @@ export async function getCarouselPayload(
     itemQuery,
     supabase.from("shopify_gallery_public_links")
       .select("catalog_key,product_handle,variant_id,is_published"),
-    options.rawAdmin ? Promise.resolve(null) : readCompletePages<AngleRow>((from, to) => supabase
+    options.rawAdmin ? Promise.resolve(null) : readCompletePages<AngleRow>((from, to) => {
+      const query = supabase
       .from("carousel_item_angles")
-      .select("*", { count: "exact" })
+      .select<string, AngleRow>(options.selectionOnly ? "id,item_id" : "*", { count: "exact" });
+      return query
       .order("angle_order", { ascending: true })
       .order("id", { ascending: true })
-      .range(from, to), 100_000, 1000).catch(() => null),
+      .range(from, to);
+    }, 100_000, 1000).catch(() => null),
   ]);
 
   // Never let a partial editable snapshot be saved as intentional removal.
@@ -166,7 +174,7 @@ export async function getCarouselPayload(
     items: (itemRows as ItemRow[]).map((item) => ({
       id: item.id,
       title: item.title,
-      description: item.description,
+      description: item.description ?? null,
       descriptionHtml: item.description_html ?? null,
       seoTitle: item.seo_title ?? null,
       seoDescription: item.seo_description ?? null,
@@ -181,6 +189,7 @@ export async function getCarouselPayload(
       coverImageAlt: item.cover_image_alt ?? null,
       displayOrder: item.display_order,
       isActive: item.is_active,
+      ...(options.selectionOnly ? { angleCount: (anglesByItem.get(item.id) ?? []).length } : {}),
       color: item.color ?? null,
       dimensions: item.dimensions ?? null,
       weight: item.weight ?? null,
@@ -188,7 +197,7 @@ export async function getCarouselPayload(
       availableColors: item.available_colors ?? null,
       techSpecs: item.tech_specs ?? null,
       colors: item.colors ?? null,
-      angles: (anglesByItem.get(item.id) ?? []).map((angle) => ({
+      angles: (options.selectionOnly ? [] : anglesByItem.get(item.id) ?? []).map((angle) => ({
         id: angle.id,
         itemId: angle.item_id,
         angleKey: angle.angle_key,
@@ -214,4 +223,23 @@ export async function getCarouselPayload(
       transitionMode: settingsRow?.transition_mode ?? fallbackCarouselPayload.settings.transitionMode,
     },
   };
+}
+
+/** Complete same-item angle paths for at most twelve selected public records. */
+export async function readFirstPageAngles(ids: string[]) {
+  if (!ids.length) return new Map<string, CarouselPayload["items"][number]["angles"]>();
+  if (ids.length > 12 || ids.some(id => !/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(id))) throw new Error("GALLERY_SELECTION_INVALID");
+  const supabase = createSupabaseServerClient();
+  const rows = await readCompletePages<AngleRow>((from, to) => supabase.from("carousel_item_angles")
+    .select("*", { count: "exact" }).in("item_id", ids)
+    .order("angle_order", { ascending: true }).order("id", { ascending: true }).range(from, to), 10_000, 1000);
+  const result = new Map<string, CarouselPayload["items"][number]["angles"]>();
+  for (const row of rows) {
+    if (!ids.includes(row.item_id)) throw new Error("GALLERY_SELECTION_INVALID");
+    const angles = result.get(row.item_id) ?? [];
+    angles.push({ id: row.id, itemId: row.item_id, angleKey: row.angle_key,
+      imagePath: row.image_path, imageAlt: row.image_alt ?? null, angleOrder: row.angle_order });
+    result.set(row.item_id, angles);
+  }
+  return result;
 }

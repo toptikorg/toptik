@@ -10,7 +10,7 @@ export function orderedPublicItems(items: CarouselItem[]): CarouselItem[] {
     const catalog = item.catalogNumber?.trim().toLowerCase();
     const key = catalog ? `catalog:${catalog}` : `${item.title.trim().toLowerCase()}|${item.coverImagePath.trim().toLowerCase()}`;
     const previous = deduped.get(key);
-    if (!previous || item.angles.length > previous.angles.length) deduped.set(key, item);
+    if (!previous || (item.angleCount ?? item.angles.length) > (previous.angleCount ?? previous.angles.length)) deduped.set(key, item);
   });
   return publicCollectionItems([...deduped.values()]);
 }

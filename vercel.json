@@ -2,6 +2,9 @@
   "functions": {
     "src/app/api/carousel/route.ts": {
       "regions": ["syd1"]
+    },
+    "src/app/api/carousel/first-page/route.ts": {
+      "regions": ["syd1"]
     }
   },
   "crons": [
