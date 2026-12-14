@@ -94,6 +94,19 @@ export function applyStoreClassification(items: CarouselItem[], index: Map<strin
         specs: [...(item.techSpecs?.specs ?? []), { heading: "פרטי מוצר", items: [{ label: "מותג", value: identity.vendor }] }] } };
     }
     if (value.brand !== brandForItem(classified)?.key) return item;
+    // One existing gallery item has a separately created storefront listing.
+    // Require the exact, unique public variant. A draft, a missing catalog,
+    // an unpublished binding or a different colour cannot supply this link.
+    const identity = value.identity;
+    if (classified.isActive && classified.shopifyLink == null &&
+        classified.id === "1e38395c-0c91-4a31-9df8-9645a4f555b2" &&
+        classified.catalogNumber === "P10ZJT06-24U-TU" && value.brand === "mandarina-duck" &&
+        identity?.sku === "P10ZJT0624U" && identity.handle === "p10zjt0624u" &&
+        identity.variantId === "68867140845818") {
+      classified = { ...classified, shopifyLink: {
+        handle: identity.handle, variantId: identity.variantId, isPublished: true,
+      } };
+    }
     return { ...classified, series: value.series,
       ...(value.category ? { techSpecs: { ...(classified.techSpecs ?? { specs: [], colors: [] }), category: value.category } } : {}) };
   });

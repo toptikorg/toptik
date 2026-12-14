@@ -9,6 +9,7 @@ type ReviewedCopy = {
   sourceUrls: string[];
   specs: Array<{ label: string; value: string }>;
   expectedLegacyTechSpecs: CachedTechSpecs | null;
+  additionalLegacyTechSpecs?: CachedTechSpecs[];
 };
 
 const reviewedCopies = copyData as Record<string, ReviewedCopy>;
@@ -73,7 +74,8 @@ export function applyReviewedCopy<T extends {
 }>(item: T): T {
   const copy = reviewedCopyFor(item.catalogNumber);
   if (!copy) return applyPublicLanguage(item);
-  const replaceSpecs = sameJsonValue(item.techSpecs ?? null, copy.expectedLegacyTechSpecs);
+  const replaceSpecs = sameJsonValue(item.techSpecs ?? null, copy.expectedLegacyTechSpecs) ||
+    copy.additionalLegacyTechSpecs?.some(snapshot => sameJsonValue(item.techSpecs, snapshot));
   return applyPublicLanguage({
     ...item,
     title: item.title === copy.expectedLegacyTitle ? copy.title : item.title,

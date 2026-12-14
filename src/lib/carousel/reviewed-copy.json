@@ -1976,15 +1976,23 @@
       },
       {
         "label": "כיסים חיצוניים",
-        "value": "כיסי רוכסן קדמיים, אחוריים וצדדיים"
+        "value": "ארבעה כיסי רוכסן, אחד בחזית, אחד בגב ואחד בכל צד"
       },
       {
         "label": "כיסים פנימיים",
-        "value": "כיס רוכסן ושני כיסים לטלפון"
+        "value": "כיס רוכסן ושני כיסים פתוחים לטלפון"
       },
       {
         "label": "נשיאה",
         "value": "ביד או על הכתף"
+      },
+      {
+        "label": "מידות",
+        "value": "רוחב 35 ס״מ, גובה 30 ס״מ ועומק 16 ס״מ"
+      },
+      {
+        "label": "משקל",
+        "value": "500 גרם"
       }
     ],
     "expectedLegacyTechSpecs": {
@@ -2049,6 +2057,71 @@
           "swatchUrl": null
         }
       ]
-    }
+    },
+    "additionalLegacyTechSpecs": [
+      {
+        "specs": [
+          {
+            "items": [
+              {
+                "label": "סגירה",
+                "value": "Exposed zip"
+              },
+              {
+                "label": "אבזרים",
+                "value": "Personalized metal Mandarina Duck logo"
+              }
+            ],
+            "heading": "חיצוני"
+          },
+          {
+            "items": [
+              {
+                "label": "כיס רוכסן פנימי 1",
+                "value": ""
+              },
+              {
+                "label": "internal patch כיסי טלפון 2",
+                "value": ""
+              }
+            ],
+            "heading": "פנימי"
+          },
+          {
+            "items": [
+              {
+                "label": "100% פוליאסטר",
+                "value": ""
+              },
+              {
+                "label": "חומר",
+                "value": "ניילון"
+              }
+            ],
+            "heading": "הרכב"
+          },
+          {
+            "items": [
+              {
+                "label": "משקל",
+                "value": "0.5 ק\"ג"
+              },
+              {
+                "label": "מידות",
+                "value": "30 × 35 × 16 ס\"מ"
+              }
+            ],
+            "heading": "מידות"
+          }
+        ],
+        "colors": [
+          {
+            "hex": null,
+            "name": "Gun Metal",
+            "swatchUrl": null
+          }
+        ]
+      }
+    ]
   }
 }
