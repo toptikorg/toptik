@@ -104,6 +104,41 @@ test("spec repair ignores JSON key order but preserves every new manual change",
   assert.deepEqual(applyReviewedCopy(reordered), reordered, "section order is a meaningful change");
 });
 
+test("Active Lux Gun Metal repairs only the two complete audited snapshots", () => {
+  const catalogNumber = "P10ZJT06-24U-TU";
+  const entry = copy[catalogNumber];
+  const [mixed] = entry.additionalLegacyTechSpecs;
+  assert.equal(mixed.specs[0].items[0].value, "Exposed zip");
+  assert.equal(mixed.colors[0].name, "Gun Metal");
+  for (const snapshot of [entry.expectedLegacyTechSpecs, mixed]) {
+    const item = {catalogNumber, title:"שם ידני", description:"תיאור ידני", techSpecs:structuredClone(snapshot)};
+    const result = applyReviewedCopy(item);
+    assert.deepEqual(result, {...item, techSpecs:{colors:snapshot.colors, specs:[{heading:"פרטי מוצר", items:entry.specs}]}});
+    assert.deepEqual(item.techSpecs, snapshot);
+    assert.deepEqual(applyReviewedCopy(result), result);
+    const values = Object.fromEntries(result.techSpecs.specs[0].items.map(row => [row.label, row.value]));
+    assert.match(values["מידות"], /רוחב 35.*גובה 30.*עומק 16/);
+    assert.equal(values["משקל"], "500 גרם");
+    assert.match(values["כיסים חיצוניים"], /ארבעה.*רוכסן.*חזית.*גב.*בכל צד/);
+    assert.match(values["כיסים פנימיים"], /רוכסן.*שני.*פתוחים.*טלפון/);
+    assert.doesNotMatch(JSON.stringify(values), /פוליאסטר|ניילון|patch|Exposed zip/i);
+    for (const other of ["P10SJT06-24U-TU", "P10ZJT06-651-TU", "P10ZJT06-06A-TU"]) {
+      assert.deepEqual(applyReviewedCopy({...item, catalogNumber:other}).techSpecs, snapshot);
+    }
+    for (const edit of [
+      s => { s.specs[0].items[0].value = "רוכסן כפול"; },
+      s => { s.colors[0].name = "אפור כהה"; },
+      s => { s.specs.reverse(); },
+      s => { s.category = "fashion-bags"; },
+    ]) {
+      const edited = structuredClone(item);
+      edit(edited.techSpecs);
+      const before = structuredClone(edited);
+      assert.deepEqual(applyReviewedCopy(edited), before);
+    }
+  }
+});
+
 test("unverified products expose only identity specs and suppress stale modal fallback", async () => {
   for (const sku of ["P10JNV05465", "P10JNV0508Q", "P10GXV24A32", "P10UJV24-A92-TU"]) {
     const entry = copy[sku];

@@ -39,6 +39,24 @@ const storeSource=readFileSync('src/lib/carousel/store-classification.ts','utf8'
  .replace('import "server-only";','').replace('"./brands"',JSON.stringify(brands)).replace('"./series"',JSON.stringify(seriesModuleUrl));
 const {classificationIndex,applyStoreClassification}=await import(moduleUrl(storeSource));
 
+test('Active Lux shopper requires its exact public Gun Metal variant and preserves editor decisions',()=>{
+ const row={...item('P10ZJT06-24U-TU','mandarina-duck'),id:'1e38395c-0c91-4a31-9df8-9645a4f555b2',shopifyLink:null};
+ const variant={sku:'P10ZJT0624U',id:68867140845818};
+ const product={vendor:'Mandarina Duck',handle:'p10zjt0624u',tags:[],variants:[variant],product_type:'תיק כתף'};
+ const link={handle:product.handle,variantId:String(variant.id),isPublished:true};
+ const apply=(r,products)=>applyStoreClassification([r],products && classificationIndex(products))[0].shopifyLink;
+ assert.deepEqual(apply(row,[product]),link);
+ assert.equal(row.shopifyLink,null);
+ for(const products of [null,[],[product,product],[{...product,vendor:'Samsonite'}],[{...product,handle:'wrong'}],
+    ...['P10SJT0624U','P10ZJT06651','P10ZJT0606A','P10-ZJT06-24U'].map(sku=>[{...product,variants:[{...variant,sku}]}]),
+    [{...product,variants:[{...variant,id:variant.id+1}]}]]) assert.equal(apply(row,products),null);
+ for(const changes of [{isActive:false},{id:'other'},{catalogNumber:'P10SJT06-24U-TU'},{catalogNumber:'P10ZJT06-651-TU'},
+   {catalogNumber:'P10ZJT06-06A-TU'},{shopifyLink:{...link,isPublished:false}},{shopifyLink:{...link,handle:'editor'}}]){
+   const edited={...row,...changes};
+   assert.deepEqual(apply(edited,[product]),edited.shopifyLink);
+ }
+});
+
 test('published store identity restores all 16 missing brands before public gallery filtering',()=>{
  const fixture=JSON.parse(readFileSync('tests/fixtures/gallery-brand-recovery-20261126.json','utf8'));
  const before=structuredClone(fixture.items);
