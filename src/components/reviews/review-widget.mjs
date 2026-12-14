@@ -53,7 +53,9 @@ export function mountReviewWidget(host, branches, options = {}) {
   const link = make('a', 'tt-review-direct', 'כתבו ביקורת ב־Google');
   link.target = '_blank'; link.rel = 'noopener noreferrer';
   const back = button('tt-review-back', 'בחירת סניף אחר');
-  detail.append(branchTitle, qrStatus, qr, hint, link, back);
+  // Keep a destinationless anchor out of the document, including hidden dialogs.
+  // A selected verified branch supplies the destination before it is attached.
+  detail.append(branchTitle, qrStatus, qr, hint, back);
   const note = make('p', 'tt-review-note', 'הביקורת נכתבת ב־Google ונפתחת בלשונית חדשה. ייתכן שתידרש התחברות לחשבון Google.');
   content.append(close, title, intro, choices, detail, note); dialog.append(content);
   let lastChoice = null;
@@ -68,13 +70,14 @@ export function mountReviewWidget(host, branches, options = {}) {
       qr.src = options.qrSources?.[b.id] || `${options.assetOrigin || ''}${b.qrPath}`;
       qr.alt = `קוד QR לכתיבת ביקורת על סניף ${b.name}`;
       link.href = b.reviewUrl;
+      detail.insertBefore(link, back);
       choices.hidden = true; intro.hidden = true; detail.hidden = false;
       branchTitle.focus();
     };
     choices.append(choice);
     branchChoices.set(b.id, choice);
   });
-  const reset = () => { choices.hidden = false; intro.hidden = false; detail.hidden = true; };
+  const reset = () => { choices.hidden = false; intro.hidden = false; detail.hidden = true; link.remove(); };
   back.onclick = () => { reset(); lastChoice?.focus(); };
   let opener = null, restoreScroll = null, frame = 0, disposed = false;
   const visible = el => !!el && !el.hidden && el.getClientRects().length > 0 && win.getComputedStyle(el).visibility !== 'hidden';

@@ -9,7 +9,8 @@ function environment({ delayedScrollLayout = false, layoutFrames = 1 } = {}) {
   const doc = { activeElement: null };
   class Element {
     constructor(tag) { this.tagName = tag; this.children = []; this.hidden = false; this.isConnected = true; this.listeners = {}; this.style = { getPropertyValue: () => '', getPropertyPriority: () => '', removeProperty() {}, setProperty() {} }; nodes.push(this); }
-    append(...els) { this.children.push(...els); }
+    append(...els) { for (const el of els) { el.parent = this; el.isConnected = true; this.children.push(el); } }
+    insertBefore(el, ref) { if (el.parent) el.remove(); const index = this.children.indexOf(ref); if (index < 0) throw new Error('Reference is not a child'); this.children.splice(index, 0, el); el.parent = this; el.isConnected = true; }
     prepend(el) { this.children.unshift(el); }
     setAttribute() {}
     removeAttribute() {}
@@ -21,7 +22,7 @@ function environment({ delayedScrollLayout = false, layoutFrames = 1 } = {}) {
     showModal() { this.open = true; }
     close() { this.open = false; doc.activeElement = doc.body; this.listeners.close?.(); }
     click() { this.onclick?.({ currentTarget: this }); }
-    remove() { this.isConnected = false; }
+    remove() { this.isConnected = false; if (this.parent) this.parent.children = this.parent.children.filter(c => c !== this); this.parent = null; }
   }
   const win = {
     HTMLDialogElement: Element, scrollX: 0, scrollY: 250,
@@ -37,8 +38,29 @@ function environment({ delayedScrollLayout = false, layoutFrames = 1 } = {}) {
   const host = new Element('div'); host.ownerDocument = doc;
   const branches = ['gan', 'ramat', 'weiz'].map(id => ({ id, name: id, address: id, verified: true, reviewUrl: `https://g.page/r/${id}/review`, qrPath: `/reviews/${id}.svg` }));
   const cleanup = mountReviewWidget(host, branches);
-  return { doc, cleanup, find: cls => nodes.find(n => n.className === cls), flush: () => { if (--pendingLayout <= 0) settled = true; const pending = [...frames.values()]; frames.clear(); pending.forEach(cb => cb()); } };
+  return { doc, cleanup, branches, findAll: cls => nodes.filter(n => n.className === cls), find: cls => nodes.find(n => n.className === cls), flush: () => { if (--pendingLayout <= 0) settled = true; const pending = [...frames.values()]; frames.clear(); pending.forEach(cb => cb()); } };
 }
+
+test('review link enters the document only with a selected verified destination and resets between branches', () => {
+  const env = environment();
+  const detail = env.find('tt-review-detail'), link = env.find('tt-review-direct');
+  assert.equal(detail.children.includes(link), false);
+  env.find('tt-review-header').click();
+  for (const [index, choice] of env.findAll('tt-review-choice').entries()) {
+    choice.click();
+    assert.equal(detail.children.includes(link), true);
+    assert.equal(link.href, env.branches[index].reviewUrl);
+    assert.equal(detail.children.filter(n => n === link).length, 1);
+    env.find('tt-review-back').click();
+    assert.equal(detail.children.includes(link), false);
+    assert.equal(env.doc.activeElement, choice);
+  }
+  env.findAll('tt-review-choice')[0].click();
+  env.find('tt-review-close').click(); env.flush();
+  env.find('tt-review-header').click();
+  assert.equal(detail.children.includes(link), false);
+  env.cleanup();
+});
 
 for (const opener of ['tt-review-fab', 'tt-review-header']) {
   for (const route of ['close button', 'native close', 'backdrop']) {
