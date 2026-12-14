@@ -1,3 +1,4 @@
+import localFont from "next/font/local";
 import type { Metadata } from "next";
 import Image from "next/image";
 import homePageImage from "../../images/images_from_mandarina/Home_page.png";
@@ -7,6 +8,22 @@ import { InfoMenu } from "@/components/InfoMenu";
 import { AccessibilityWidget } from "@/components/AccessibilityWidget";
 import { isCarouselEnabled } from "@/lib/carousel/feature-flag";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
+
+// These two display faces are exclusive to the landing page. Keep their
+// preloads off the gallery, guides and video routes.
+const greatVibes = localFont({
+  src: "./fonts/GreatVibes-Regular.woff2",
+  variable: "--font-great-vibes",
+  weight: "400",
+  display: "swap",
+});
+
+const playfair = localFont({
+  src: "./fonts/PlayfairDisplay[wght].woff2",
+  variable: "--font-playfair",
+  weight: "400 700",
+  display: "swap",
+});
 
 const navItems = [
   { href: "#deals", label: "מבצעים" },
@@ -76,7 +93,7 @@ export default function Home() {
   const carouselEnabled = isCarouselEnabled();
 
   return (
-    <div className="page">
+    <div className={`page ${greatVibes.variable} ${playfair.variable}`}>
       <div className="stage" data-variant="v1" id="main-content">
         {/* Hero — desktop landscape (1366x666) */}
         <Image

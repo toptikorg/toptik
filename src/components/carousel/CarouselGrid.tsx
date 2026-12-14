@@ -246,26 +246,12 @@ export function CatalogCard({
             }}
           />
 
-          {/* top: view angles */}
-          {interactive && <button
-            className="catalog-card-cta catalog-card-cta--icon"
-            disabled={controlsDisabled}
-            tabIndex={controlsDisabled ? -1 : undefined}
-            onMouseEnter={(e) => {
-              e.stopPropagation();
-              if (!controlsDisabled) preloadAngleImages(item);
-            }}
-            onFocus={() => { if (!controlsDisabled) preloadAngleImages(item); }}
-            onTouchStart={(e) => e.stopPropagation()}
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenItem(item, e.currentTarget);
-            }}
-            aria-label={`הגדלה וזוויות נוספות עבור ${item.title}`}
-          >
-            <Image src="/magnifier.png" width={53} height={53} alt="" aria-hidden="true" className="catalog-card-cta-icon" />
-          </button>}
-
+          {/* The entire image already opens this view by pointer, Enter or Space. */}
+          {interactive && (
+            <span className="catalog-card-cta catalog-card-cta--icon" aria-hidden="true">
+              <Image src="/magnifier.png" width={53} height={53} alt="" className="catalog-card-cta-icon" />
+            </span>
+          )}
         </div>
         {/* Keep colour buttons outside the image's keyboard and pointer target. */}
         {colorChooser}

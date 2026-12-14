@@ -20,7 +20,7 @@ test('the touch-target block exists and applies to phones only', () => {
 
 test('a single chooser is a sibling of the clickable image and each labelled button owns its entire target', () => {
   assert.equal(grid.split('{colorChooser}').length - 1, 1);
-  assert.match(grid, /className="catalog-card-image-wrap"[\s\S]*?<\/button>}\s*<\/div>\s*(?:\{\/\*.*?\*\/}\s*)?\{colorChooser}/);
+  assert.match(grid, /className="catalog-card-image-wrap"[\s\S]*?<\/span>\s*\)}\s*<\/div>\s*(?:\{\/\*.*?\*\/}\s*)?\{colorChooser}/);
   assert.match(grid, /aria-label=\{swatch\.name\}[\s\S]*?!swatch\.hex \? swatch\.name : \(\s*<span aria-hidden="true" style=\{colorSwatchStyle\(swatch\)\}/);
   const target = globals.match(/^\.catalog-card-color-dot \{([^}]+)}/m)?.[1] || '';
   assert.match(target, /width: var\(--swatch-target\);/);
@@ -79,4 +79,13 @@ test('the Videos header links and the Journal store links get a comfortable tap 
   const media767 = journal.slice(journal.lastIndexOf('@media (max-width: 767px) {'));
   assert.match(media767, /\.storeGuides ul\s*\{\s*gap:\s*0;\s*\}/);
   assert.match(media767, /\.storeGuides a\s*\{\s*display:\s*inline-flex;\s*align-items:\s*center;\s*min-height:\s*40px;\s*\}/);
+});
+
+test('the magnifier and the product photo use one focusable action, separate from colour choices', () => {
+  const image = grid.split('className="catalog-card-image-wrap"')[1].split('{colorChooser}')[0];
+  assert.match(image, /role=\{interactive \? "button"/);
+  assert.match(image, /event\.key === "Enter" \|\| event\.key === " "/);
+  assert.match(image, /<span className="catalog-card-cta catalog-card-cta--icon" aria-hidden="true">/);
+  assert.doesNotMatch(image, /<button|<a\s/);
+  assert.match(globals, /\.catalog-card-cta--icon \{\s*pointer-events: none;/);
 });

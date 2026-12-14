@@ -2,7 +2,7 @@
   <defs>
     <filter id="leatherPores" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency="1.5 1.5" numOctaves="1" seed="9" stitchTiles="stitch" result="n" />
-    <feDiffuseLighting in="n" surfaceScale="2.0" diffuseConstant="1.1" lightingColor="#4a423a" result="e">
+    <feDiffuseLighting in="n" surfaceScale="2.0" diffuseConstant="1.1" lighting-color="#4a423a" result="e">
     <feDistantLight azimuth="245" elevation="55" />
     </feDiffuseLighting>
     </filter>

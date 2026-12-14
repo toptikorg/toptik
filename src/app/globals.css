@@ -2886,6 +2886,7 @@ body:has(.carousel-page) {
    Strip the old text-pill look; keep the element's positioning/centering and any
    calibrated translate/scale. currentColor drives the inline SVG. */
 .catalog-card-cta--icon {
+  pointer-events: none;
   background: transparent;
   border: 0;
   padding: 0;

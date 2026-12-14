@@ -33,6 +33,17 @@ test('stitchable background filters run on bounded tiles and stay out of the ful
     assert.ok(css.includes('url("/' + asset + '") repeat'));
     assert.match(svg, /viewBox="0 0 256 256"/);
     assert.match(svg, /<feTurbulence .*stitchTiles="stitch"/);
-    assert.doesNotMatch(svg, /<script|href=|<foreignObject/);
+    assert.match(svg, /lighting-color="#[a-f0-9]{6}"/);
+    assert.doesNotMatch(svg, /lightingColor|<script|href=|<foreignObject/);
+  }
+});
+
+test('only the home page preloads the display faces used exclusively there', () => {
+  const home = read('src/app/page.tsx');
+  const root = read('src/app/layout.tsx');
+  for (const name of ['greatVibes', 'playfair']) {
+    assert.ok(home.includes('const ' + name + ' = localFont('));
+    assert.ok(home.includes(name + '.variable'));
+    assert.ok(!root.includes(name));
   }
 });
