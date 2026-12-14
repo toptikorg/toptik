@@ -1,13 +1,12 @@
-"""Rebuild the two gallery faces locally, from the licensed originals only.
+"""Rebuild the gallery headings locally from the licensed Heebo file.
 
 Use Python 3.14 with fonttools==4.69.1, brotli==1.2.0, uharfbuzz==0.57.0.
 Run python scripts/gallery-fonts.py --write, then run without flags to verify.
-Not a build dependency. Keep src/app/fonts/licenses/{heebo,rubik}-OFL.txt.
+Not a build dependency. Keep src/app/fonts/licenses/heebo-OFL.txt.
 """
 import argparse
 import io
 import re
-import string
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -20,7 +19,6 @@ TITLE = re.search(r'CAROUSEL_VISIBLE_HEADING\s*=\s*"([^"]+)"',
                   (APP.parent / "lib/seo/site.ts").read_text("utf8"))[1]
 TEASERS = re.findall(r'title: "([^"]+)"', (APP.parent / "components/carousel/GalleryContentSections.tsx").read_text("utf8"))
 HEADINGS = [TITLE, "לראות את ההבדלים מקרוב", "כל המותגים", *TEASERS]
-COMMON = HEBREW + string.ascii_letters + string.digits + string.punctuation + "  ·₪€£×°®™©–—‘’“”•…«»‹›Éé"
 
 
 def shape_font(path):
@@ -41,7 +39,9 @@ def positions(font, text, weight):
             for info, pos in zip(buf.glyph_infos, buf.glyph_positions)]
 
 
-def generate(name, chars, samples, write):
+def generate(write):
+    name = "Heebo"
+    chars = HEBREW + "".join(HEADINGS)
     src = APP / "fonts" / f"{name}[wght].woff2"
     dst = APP / "carousel" / f"gallery-{name.lower()}.woff2"
     face = TTFont(src, recalcTimestamp=False)
@@ -67,7 +67,7 @@ def generate(name, chars, samples, write):
             raise ValueError("copyright or license metadata missing")
     before, after = shape_font(src), shape_font(dst)
     for weight in range(int(original["fvar"].axes[0].minValue), 701, 100):
-        for line in samples:
+        for line in HEADINGS:
             if positions(before, line, weight) != positions(after, line, weight):
                 raise ValueError(f"{name} {weight}: spacing changed for {line}")
     print(name, len(codepoints), src.stat().st_size, dst.stat().st_size, "verified")
@@ -77,5 +77,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    generate("Heebo", HEBREW + "".join(HEADINGS), HEADINGS, args.write)
-    generate("Rubik", COMMON, [*HEADINGS, COMMON, "מספר קטלוגי: P10JNV05465", "Smile & Go", "Bric’s", "₪ 1,234.50"], args.write)
+    generate(args.write)
