@@ -8,10 +8,16 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const source = stripTypeScriptTypes(read('src/lib/carousel/first-page-request.ts'));
 const { firstPageUrl, firstPagePreload } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 
-test('one matching early hint for a fresh first page, with no unrelated query parameters', () => {
+test('one matching early hint for a fresh first page, with no unrelated query parameters', async () => {
+  const config = stripTypeScriptTypes(read('next.config.ts'));
+  const { default: next } = await import('data:text/javascript;base64,' + Buffer.from(config).toString('base64'));
+  const [rule] = (await next.headers()).filter(rule => rule.source === '/carousel');
+  assert.deepEqual(rule.missing.filter(c => c.type === 'query').map(c => c.key), ['brand', 'category', 'series']);
+  assert.ok(rule.missing.some(c => c.type === 'header' && c.key === 'rsc'));
+  assert.deepEqual(rule.headers, [{ key: 'Link', value: '</api/carousel/first-page>; rel=preload; as=fetch; crossorigin=anonymous; fetchpriority=high' }]);
   const path = '/api/carousel/first-page';
   for (const [search, suffix] of [
-    ['', ''], ['?utm_source=ignored&gclid=abcd', ''],
+    ['', ''], ['?utm_source=ignored&gclid=abcd', ''], ['?series=', ''],
     ['?brand=mandarina-duck&brand=wrong&series=', '?brand=mandarina-duck'],
     ['?series=A+B&private=x&category=bags&brand=brics', '?brand=brics&category=bags&series=A+B'],
     ['?series=תיק', '?series=' + encodeURIComponent('תיק')],
@@ -24,6 +30,12 @@ test('one matching early hint for a fresh first page, with no unrelated query pa
     };
     vm.runInNewContext(firstPagePreload, { document, location: { search }, URLSearchParams });
     assert.equal(firstPageUrl(search), path + suffix);
+    const fromHeader = rule.missing.filter(c => c.type === 'query').every(c => !new URLSearchParams(search).has(c.key));
+    if (fromHeader) {
+      assert.equal(hints.length, 0);
+      assert.equal(firstPageUrl(search), path);
+      continue;
+    }
     assert.deepEqual(hints, [{ tag: 'link', href: path + suffix, rel: 'preload', as: 'fetch',
       crossOrigin: 'anonymous', fetchPriority: 'high' }]);
   }

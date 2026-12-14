@@ -545,6 +545,7 @@ body:has(.carousel-page) {
 /* Keep all page content above the leather background. */
 .carousel-header,
 .carousel-page-body,
+.carousel-whatsapp-contact,
 .carousel-loading { position: relative; z-index: 1; }
 
 .carousel-header {

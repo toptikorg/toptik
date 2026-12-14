@@ -13,14 +13,16 @@ export function firstPageUrl(search: string): string {
   return path + (query.size ? `?${query}` : "");
 }
 
-// Static HTML cannot know the current filters. Start exactly one matching
-// high-priority preload before hydration. No data or user input is serialized
+// The unfiltered document already has an HTTP Link header. For a filtered
+// visit start its own hint before hydration. No data or user input is serialized
 // into the script. The ordinary fetch still works on client navigation, or if
 // this hint is blocked. A link hint is not an application response cache.
 export const firstPagePreload = `(() => {
   const params = new URLSearchParams(location.search);
+  const filters = ${JSON.stringify(keys)};
+  if (!filters.some(key => params.has(key))) return;
   const query = new URLSearchParams();
-  for (const key of ${JSON.stringify(keys)}) {
+  for (const key of filters) {
     const value = params.get(key);
     if (value) query.set(key, value);
   }
