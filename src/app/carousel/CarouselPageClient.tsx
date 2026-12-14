@@ -244,29 +244,7 @@ export default function CarouselPageClient() {
   return (
     <main className="carousel-page" id="main-content" data-mobile-store-page="carousel">
       <MobileStoreBar page="carousel" />
-      {/* Black-leather background — texture generated entirely by SVG filters
-          (no image asset), with 5 stacked lighting/texture layers above a
-          #070605 base. Sits behind all content. */}
-      <svg width="0" height="0" className="leather-defs" aria-hidden="true">
-        <filter id="leatherGrain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.5 0.5" numOctaves="3" seed="14" stitchTiles="stitch" result="noise" />
-          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.1" result="alpha" />
-          <feSpecularLighting in="noise" surfaceScale="4.2" specularConstant="0.9" specularExponent="14" lightingColor="#8a7d6c" result="spec">
-            <feDistantLight azimuth="245" elevation="42" />
-          </feSpecularLighting>
-          <feDiffuseLighting in="noise" surfaceScale="4.0" diffuseConstant="1.15" lightingColor="#6a5e52" result="diff">
-            <feDistantLight azimuth="245" elevation="42" />
-          </feDiffuseLighting>
-          <feComposite in="spec" in2="diff" operator="over" result="emboss" />
-          <feComposite in="emboss" in2="alpha" operator="in" result="grain" />
-        </filter>
-        <filter id="leatherPores" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="1.5 1.5" numOctaves="1" seed="9" stitchTiles="stitch" result="n" />
-          <feDiffuseLighting in="n" surfaceScale="2.0" diffuseConstant="1.1" lightingColor="#4a423a" result="e">
-            <feDistantLight azimuth="245" elevation="55" />
-          </feDiffuseLighting>
-        </filter>
-      </svg>
+      {/* Tile the two stitched textures. Only the lighting gradients span the page. */}
       <div className="carousel-leather-bg" aria-hidden="true">
         <div className="leather-layer leather-grain" />
         <div className="leather-layer leather-pores" />

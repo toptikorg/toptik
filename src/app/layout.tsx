@@ -10,23 +10,9 @@ const italiana = localFont({
   display: "swap",
 });
 
-const greatVibes = localFont({
-  src: "./fonts/GreatVibes-Regular.woff2",
-  variable: "--font-great-vibes",
-  weight: "400",
-  display: "swap",
-});
-
 const rubik = localFont({
   src: "./fonts/Rubik[wght].woff2",
   variable: "--font-rubik",
-  weight: "400 700",
-  display: "swap",
-});
-
-const playfair = localFont({
-  src: "./fonts/PlayfairDisplay[wght].woff2",
-  variable: "--font-playfair",
   weight: "400 700",
   display: "swap",
 });
@@ -87,7 +73,7 @@ export default function RootLayout({
     <html lang="he" dir="rtl" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${italiana.variable} ${greatVibes.variable} ${rubik.variable} ${playfair.variable} ${assistant.variable} ${poppins.variable} ${heebo.variable} antialiased`}
+        className={`${italiana.variable} ${rubik.variable} ${assistant.variable} ${poppins.variable} ${heebo.variable} antialiased`}
       >
         {children}
         <GalleryAnalytics />

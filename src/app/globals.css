@@ -512,6 +512,7 @@ body:has(.carousel-page) {
 }
 
 .carousel-page {
+  --catalog-initial-height: 1800px;
   min-height: 100dvh;
   height: auto;
   position: relative;
@@ -525,10 +526,8 @@ body:has(.carousel-page) {
   gap: 6px;
 }
 
-/* ─── Black-leather background — texture from SVG filters (no image asset).
-   The <svg> defs + the 5 layers live in CarouselPageClient; this stacks them
-   over a #070605 base, behind all page content. ─── */
-.leather-defs { position: absolute; width: 0; height: 0; }
+/* Reuse small tiles instead of running turbulence and lighting over the
+   full page again when the real cards replace the loading message. */
 .carousel-leather-bg {
   position: absolute;
   inset: 0;
@@ -538,8 +537,8 @@ body:has(.carousel-page) {
   pointer-events: none;
 }
 .leather-layer { position: absolute; inset: 0; }
-.leather-grain { filter: url(#leatherGrain); opacity: 0.92; mix-blend-mode: screen; }
-.leather-pores { filter: url(#leatherPores); opacity: 0.38; mix-blend-mode: overlay; }
+.leather-grain { background: url("/gallery-grain.svg") repeat; opacity: 0.92; mix-blend-mode: screen; }
+.leather-pores { background: url("/gallery-pores.svg") repeat; opacity: 0.38; mix-blend-mode: overlay; }
 .leather-glow { background: radial-gradient(120% 90% at 88% 18%, rgba(120,102,82,0.42) 0%, rgba(60,52,44,0.14) 32%, rgba(0,0,0,0) 62%); }
 .leather-rake { background: linear-gradient(255deg, rgba(150,128,100,0.10) 0%, rgba(0,0,0,0) 40%); }
 .leather-vignette { background: radial-gradient(130% 120% at 70% 30%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.55) 78%, rgba(0,0,0,0.82) 100%); }
@@ -1036,7 +1035,6 @@ body:has(.carousel-page) {
   object-fit: contain;
 }
 
-.catalog-card-colors,
 .catalog-card-colors-anchor {
   position: absolute;
   bottom: 14px;
@@ -1047,15 +1045,39 @@ body:has(.carousel-page) {
   pointer-events: none;
 }
 
+/* The visual pill fits in the existing bottom image clearance. Let long
+   swatch lists grow DOWN into their own grid row, never over the photo.
+   Only the painted backdrop is inset. Every button owns a full hit box. */
+.catalog-card:has(.catalog-card-colors) {
+  grid-auto-rows: max-content;
+}
+
 .catalog-card-colors {
+  --swatch-target: 30px;
+  --swatch-inset: 3px;
+  grid-column: 2;
+  grid-row: 2;
+  place-self: start center;
+  position: relative;
+  z-index: 2;
+  margin-block: -41px 11px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding-inline: 10px;
+  pointer-events: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.catalog-card-colors::before {
+  content: "";
+  position: absolute;
+  inset: var(--swatch-inset) 0;
+  z-index: -1;
   background: rgba(255, 250, 240, 0.92);
   border: 1px solid rgba(138, 106, 45, 0.32);
-  border-radius: 999px;
-  padding: 3px 10px;
-  max-width: calc(100% - 24px);
+  border-radius: 16px;
 }
 
 .catalog-card-colors-label {
@@ -1068,27 +1090,41 @@ body:has(.carousel-page) {
 .catalog-card-colors-dots {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  flex-wrap: nowrap;
+  justify-content: center;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .catalog-card-color-dot {
+  display: inline-grid;
+  place-items: center;
+  width: var(--swatch-target);
+  height: var(--swatch-target);
+  flex: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  appearance: none;
+  cursor: default;
+}
+
+.catalog-card-color-dot:focus-visible {
+  outline: 2px solid #005a9c;
+  outline-offset: -2px;
+}
+
+.catalog-card-color-dot > span {
   display: inline-block;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   border: 1px solid rgba(31, 39, 49, 0.28);
-  background: #ccc;
-  flex-shrink: 0;
   transition: transform 0.15s;
   box-sizing: border-box;
-  padding: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: default;
+  pointer-events: none;
 }
 
-.catalog-card-color-dot.is-current {
+.catalog-card-color-dot.is-current > span {
   width: 14px;
   height: 14px;
   border-width: 2px;
@@ -1101,11 +1137,20 @@ body:has(.carousel-page) {
   pointer-events: auto;
 }
 
-.catalog-card-color-dot.is-actionable:hover {
+.catalog-card-color-dot.is-actionable:hover > span {
   transform: scale(1.18);
 }
 
-.catalog-card-colors-dots:has(.is-color-name),
+.catalog-card.has-named-colors .catalog-card-colors {
+  --swatch-inset: 0px;
+  margin-block: -38px 6px;
+  padding-block: 4px;
+}
+
+.catalog-card-colors-dots:has(.is-color-name) {
+  gap: 5px;
+}
+
 .product-modal-colors-swatches:has(.is-color-name) {
   flex-wrap: wrap;
 }
@@ -1133,6 +1178,12 @@ body:has(.carousel-page) {
   height: auto;
   border: 2px solid #6f4f1f;
   background: #f5e6cd;
+}
+
+.catalog-card-color-dot.is-color-name {
+  min-width: var(--swatch-target);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .catalog-card-tech-btn {
@@ -1200,13 +1251,32 @@ body:has(.carousel-page) {
   font-size: 16px;
 }
 
-/* Reserve the first viewport while the fresh catalog loads. Keep the same
-   width and top edge as the real body, without changing product geometry. */
+/* On reload part way down the page, the articles below the catalog must
+   not briefly occupy the space for the controls and both card rows. Reserve
+   the measured initial block only while waiting for data or virtual slides.
+   Once a slide exists the real content sets the height, even for one item. */
 .carousel-loading--pending {
   width: 100%;
   margin: 0 auto;
   padding-block: 40px;
-  min-height: max(360px, calc(100svh - 280px));
+}
+
+.carousel-loading--pending,
+.carousel-page-body:has(.catalog-carousel .swiper):not(:has(.swiper-slide-active)) {
+  min-height: var(--catalog-initial-height);
+}
+
+@media (max-width: 767px) {
+  .carousel-page {
+    /* Extra wrapping at narrow widths increases both card heights. */
+    --catalog-initial-height: clamp(920px, calc(1340px - 104vw), 960px);
+  }
+}
+
+@media (max-width: 374px) {
+  .carousel-page {
+    --catalog-initial-height: clamp(1030px, calc(1550px - 140vw), 1100px);
+  }
 }
 
 /* Partial -> complete must not remove a line and move the content below it. */
@@ -2700,26 +2770,25 @@ body:has(.carousel-page) {
   }
 
   .catalog-card-colors {
-    bottom: 10px;
+    --swatch-target: 26px;
+    --swatch-inset: 4px;
+    margin-block: -30px 4px;
+    max-width: calc(100% - 16px);
     gap: 5px;
-    padding: 2px 7px;
+    padding-inline: 5px;
   }
 
   .catalog-card-colors-label {
     font-size: 9px;
   }
 
-  .catalog-card-colors-dots {
-    gap: 3px;
-  }
-
-  .catalog-card-color-dot {
+  .catalog-card-color-dot > span {
     width: 9px;
     height: 9px;
     border-width: 1px;
   }
 
-  .catalog-card-color-dot.is-current {
+  .catalog-card-color-dot.is-current > span {
     width: 12px;
     height: 12px;
     border-width: 1.5px;
@@ -2837,6 +2906,7 @@ body:has(.carousel-page) {
    Strip the old text-pill look; keep the element's positioning/centering and any
    calibrated translate/scale. currentColor drives the inline SVG. */
 .catalog-card-cta--icon {
+  pointer-events: none;
   background: transparent;
   border: 0;
   padding: 0;
@@ -3663,38 +3733,27 @@ html.a11y-big-cursor * {
 .carousel-whatsapp-contact a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border-radius: 8px; background: #075e45; color: #fff; font-weight: 700; text-decoration: none; }
 .carousel-whatsapp-contact a:focus-visible { outline: 3px solid #1969bd; outline-offset: 3px; }
 
-/* Text colour names need real layout space, not a tall overlay over the photo. */
-.catalog-card-name-colors-slot { display:none; }
+/* Text colour names use the full card width on phones. */
 @media (max-width:767px) {
-  .catalog-card.has-named-colors .catalog-card-image-wrap > .catalog-card-colors { display:none; }
-  .catalog-card-name-colors-slot { display:block; grid-column:1 / -1; grid-row:2; padding:4px 8px 8px; min-width:0; }
-  .catalog-card-name-colors-slot .catalog-card-colors { position:static; transform:none; translate:none; scale:none; display:flex; flex-direction:column; width:100%; max-width:100%; border-radius:12px; padding:6px; gap:6px; }
-  .catalog-card-name-colors-slot .catalog-card-colors-dots { justify-content:center; gap:6px; width:100%; }
-  .catalog-card-name-colors-slot .catalog-card-color-dot { min-height:44px; padding:4px 8px; }
-  .catalog-card-name-colors-slot .catalog-card-color-dot:hover { transform:none; }
+  .catalog-card.has-named-colors .catalog-card-colors {
+    grid-column: 1 / -1;
+    margin-block: 4px 8px;
+    flex-direction: column;
+    width: 100%;
+    padding: 6px;
+    gap: 6px;
+  }
+  .catalog-card.has-named-colors .catalog-card-colors-dots { gap: 6px; width: 100%; }
+  .catalog-card.has-named-colors .catalog-card-color-dot { min-height: 44px; }
+  .catalog-card.has-named-colors .catalog-card-color-dot.is-color-name { padding: 4px 8px; }
 }
 
 /* ==========================================================================
    Mobile touch targets and readable text (QA at 390 and 360 px, 2026-11-10).
    <=767px only. The locked carousel image rules above are untouched: the image
-   wrap padding, the image box and the pill heights stay as they are. The colour
-   dots gain their hit area through ::after (no layout change) and the dot row
-   only spreads out, and the label keeps the same line box as before.
+   wrap padding, the image box and the label's line box stay as they are.
    ========================================================================== */
 @media (max-width: 767px) {
-  /* Colour dots (not name chips): 9-12px visible, tappable area about 21-24px wide and 25-28px tall. */
-  .catalog-card-color-dot.is-actionable:not(.is-color-name) { position: relative; }
-  .catalog-card-color-dot.is-actionable:not(.is-color-name)::after {
-    content: "";
-    position: absolute;
-    inset-block: -9px;
-    inset-inline: -7px;
-  }
-  /* Up to five dots fit with a 24px pitch (9px dot + 15px gap) and six with 18px; rows
-     of seven or more keep the original 3px gap and behave as before at 360px. */
-  .catalog-card-colors-dots:not(:has(.is-color-name)) { gap: 15px; }
-  .catalog-card-colors-dots:not(:has(.is-color-name)):has(> :nth-child(6)) { gap: 9px; }
-  .catalog-card-colors-dots:not(:has(.is-color-name)):has(> :nth-child(7)) { gap: 3px; }
   .catalog-card-colors:not(:has(.is-color-name)) .catalog-card-colors-label { font-size: 11px; line-height: 11px; }
 
   /* Product code and the two card buttons were 9-10px. Buttons grow downward only. */
