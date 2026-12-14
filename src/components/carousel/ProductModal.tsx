@@ -287,7 +287,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
               {(item.sourceUrl || (item.techSpecs?.specs?.length ?? 0) > 0) && (
                 <button
                   className="product-modal-tech-btn"
-                  onClick={(e) => { e.stopPropagation(); onOpenTechSpecs(item); }}
+                  onClick={(e) => { e.stopPropagation(); onOpenTechSpecs({ ...item, title: label }); }}
                   aria-label="פרטי הדגם"
                 >
                   פרטי הדגם

@@ -206,7 +206,7 @@ export function CatalogCard({
               tabIndex={controlsDisabled ? -1 : undefined}
               onClick={(e) => {
                 e.stopPropagation();
-                onOpenTechSpecs(item, e.currentTarget);
+                onOpenTechSpecs({ ...item, title: label }, e.currentTarget);
               }}
               aria-label={`פרטי הדגם ${label}`}
             >

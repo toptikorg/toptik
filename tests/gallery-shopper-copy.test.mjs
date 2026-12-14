@@ -43,6 +43,10 @@ test('gallery instructions and screen reader controls use the same words as the 
   const label = help.match(/״([^״]+)״/)?.[1];
   assert.ok(label && grid.includes('>' + label + '<') && modal.includes('aria-label="' + label + '"'));
   assert.ok(specs.includes('>' + label + '</h2>'));
+  for (const opener of [grid, modal]) {
+    assert.match(opener, /const label = shopperCardTitle\(item, /);
+    assert.match(opener, /onOpenTechSpecs\(\{ \.\.\.item, title: label \}/);
+  }
   for (const source of [page,client,grid,modal,specs,read('src/components/carousel/GalleryContentSections.tsx')]) {
     for (const line of source.split('\n').filter(x => /[א-ת]/.test(x))) {
       const copy = line.replace(/(?:className|href|id|aria-labelledby|data-testid|aria-describedby)="[^"]+"/g, ' ');
