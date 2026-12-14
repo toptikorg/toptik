@@ -1,0 +1,30 @@
+/* Same variable faces and metrics, subset from ../fonts by scripts/gallery-fonts.py.
+   The original fonts remain available for uncommon characters and other routes. */
+@font-face {
+  font-family: "Gallery Rubik";
+  src: url("./gallery-rubik.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gallery Heebo";
+  src: url("./gallery-heebo.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Next may retain the stylesheet after client navigation. Keep the aliases
+   scoped to the gallery and resolve the full face names on the parent. */
+body:has(> .carousel-page) {
+  --gallery-full-rubik: var(--font-rubik);
+  --gallery-full-heebo: var(--font-heebo);
+  font-family: "Gallery Rubik", var(--font-rubik), "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body:has(> .carousel-page) > :is(.carousel-page, [aria-labelledby="gallery-journal-heading"]) {
+  --font-rubik: "Gallery Rubik", var(--gallery-full-rubik);
+  --font-heebo: "Gallery Heebo", var(--gallery-full-heebo);
+}
