@@ -148,7 +148,7 @@ export function GalleryAnalytics() {
     <div style={{ textAlign: "center", background: "#151515", padding: "8px" }}>
       <button type="button" onClick={() => setVisible(true)} style={{ color: "#fff", textDecoration: "underline", minHeight: 44, padding: "8px 16px", cursor: "pointer" }}>העדפות מדידה</button>
     </div>
-    {visible && <section aria-label="העדפות מדידה" style={{ position: "fixed", bottom: 16, insetInline: 16, margin: "0 auto", maxWidth: 580, zIndex: 10000, background: "#fff", color: "#171717", padding: 18, borderRadius: 12, boxShadow: "0 4px 24px #0005", fontSize: 16, lineHeight: 1.6 }}>
+    {visible && <section className="gallery-measurement-prompt" aria-label="העדפות מדידה" style={{ position: "fixed", bottom: 16, insetInline: 16, margin: "0 auto", maxWidth: 580, zIndex: 10000, background: "#fff", color: "#171717", padding: 18, borderRadius: 12, boxShadow: "0 4px 24px #0005", fontSize: 16, lineHeight: 1.6 }}>
       <p>אפשר לעזור לנו לשפר את הגלריה באמצעות Google Analytics. אפשר לבחור מדידה עם עוגיות או מדידה בסיסית ללא עוגיות, ולשנות את הבחירה בכל עת בתחתית העמוד.</p>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 12 }}>
         <button type="button" onClick={() => choose("granted")} style={{ border: "1px solid #333", borderRadius: 6, padding: "10px 18px", minHeight: 44, cursor: "pointer" }}>אישור מדידה</button>

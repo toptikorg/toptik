@@ -3,11 +3,14 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { GalleryAnalytics } from "@/components/GalleryAnalytics";
 
+// Keep the variables on body, including for portals. Let CSS request the
+// home and panel faces on demand instead of preloading them on every route.
 const italiana = localFont({
   src: "./fonts/Italiana-Regular.woff2",
   variable: "--font-italiana",
   weight: "400",
   display: "swap",
+  preload: false,
 });
 
 const rubik = localFont({
@@ -22,10 +25,11 @@ const assistant = localFont({
   variable: "--font-assistant",
   weight: "300 700",
   display: "swap",
+  preload: false,
 });
 
-// Used by the carousel "MANDARINA DUCK" wordmark (Poppins) and the
-// "קולקציה נבחרת" collection title (Heebo) — per the leather-background design.
+// The wordmark uses 600. next/font preloads all files in a family together,
+// so let the browser select the displayed weight without fetching 500 and 700.
 const poppins = localFont({
   src: [
     { path: "./fonts/Poppins-Medium.woff2", weight: "500", style: "normal" },
@@ -34,6 +38,7 @@ const poppins = localFont({
   ],
   variable: "--font-poppins",
   display: "swap",
+  preload: false,
 });
 
 const heebo = localFont({

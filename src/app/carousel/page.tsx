@@ -4,8 +4,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import CarouselPageClient from "./CarouselPageClient";
+import { firstPagePreload } from "@/lib/carousel/first-page-request";
 import { preload } from "react-dom";
 import { getFirstGalleryImageHint } from "@/lib/carousel/first-image-hint";
+import { COMPACT_CARD_MEDIA } from "@/lib/carousel/trim-src";
 import { GalleryContentSections } from "@/components/carousel/GalleryContentSections";
 import { CarouselStoreIndex } from "@/components/carousel/CarouselStoreIndex";
 import { Suspense } from "react";
@@ -50,11 +52,14 @@ export default async function CarouselPage() {
   }
 
   const firstImage = await getFirstGalleryImageHint();
-  if (firstImage) preload(firstImage, { as: "image", fetchPriority: "high" });
+  if (firstImage) {
+    preload(firstImage.regular, { as: "image", fetchPriority: "high", media: firstImage.compact ? `not all and ${COMPACT_CARD_MEDIA}` : undefined });
+    if (firstImage.compact) preload(firstImage.compact, { as: "image", fetchPriority: "high", media: COMPACT_CARD_MEDIA });
+  }
 
   return (
     <>
-      <link rel="preload" href="/api/carousel/first-page" as="fetch" crossOrigin="anonymous" fetchPriority="high" />
+      <script dangerouslySetInnerHTML={{ __html: firstPagePreload }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(carouselStructuredData()) }}

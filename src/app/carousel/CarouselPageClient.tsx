@@ -34,6 +34,7 @@ import {
 import { CAROUSEL_VISIBLE_HEADING } from "@/lib/seo/site";
 import { orderedPublicItems } from "@/lib/carousel/ordered-items";
 import type { GalleryBrand } from "@/lib/carousel/brands";
+import { firstPageUrl } from "@/lib/carousel/first-page-request";
 
 export default function CarouselPageClient() {
   const [payload, setPayload] = useState<CarouselPayload>(fallbackCarouselPayload);
@@ -138,13 +139,7 @@ export default function CarouselPageClient() {
     let completeReadFinished = false;
     const first = async () => {
       try {
-        const params = new URLSearchParams(window.location.search);
-        const query = new URLSearchParams();
-        for (const key of ["brand", "category", "series"]) {
-          const value = params.get(key);
-          if (value) query.set(key, value);
-        }
-        const url = "/api/carousel/first-page" + (query.size ? `?${query}` : "");
+        const url = firstPageUrl(window.location.search);
         const response = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(3000)]) });
         if (!response.ok) return;
         const data = await response.json();
@@ -255,6 +250,7 @@ export default function CarouselPageClient() {
 
       <Link
         href="/admin"
+        prefetch={false}
         className="carousel-admin-secret-zone"
         aria-label="כניסת אדמין"
       />

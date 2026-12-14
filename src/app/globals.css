@@ -1253,8 +1253,8 @@ body:has(.carousel-page) {
 
 /* On reload part way down the page, the articles below the catalog must
    not briefly occupy the space for the controls and both card rows. Reserve
-   the measured initial block only while waiting for data or virtual slides.
-   Once a slide exists the real content sets the height, even for one item. */
+   the initial block from the first controls through Swiper's first nonzero
+   measurement. Empty results have no controls and need no reserved space. */
 .carousel-loading--pending {
   width: 100%;
   margin: 0 auto;
@@ -1262,7 +1262,7 @@ body:has(.carousel-page) {
 }
 
 .carousel-loading--pending,
-.carousel-page-body:has(.catalog-carousel .swiper):not(:has(.swiper-slide-active)) {
+.carousel-page-body:has(.catalog-carousel .carousel-navrow):not(:has(.swiper[data-catalog-measured])) {
   min-height: var(--catalog-initial-height);
 }
 
@@ -1283,6 +1283,22 @@ body:has(.carousel-page) {
 .carousel-catalog-progress {
   min-height: 24px;
   margin: 0;
+}
+
+/* In the mobile gallery a late webfont swap can wrap the bottom prompt's
+   second action and move the whole paragraph. Give each choice a stable
+   column and let only its text wrap, even at large text sizes. */
+@media (max-width: 767px) {
+  .carousel-page ~ .gallery-measurement-prompt {
+    font-family: Arial, sans-serif;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+  }
+  .carousel-page ~ .gallery-measurement-prompt > div > button {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 .product-modal-backdrop {

@@ -7,14 +7,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { CarouselItem } from "@/lib/carousel/types";
 import { buildModelSiblingSwatches, colorSwatchStyle, resolveItemSwatches, type ResolvedSwatch } from "@/lib/carousel/colors";
-import { trimmedProductSrc, CARD_IMG_WIDTH, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
+import { trimmedProductSrc, CARD_IMG_WIDTH, COMPACT_CARD_IMG_WIDTH, COMPACT_CARD_MEDIA, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
 import { descriptionWithoutCatalogNumber } from "@/lib/carousel/description";
 import { productCardSummary } from "@/lib/carousel/card-summary";
 import { productImageIdentity } from "@/lib/carousel/product-image";
 import { statusLine } from "@/lib/carousel/selection-summary";
 import { carouselRenderKey } from "@/lib/carousel/render-key";
-import { syncSlideInteraction } from "@/lib/carousel/slide-interaction";
+import { syncSlideHeight, syncSlideInteraction } from "@/lib/carousel/slide-interaction";
 import type { CategoryKey } from "@/lib/carousel/categories";
 import { ReliableProductImage, type ProductImageState } from "./ReliableProductImage";
 
@@ -61,18 +61,18 @@ function preloadAngleImages(item: CarouselItem) {
 // Warm a single colour image at the CARD width — the EXACT URL the card renders
 // when that swatch is clicked. Browser-cached (immutable), so repeat warms are
 // free; a subsequent swatch click paints from cache.
-function warmCardImage(path: string | null | undefined) {
+function warmCardImage(path: string | null | undefined, width: number) {
   if (typeof window === "undefined" || !path) return;
   const image = new window.Image();
   image.decoding = "async";
-  image.src = trimmedProductSrc(path, CARD_IMG_WIDTH);
+  image.src = trimmedProductSrc(path, width);
 }
 
 // Warm EVERY swatch colour of a card at card width, so picking a colour IN THE
 // GRID (before the modal is ever opened) is instant — the same preload-on-intent
 // methodology used inside the modal. Triggered on card hover/touch/focus.
-function preloadCardSwatches(swatches: ResolvedSwatch[]) {
-  for (const swatch of swatches) warmCardImage(swatch.imagePath);
+function preloadCardSwatches(swatches: ResolvedSwatch[], width: number) {
+  for (const swatch of swatches) warmCardImage(swatch.imagePath, width);
 }
 
 function extractCatalogNumber(item: CarouselItem) {
@@ -100,6 +100,7 @@ export function CatalogCard({
   onImageUnavailable,
   onImageReady,
   interactive = true,
+  imageWidth = CARD_IMG_WIDTH,
   priority = false,
   controlsDisabled = false,
 }: {
@@ -111,6 +112,7 @@ export function CatalogCard({
   /** false = editorial embed: keep the image, details and store button, but no
    *  overlays or dialogs of any kind (nothing an extension could block). */
   interactive?: boolean;
+  imageWidth?: number;
   priority?: boolean;
   controlsDisabled?: boolean;
   onImageUnavailable: (identity: string) => void;
@@ -140,9 +142,9 @@ export function CatalogCard({
               title={swatch.name}
               aria-label={swatch.name}
               aria-current={swatch.isCurrent || undefined}
-              onMouseEnter={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath); }}
-              onFocus={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath); }}
-              onTouchStart={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath); }}
+              onMouseEnter={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath, imageWidth); }}
+              onFocus={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath, imageWidth); }}
+              onTouchStart={() => { if (!controlsDisabled) warmCardImage(swatch.imagePath, imageWidth); }}
               onClick={(e) => {
                 e.stopPropagation();
                 // Each swatch IS its own product — navigate to it (unless
@@ -216,9 +218,9 @@ export function CatalogCard({
       <div className="catalog-card-visual">
         <div
           className="catalog-card-image-wrap"
-          onMouseEnter={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches); } }}
-          onFocus={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches); } }}
-          onTouchStart={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches); } }}
+          onMouseEnter={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches, imageWidth); } }}
+          onFocus={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches, imageWidth); } }}
+          onTouchStart={() => { if (!controlsDisabled) { preloadAngleImages(item); preloadCardSwatches(swatches, imageWidth); } }}
           onClick={interactive && !controlsDisabled ? (event) => onOpenItem(item, event.currentTarget) : undefined}
           role={interactive ? "button" : undefined}
           tabIndex={interactive ? (controlsDisabled ? -1 : 0) : undefined}
@@ -237,7 +239,7 @@ export function CatalogCard({
             priority={priority}
             item={item}
             preferredSrc={displayed}
-            width={CARD_IMG_WIDTH}
+            width={imageWidth}
             className="catalog-card-image"
             onStateChange={(state) => {
               setImageState(state);
@@ -266,12 +268,23 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
   const [perPage, setPerPage] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? 2 : 4,
   );
+  const [imageWidth, setImageWidth] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia(COMPACT_CARD_MEDIA).matches ? COMPACT_CARD_IMG_WIDTH : CARD_IMG_WIDTH,
+  );
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
-    const apply = () => setPerPage(mq.matches ? 2 : 4);
+    const compact = window.matchMedia(COMPACT_CARD_MEDIA);
+    const apply = () => {
+      setPerPage(mq.matches ? 2 : 4);
+      setImageWidth(compact.matches ? COMPACT_CARD_IMG_WIDTH : CARD_IMG_WIDTH);
+    };
     apply();
     mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
+    compact.addEventListener("change", apply);
+    return () => {
+      mq.removeEventListener("change", apply);
+      compact.removeEventListener("change", apply);
+    };
   }, []);
   const [unavailableImages, setUnavailableImages] = useState<Set<string>>(() => new Set());
   // Presentation-only filter. Keep the supplied catalog and persisted rows intact.
@@ -369,6 +382,7 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
           nextSlideMessage: "מוצרים הבאים",
         }}
         onSwiper={(s) => { setSwiperInstance(s); setIsBeginning(s.isBeginning); setIsEnd(s.isEnd); setActiveIndex(s.activeIndex); syncInteraction(s, false); }}
+        onSlidesUpdated={(s) => syncSlideHeight(s, "slides")}
         onSlideChange={(s) => { setIsBeginning(s.isBeginning); setIsEnd(s.isEnd); setActiveIndex(s.activeIndex); syncInteraction(s, true); }}
         onBeforeTransitionStart={(s, speed) => syncInteraction(s, speed > 0)}
         onTransitionEnd={(s) => syncInteraction(s, false)}
@@ -394,6 +408,7 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
             >
               {page.map((item) => (
                 <CatalogCard
+                  imageWidth={imageWidth}
                   controlsDisabled={pending}
                   priority={item.id === visibleItems[0]?.id}
                   key={productImageIdentity(item)}
@@ -407,7 +422,7 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
                     return new Set([...previous, identity]);
                   })}
                   onImageReady={() => requestAnimationFrame(() => {
-                    if (swiperInstance && !swiperInstance.destroyed) swiperInstance.updateAutoHeight();
+                    if (swiperInstance) syncSlideHeight(swiperInstance, "image");
                   })}
                 />
               ))}
