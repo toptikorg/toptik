@@ -1,3 +1,19 @@
+import type { Swiper } from "swiper";
+
+/** Virtual slides are inserted after Swiper's first auto-height calculation,
+ * which can leave a 0px wrapper even with an active slide. Measure as soon as
+ * React commits that slide, before paint, and keep normal image remeasurement. */
+export function syncSlideHeight(swiper: Swiper, source: "slides" | "image") {
+  if (swiper.destroyed) return;
+  const measured = swiper.el.dataset.catalogMeasured;
+  if (source === "slides" && (measured || swiper.animating)) return;
+  if (!swiper.slides.some(slide => slide.dataset.swiperSlideIndex === String(swiper.activeIndex))) return;
+  swiper.updateAutoHeight();
+  if (!measured && Number.parseFloat(swiper.wrapperEl.style.height) > 0) {
+    swiper.el.dataset.catalogMeasured = "true";
+  }
+}
+
 /** Swiper transforms pages; they must never acquire a second native scroll offset.
  * Keep this synchronous with Swiper events, before React commits the next render.
  */

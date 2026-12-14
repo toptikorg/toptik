@@ -18,8 +18,9 @@ test('decoded and displayed product image use one exact URL without Next deploym
  assert.match(s,/visibility: visibleFrame \? undefined : "hidden"/);
 });
 test('gallery starts catalog request from HTML and retains no-store catalog freshness',()=>{
- assert.match(read('src/app/carousel/page.tsx'),/rel="preload" href="\/api\/carousel\/first-page" as="fetch" crossOrigin="anonymous"/);
- assert.match(read('src/app/carousel/page.tsx'),/preload\(firstImage, \{ as: "image", fetchPriority: "high" \}\)/);
+ assert.match(read('src/app/carousel/page.tsx'),/__html: firstPagePreload/);
+ assert.match(read('src/app/carousel/CarouselPageClient.tsx'),/firstPageUrl\(window.location.search\)/);
+ assert.match(read('src/app/carousel/page.tsx'),/preload\(firstImage\.regular, \{ as: "image", fetchPriority: "high", media: firstImage\.compact \? `not all and \$\{COMPACT_CARD_MEDIA\}` : undefined \}\)/);
  assert.match(read('src/app/api/carousel/route.ts'),/no-store, max-age=0, must-revalidate/);
  assert.match(read('src/app/api/carousel/first-page/route.ts'),/no-store, max-age=0, must-revalidate/);
 });

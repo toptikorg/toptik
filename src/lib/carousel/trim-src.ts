@@ -16,7 +16,18 @@ const TRIM_VERSION = 4;
 // Width tiers. CARD = catalog grid thumbnail (small slot); MODAL = product modal
 // gallery (the large zoomed view + every angle/colour we preload for it).
 export const CARD_IMG_WIDTH = 720;
+export const COMPACT_CARD_IMG_WIDTH = 480;
+// The gallery slot is at most 230 CSS pixels here. Use the same condition
+// for the browser's preload scanner and the first client render.
+export const COMPACT_CARD_MEDIA = "(max-width: 440px) and (max-resolution: 2dppx)";
 export const MODAL_IMG_WIDTH = 1280;
+
+export function galleryCardImageHints(src: string) {
+  const regular = trimmedProductSrc(src, CARD_IMG_WIDTH);
+  const compact = trimmedProductSrc(src, COMPACT_CARD_IMG_WIDTH);
+  // Local assets and already-small derivatives need one unconditional hint.
+  return { regular, compact: compact === regular ? null : compact };
+}
 
 export function trimmedProductSrc(
   src: string | null | undefined,

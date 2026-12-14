@@ -9,6 +9,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Start the usual gallery read with the HTML response, before CSS.
+        // A filtered document creates its own exact hint in the page instead.
+        source: "/carousel",
+        missing: [
+          { type: "query", key: "brand" },
+          { type: "query", key: "category" },
+          { type: "query", key: "series" },
+          { type: "header", key: "rsc" },
+        ],
+        headers: [{
+          key: "Link",
+          value: '</api/carousel/first-page>; rel=preload; as=fetch; crossorigin=anonymous; fetchpriority=high',
+        }],
+      },
+      {
         // Keep private/admin surfaces out of search while allowing public pages.
         source: "/:path*",
         has: [{ type: "host", value: "admin.toptik.co.il" }],
