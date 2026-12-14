@@ -1,0 +1,19 @@
+/* Same variable face and metrics, subset from ../fonts by scripts/gallery-fonts.py.
+   Leave Rubik alone: the initial server loading screen already requested it. */
+@font-face {
+  font-family: "Gallery Heebo";
+  src: url("./gallery-heebo.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Next may retain this stylesheet after navigation. Resolve the full
+   family on the parent so an uncommon character keeps its original face. */
+body:has(> .carousel-page) {
+  --gallery-full-heebo: var(--font-heebo);
+}
+
+body:has(> .carousel-page) > :is(.carousel-page, [aria-labelledby="gallery-journal-heading"]) {
+  --font-heebo: "Gallery Heebo", var(--gallery-full-heebo);
+}

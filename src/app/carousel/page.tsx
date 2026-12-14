@@ -20,6 +20,7 @@ import {
   absoluteUrl,
 } from "@/lib/seo/site";
 import { carouselStructuredData, jsonLdString } from "@/lib/seo/structured-data";
+import "./gallery-fonts.css";
 
 // The server-rendered store index below reads the live catalog; refresh it
 // every five minutes so the crawlable list follows catalog changes.
