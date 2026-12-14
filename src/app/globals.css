@@ -512,6 +512,7 @@ body:has(.carousel-page) {
 }
 
 .carousel-page {
+  --catalog-initial-height: 1800px;
   min-height: 100dvh;
   height: auto;
   position: relative;
@@ -1250,13 +1251,32 @@ body:has(.carousel-page) {
   font-size: 16px;
 }
 
-/* Reserve the first viewport while the fresh catalog loads. Keep the same
-   width and top edge as the real body, without changing product geometry. */
+/* On reload part way down the page, the articles below the catalog must
+   not briefly occupy the space for the controls and both card rows. Reserve
+   the measured initial block only while waiting for data or virtual slides.
+   Once a slide exists the real content sets the height, even for one item. */
 .carousel-loading--pending {
   width: 100%;
   margin: 0 auto;
   padding-block: 40px;
-  min-height: max(360px, calc(100svh - 160px));
+}
+
+.carousel-loading--pending,
+.carousel-page-body:has(.catalog-carousel .swiper):not(:has(.swiper-slide-active)) {
+  min-height: var(--catalog-initial-height);
+}
+
+@media (max-width: 767px) {
+  .carousel-page {
+    /* Extra wrapping at narrow widths increases both card heights. */
+    --catalog-initial-height: clamp(920px, calc(1340px - 104vw), 960px);
+  }
+}
+
+@media (max-width: 374px) {
+  .carousel-page {
+    --catalog-initial-height: clamp(1030px, calc(1550px - 140vw), 1100px);
+  }
 }
 
 /* Partial -> complete must not remove a line and move the content below it. */

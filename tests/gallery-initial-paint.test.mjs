@@ -22,7 +22,16 @@ test('page paint prioritizes fresh selection and leaves playback and article/vid
   assert.match(films, /<video controls playsInline preload="none".*!slug && \{ loading: "lazy" \}/);
   assert.doesNotMatch(films, /autoPlay/);
   assert.match(films, /<track default kind="captions"/);
-  assert.match(css, /\.carousel-loading--pending\s*\{[^}]*100svh - 160px/);
+});
+
+test('restored scroll reserves both rows until a real slide exists, with no minimum on loaded or empty pages', () => {
+  const waiting = '.carousel-loading--pending,\n.carousel-page-body:has(.catalog-carousel .swiper):not(:has(.swiper-slide-active))';
+  assert.ok(css.replace(/\r\n/g, '\n').includes(waiting + ' {\n  min-height: var(--catalog-initial-height);'));
+  assert.equal(css.split('min-height: var(--catalog-initial-height)').length, 2);
+  assert.match(css, /\.carousel-page \{\s*--catalog-initial-height: 1800px;/);
+  assert.match(css, /--catalog-initial-height: clamp\(920px, calc\(1340px - 104vw\), 960px\)/);
+  assert.match(css, /--catalog-initial-height: clamp\(1030px, calc\(1550px - 140vw\), 1100px\)/);
+  assert.doesNotMatch(css, /\.carousel-page-body\s*\{[^}]*min-height: var\(--catalog-initial-height\)/);
 });
 
 test('stitchable background filters run on bounded tiles and stay out of the full viewport paint', () => {
