@@ -1,5 +1,7 @@
 .bar { display: none; }
 .bar[hidden] { display: none !important; }
+/* Keep the scroll reservation, but never place a store link above a consent choice. */
+:global(body):has(> :global(.gallery-measurement-prompt)) > .bar { display: none !important; }
 :global(body):has(:global(.product-modal-backdrop), :global(.tech-specs-backdrop)) > .bar { display: none !important; }
 @media (max-width: 767px) {
   .bar {

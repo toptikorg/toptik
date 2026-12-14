@@ -127,3 +127,27 @@ test('persistent collision falls back after bounded frames and never covers purc
   assert.equal(env.doc.activeElement, env.find('tt-review-header'));
   env.cleanup();
 });
+
+test('closed gallery product links skip layout reads, then count as collisions immediately on opening', () => {
+  const env = environment();
+  const {doc} = env;
+  let open = false, reads = 0;
+  const link = doc.createElement('a'), list = doc.createElement('ul');
+  list.append(link);
+  link.getClientRects = () => { reads++; return [{}]; };
+  doc.querySelector = selector => !open && selector === '[data-carousel-store-index] details:not([open]) > ul' ? list : null;
+  doc.querySelectorAll = selector => selector === 'a,button,input,select,textarea' ? [link] : [];
+  const refresh = () => {
+    env.find('tt-review-header').click();
+    env.find('tt-review-close').click();
+    env.flush();
+  };
+  refresh();
+  assert.equal(reads, 0);
+  assert.equal(env.find('tt-review-fab').hidden, false);
+  open = true;
+  refresh();
+  assert.ok(reads > 0);
+  assert.equal(env.find('tt-review-fab').hidden, true);
+  env.cleanup();
+});

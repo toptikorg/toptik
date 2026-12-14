@@ -179,7 +179,13 @@ export default function CarouselPageClient() {
     return () => controller.abort();
   }, []);
 
-  const modelSiblings = useMemo(() => buildModelSiblingSwatches(payload.items.filter(i => i.isActive)), [payload.items]);
+  // The modal searches the whole active catalog, independently of the grid.
+  // Do not build a second colour map before a visitor opens a product.
+  const showProduct = selectedItem !== null;
+  const modelSiblings = useMemo(
+    () => showProduct ? buildModelSiblingSwatches(payload.items.filter(i => i.isActive)) : null,
+    [payload.items, showProduct],
+  );
 
   const activeItems = useMemo(() => orderedPublicItems(payload.items), [payload.items]);
 
@@ -337,7 +343,7 @@ export default function CarouselPageClient() {
       <ProductModal
         key={selectedItem?.id ?? "none"}
         item={selectedItem}
-        colors={selectedItem ? resolveItemSwatches(modelSiblings.get(selectedItem.id)) : []}
+        colors={selectedItem ? resolveItemSwatches(modelSiblings?.get(selectedItem.id)) : []}
         onClose={onCloseModal}
         onOpenTechSpecs={onOpenTechSpecs}
         onNavigateToItem={onNavigateToItem}

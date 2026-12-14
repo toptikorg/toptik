@@ -93,9 +93,15 @@ export function mountReviewWidget(host, branches, options = {}) {
     // Reserve room above the mobile purchase bar. Other overlay states hide the control.
     if (!floating.hidden) {
       const r = floating.getBoundingClientRect();
+      // The gallery index contains hundreds of product links. Its closed list
+      // has no layout boxes, so avoid a geometry read for every link on scroll.
+      // Query on each update so opening the list restores collision checks.
+      const closedList = doc.querySelector('[data-carousel-store-index] details:not([open]) > ul');
       const candidates = doc.querySelectorAll('a,button,input,select,textarea');
       floating.hidden = Array.from(candidates).some(el => {
-        if (el === floating || host.contains(el) || dialog.contains(el) || !visible(el)) return false;
+        if (el === floating || host.contains(el) || dialog.contains(el)) return false;
+        if (closedList?.contains(el)) return false;
+        if (!visible(el)) return false;
         const p = el.getBoundingClientRect();
         return p.left < r.right && p.right > r.left && p.top < r.bottom && p.bottom > r.top;
       });
