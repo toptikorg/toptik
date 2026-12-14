@@ -36,7 +36,7 @@ test("prev/next sit in their own row above the products, with accessible names, 
   assert.match(css, /\.carousel-navrow-btn/);
   assert.match(css, /min-height: 44px/);
   const modal = readFileSync("src/components/carousel/ProductModal.tsx", "utf8");
-  assert.match(modal, /דפדף לזווית הבאה/);
+  assert.match(modal, /מעבר לתמונה הבאה/);
 });
 
 test("brand default is untouched", () => {

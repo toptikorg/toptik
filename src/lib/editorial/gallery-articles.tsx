@@ -97,7 +97,7 @@ const carryOnSizesContent: ReactNode = <>
   <h2>איך לקרוא את הטבלה</h2>
   <ul><li><strong>בהרחבה:</strong> עומק המזוודה כשהרוכסן ההיקפי פתוח.</li><li><strong>נפח כפול:</strong> הנתון הראשון הוא הנפח הסגור והשני הוא הנפח לאחר הרחבה.</li><li><strong>מק״ט:</strong> מזהה את השילוב המדויק של דגם וגרסה, ולא רק את שם הסדרה.</li></ul>
   <p>מידות כבודת היד והכללת טרולי בכרטיס הטיסה נקבעות לפי חברת התעופה, סוג הכרטיס והמסלול. כדאי לבדוק את המידע העדכני ישירות מול חברת התעופה לפני הנסיעה.</p>
-  <h2>דגמים לדוגמה בגלריה</h2>
+  <h2>טרולי קשיח או טרולי מבד?</h2>
   <p>אפשר לראות את ההבדלים החזותיים בין מעטפת קשיחה, מזוודה מבד ושתי גרסאות באותה סדרה:</p>
   <ArticleProductCards skus={["KL909001", "KJ109001", "KO709005"]} />
 </>;
@@ -116,7 +116,7 @@ const intuoContent: ReactNode = <>
   <h2>כך נראות שתי הגרסאות</h2>
   <p>התמונות בגלריה מאפשרות לבדוק את החזית, הצד, הפתיחה והפרטים החיצוניים של כל גרסה. אפשר לפתוח כל מוצר, לעבור בין הזוויות, ואז להמשיך לעמוד הדגם המדויק בחנות.</p>
   <ArticleProductCards skus={["KL909001", "KL909005"]} />
-  <h2>הצבעים שמופיעים בגלריה</h2>
+  <h2>באילו צבעים מגיע כל דגם?</h2>
   <IntuoColorsTable />
   <p>הצבעים והמק״טים בטבלה מתייחסים למוצרים המוצגים בגלריה בזמן עדכון העמוד. תמונות המוצר מאפשרות להשוות את המראה בין הגרסאות; מחיר, מלאי וזמינות רכישה מוצגים בחנות.</p>
   <p className="journal-note">מידות כבודת היד בפועל תלויות במדיניות חברת התעופה ובכרטיס שנרכש. יש לבדוק את התנאים העדכניים מול המפעיל לפני הטיסה.</p>
@@ -124,7 +124,7 @@ const intuoContent: ReactNode = <>
 
 const intuoSizeLadderContent: ReactNode = <>
   <p>בתוך סדרת Intuo, גובה חיצוני לבדו לא מספר את כל הסיפור. כשעוברים מ-55 ל-69 ואז ל-81 ס״מ, גם הרוחב והעומק גדלים, והנפח הרשמי עולה בהתאם. הטבלה משווה שלושה גדלים שהמק״טים שלהם מוצגים כעת בגלריה; היא מתארת מידות מוצר, לא התאמה לכל חברת תעופה או משך נסיעה.</p>
-  <h2>שלושה גדלים לפי נתוני היצרן</h2>
+  <h2>מידות ונפח בשלושת הגדלים</h2>
   <div className="journal-table-scroll" role="region" aria-label="השוואת מידות Intuo 55, 69 ו-81 ס״מ" tabIndex={0}>
     <table className="journal-table">
       <caption>מידות חיצוניות: גובה × רוחב × עומק; נפח סגור/מורחב</caption>
@@ -136,10 +136,10 @@ const intuoSizeLadderContent: ReactNode = <>
       </tbody>
     </table>
   </div>
-  <h2>איך השינוי מתחלק בין המידות לנפח</h2>
+  <h2>כמה נפח נוסף כשעוברים למזוודה גדולה יותר?</h2>
   <p>בין 55 ל-69 ס״מ, הגובה גדל ב-14 ס״מ והרוחב ב-8 ס״מ. הנפח שמפרסם Samsonite עולה מ-39/45 ליטר ל-79/87 ליטר. בין 69 ל-81 ס״מ מתווספים 12 ס״מ לגובה ו-6 ס״מ לרוחב, והנפח עולה ל-132/144 ליטר. אלה הבדלים בין נתוני הדגמים, לא הבטחה לכמות מסוימת של פריטים שתיכנס בפועל.</p>
   <p>לכל אחד משלושת הדגמים יש רוכסן הרחבה, והיצרן מציג לכל אחד תוספת עומק של 3 ס״מ. תוספת הנפח אינה אחידה: 6 ליטר בגודל 55, 8 ליטר בגודל 69 ו-12 ליטר בגודל 81. לכן כדאי להשוות גם את מצב הסגירה וגם את מצב ההרחבה, ולא להסתפק בכותרת המציינת גובה.</p>
-  <h2>לראות את קנה המידה בתמונות</h2>
+  <h2>איך נראים שלושת הגדלים זה לצד זה?</h2>
   <p>בגלריה אפשר לפתוח כל דגם, לעבור בין התמונות ולבחון את החזית, הצד והחלוקה הפנימית. הכרטיסים הבאים מובילים לדגמים המדויקים בחנות; צבע ומחיר נבדקים שם לפי הווריאנט העדכני.</p>
   <ArticleProductCards skus={["KL909001", "KL909002", "KL909004"]} />
   <p className="journal-note">מידות כבודת יד, כבודה לבטן המטוס ותנאי הכרטיס משתנים בין חברות תעופה ומסלולים. בדקו את הכללים העדכניים ישירות מול המפעיל לפני הנסיעה.</p>
@@ -171,14 +171,14 @@ const bricsTaorminaSizesContent: ReactNode = <>
   </div>
   <p>בכל אחד מארבעת הגדלים הנתון האחרון משתנה כשההרחבה פתוחה. התוספת לעומק שמציג היצרן היא 4 ס״מ ל-55, ל-69 ול-75; בדגם 82 היא גם 4 ס״מ. בדקו את המידות של הדגם והווריאנט המדויקים, משום ששם הסדרה לבדו אינו אומר מהו הגודל.</p>
   <h2>לראות את ההבדל בקנה מידה</h2>
-  <p>בתמונות הגלריה אפשר להשוות את הדגמים המוצגים ולפתוח כל אחד לבדיקת הזוויות. כרטיסי המוצר מובילים לווריאנטים המדויקים בחנות; המחיר והזמינות מוצגים שם.</p>
+  <p>הגדילו את התמונה כדי לראות את הרוכסנים ואת הידיות. לבדיקת המחיר והזמינות בחרו בדגם הרצוי בחנות.</p>
   <ArticleProductCards skus={["BAH08451.001", "BAH08453.001", "BAH08454.001"]} />
   <p className="journal-note">המידות והמאפיינים עשויים להשתנות לפי דגם ושוק. הנתונים כאן מתייחסים לדפי Bric&apos;s המקושרים במרשם המקורות, שנבדקו ב-30 בספטמבר 2026.</p>
 </>;
 
 const bricsXCollectionSizesContent: ReactNode = <>
-  <p>ב-X-Collection מופיעים בגלריה שני טרולים רכים בקצוות שונים של טווח הגודל: דגם carry-on בגודל של 55 ס״מ ודגם XL בגודל של 77 ס״מ. שניהם בנויים מבד עם ציפוי, אבל המידות, קיבולת הארגון והגלגלים מתאימים להשוואה חזותית בין תיק קטן יותר למזוודה גדולה.</p>
-  <h2>מה משתנה בין 55 ל-77 ס״מ</h2>
+  <p>בסדרת X-Collection של בריקס אפשר לבחור בין טרולי קטן בגודל 55 ס״מ למזוודה גדולה בגודל 77 ס״מ. שניהם עשויים מבד מצופה. ההבדלים במידות, בכיסים ובגלגלים עוזרים להחליט מה לקחת לנסיעה.</p>
+  <h2>במה שונים שני הגדלים?</h2>
   <div className="journal-table-scroll" role="region" aria-label="השוואת X-Collection בגודל 55 ו-77" tabIndex={0}>
     <table className="journal-table"><caption>מידות חיצוניות ופרטים מעמודי Bric&apos;s</caption><thead><tr><th scope="col">דגם</th><th scope="col">מידות</th><th scope="col">מבנה מתועד</th></tr></thead><tbody>
       <tr><th scope="row">Carry-on · BXL58117</th><td dir="ltr">36×55×23 ס״מ</td><td>4 גלגלים כפולים, שני כיסים קדמיים, כיסים פנימיים ורצועות אריזה</td></tr>
@@ -186,7 +186,7 @@ const bricsXCollectionSizesContent: ReactNode = <>
     </tbody></table>
   </div>
   <p>בשני עמודי המוצר Bric&apos;s מתארת את המבנה הפנימי ואת הכיסים הקדמיים, ומציינת גלגלים שקועים שמטרתם למקסם את המקום הפנימי. פירושו של דבר אינו הבטחה לנפח מסוים: הנפח לא פורסם בעמודים ששימשו כאן, ולכן לא הוספנו הערכת ליטרים.</p>
-  <h2>השוואה חזותית בגלריה</h2>
+  <h2>הדגמים והצבעים בתמונות</h2>
   <p>הכרטיסים מציגים את הצבעים הזמינים בגלריה. לחיצה על כפתור החנות פותחת את עמוד המוצר ואת הווריאנט המדויק באותה לשונית.</p>
   <ArticleProductCards skus={["BXL58117.101", "BXL58145.101"]} />
 </>;
@@ -210,16 +210,16 @@ const mandarinaMetalSetContent: ReactNode = <>
   <h2>מה יש בתיק היופי</h2>
   <p>לפי Mandarina Duck, תיק היופי עשוי מעטפת קשיחה, כולל רצועת כתף נשלפת, חלוקה לשני תאים, מחיצה פנימית וכיס רוכסן. רצועה בגב התיק מיועדת לחיבור לידית הטרולי. מידות היצרן הן 28.5×26.5×16.5 ס״מ; הסדר כאן מציג את אותם שלושה צירים כפי שנמסרו בעמוד.</p>
   <h2>לראות את שני הפריטים זה לצד זה</h2>
-  <p>תמונות הגלריה מציגות את המרקם המתכתי ואת ההבדל בין צורת הטרולי לתיק היופי. כפתורי החנות מובילים לכל עמוד מוצר בנפרד, שם ניתן לבדוק את הווריאנט ואת זמינותו העדכנית.</p>
+  <p>תמונות הגלריה מציגות את המרקם המתכתי ואת ההבדל בין צורת הטרולי לתיק היופי. בחרו בכל אחד מהפריטים כדי לראות אותו בחנות.</p>
   <ArticleProductCards skus={["P10OUV24-A89-TU", "P10OUN01-A89-TU"]} />
-  <p className="journal-note">העמוד מתאר התאמה עיצובית ואמצעי חיבור שמפרסם היצרן; אין כאן טענה שהפריטים נמכרים כסט או שמחירם/זמינותם משותפים.</p>
+  <p className="journal-note">בדקו את המחיר ואת אפשרויות הרכישה של הטרולי ושל תיק היופי בנפרד.</p>
 </>;
 
 const ecoCoatedOrganizationContent: ReactNode = <>
   <p>ב-Mandarina Duck Eco Coated Large, המבט בתמונות החזית והפתיחה עוזר להבין איך מחולק הטרולי הרך. עמוד היצרן מתאר תא ראשי אחד, כיס קדמי גדול, כיס עליון עם מחזיק אלסטי לתיק, ושלושה כיסים פנימיים עם רוכסן.</p>
-  <h2>חלוקה ופתיחה</h2>
-  <p>רצועות פנימיות עם אבזמים נועדו לקבע פריטים בתוך התא הראשי. הידית נשלפת ומתכווננת לכמה שלבים, ובדף היצרן מצוינים גם ידית עליונה וידית צדדית ומנעול TSA משולב. אלה פרטים שניתן לבדוק בתמונות המוצר ובמפרט, בלי לייחס להם תכונות שלא נמדדו.</p>
-  <h2>החומר לפי היצרן</h2>
+  <h2>איך מקבעים את הבגדים בתא הראשי?</h2>
+  <p>רצועות פנימיות עם אבזמים נועדו לקבע פריטים בתוך התא הראשי. הידית נשלפת ומתכווננת לכמה שלבים, ובדף היצרן מצוינים גם ידית עליונה וידית צדדית ומנעול TSA משולב. אם נוסעים ברכבת, בדקו איזו ידית נוחה לכם יותר בהרמת המזוודה.</p>
+  <h2>ממה עשוי הבד החיצוני?</h2>
   <p>Mandarina Duck מתארת את הבד החיצוני כ-100% פוליאסטר ממוחזר עם ציפוי. המותג מציין גם כי למשטח יש ציפוי עמיד במים; ניסוח זה מתאר את הצהרת היצרן בלבד ואינו דירוג אטימות או הבטחה לשימוש בגשם כבד.</p>
   <ArticleProductCards skus={["P10OSV04-05J-TU"]} />
 </>;
@@ -228,7 +228,7 @@ const activeLuxPocketMapContent: ReactNode = <>
   <p>תיק ה-Shopper של Active Lux מציג במבט אחד כמה אזורי אחסון: כיסי רוכסן בחוץ לצד חלוקה קטנה לפריטים בתוך התיק. העמוד הזה ממפה את הכיסים לפי תיאור Mandarina Duck, כדי שאפשר יהיה להשוות בין מראה התיק בגלריה לבין המבנה המתואר.</p>
   <h2>מפת הכיסים</h2>
   <ul><li><strong>בחוץ:</strong> כיס קדמי אחד עם רוכסן, כיס אחורי אחד עם רוכסן ושני כיסי צד קטנים עם רוכסן.</li><li><strong>בפנים:</strong> כיס פנימי אחד עם רוכסן ושני כיסי טלאי לטלפון.</li><li><strong>נשיאה:</strong> לפי היצרן אפשר לשאת ביד או על הכתף; רצועת הסרט מתכווננת באמצעות טבעת הזזה.</li></ul>
-  <p>המידות שמופיעות בדף הרשמי הן 30×35×16 ס״מ. כדאי לראות בתמונות כיצד הכיסים ממוקמים, ובחנות לבדוק את הדגם והצבע המדויקים לפני רכישה. העמוד אינו טוען שחפצים במידה מסוימת יתאימו לכל כיס.</p>
+  <p>המידות שמופיעות בדף הרשמי הן 30×35×16 ס״מ. כדאי לראות בתמונות כיצד הכיסים ממוקמים, ובחנות לבדוק את הדגם והצבע המדויקים לפני רכישה. אם יש לכם נרתיק קשיח, מדדו גם את רוחב הפתח של הכיס שבו תרצו לשים אותו.</p>
   <ArticleProductCards skus={["P10ZJT06-24U-TU"]} />
 </>;
 
@@ -254,7 +254,7 @@ const samsoniteCLite75vs86Content: ReactNode = <>
     </tbody></table>
   </div>
   <p>ההפרש בין שני המפרטים הוא 11 ס״מ בממד הארוך, 7 ס״מ ברוחב, 5 ס״מ בעומק ו-50 ליטר בנפח הרשמי. המספרים מתארים את הדגמים הספציפיים; הם לא אומדן לכמות פריטים שתיכנס בפועל.</p>
-  <h2>מה משותף למבנה</h2>
+  <h2>אילו תכונות משותפות לשתי המזוודות?</h2>
   <p>בשני עמודי Samsonite מצוינים מעטפת Curv™, מנעול קומבינציה עם TSA, ידיות עליונה, צדית ותחתונה, ידית משיכה דו-צינורית וארבעה גלגלים עם מתלה שמפחית רעש וזעזועים. בפנים, תחתית עם רצועות ותא עליון עם מחיצה מרופדת.</p>
   <p className="journal-note">לפני נסיעה, בדקו בנפרד את מגבלות המידות והמשקל של חברת התעופה. ההשוואה אינה קובעת שאחד הגדלים מתקבל בטיסה מסוימת.</p>
   <ArticleProductCards skus={["S209004", "S281006"]} />
@@ -264,9 +264,9 @@ const samsoniteRespark79MaterialsContent: ReactNode = <>
   <p>בעמוד הרשמי של Samsonite, Respark Spinner 79/29 מתואר כמזוודה מתרחבת בצבע Light Sage. הנה הנתונים של הדגם המדויק שמופיע בגלריה, לצד פירוט חומרי המיחזור כפי שהיצרן עצמו מגדיר אותם.</p>
   <h2>מידות ונפח לפני ואחרי הרחבה</h2>
   <p>המידות הן 79×48×31 ס״מ כשהמזוודה סגורה ו-79×48×35 ס״מ כשההרחבה פתוחה. Samsonite מציינת נפח של 124/140 ליטר. לכן, בבדיקת מקום אחסון או תנאי כבודה, חשוב להביא בחשבון גם את עומק ה-35 ס״מ במצב המורחב.</p>
-  <h2>מה כולל נתון החומר הממוחזר?</h2>
+  <h2>כמה חומר ממוחזר יש בבד החיצוני ובבטנה?</h2>
   <p>לפי עמוד היצרן, הבד החיצוני מכיל לפחות 80% PET ממוחזר מפסולת צרכנית, והבטנה הפנימית לפחות 95% PET ממוחזר מאותו מקור. האחוזים מתייחסים לרכיבים האלה לפי משקל; הם אינם טענה שכל חלקי המזוודה עשויים מחומר ממוחזר או מדד להשפעה הסביבתית הכוללת שלה.</p>
-  <h2>הדגם בגלריה</h2>
+  <h2>מזוודת Respark בצבע ירוק מרווה</h2>
   <p>כרטיס המוצר מציג את המק״ט של TopTik עבור Respark 79 בגוון Light Sage. אפשר לפתוח את תמונות הדגם בגלריה, ואז לעבור לעמוד המוצר המדויק בחנות.</p>
   <ArticleProductCards
     skus={["KJ344007"]}
@@ -293,10 +293,10 @@ export const galleryArticles: readonly GalleryArticle[] = [
   ...lifestyleArticles,
   {
     slug: "samsonite-carry-on-55-sku-dimensions",
-    category: "מידות לפי מק״ט",
-    title: "טרולי Samsonite בגודל 55 ס״מ: מידות היצרן לפי מק״ט",
-    description: "השוואת מידות, נפח וחומר של דגמי Samsonite בגודל 55 ס״מ שמוצגים בגלריית TopTik, לפי מק״ט וגרסת המוצר.",
-    standfirst: "טבלת יצרן ממוקדת ל-20 מק״טים: Intuo, Upscape ו-Urbify, כולל גרסאות Easy Access והמידות בהרחבה.",
+    category: "מידות לפי דגם",
+    title: "טרולי סמסונייט 55 ס״מ, מה ההבדל במידות ובנפח בין הדגמים?",
+    description: "השוו רוחב, עומק ונפח בשלוש סדרות של סמסונייט, Intuo, Upscape וגם Urbify. בטבלה תמצאו מידות לפני ואחרי הרחבה וגם את גרסאות Easy Access.",
+    standfirst: "גם כשכל הטרולים בגודל 55 ס״מ, העומק והנפח משתנים מדגם לדגם. בטבלה אפשר להשוות בין Intuo, Upscape ו־Urbify כשההרחבה סגורה ופתוחה.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     readingMinutes: 4,
@@ -311,10 +311,10 @@ export const galleryArticles: readonly GalleryArticle[] = [
   },
   {
     slug: "samsonite-intuo-55-vs-easy-access",
-    category: "השוואה חזותית",
-    title: "טרולי סמסונייט Intuo בגודל של 55 ס״מ מול Easy Access: ההבדלים במידות ובנפח",
-    description: "השוואה בין שתי גרסאות Samsonite Intuo בגודל 55 ס״מ: מידות סגורות ובהרחבה, נפח, צבעים ותמונות המוצרים בגלריה.",
-    standfirst: "שתי גרסאות באותה סדרה ובאותו גודל, עם הבדל מדיד בעומק ובנפח ותמונות שאפשר להשוות זו לצד זו.",
+    category: "השוואת גרסאות",
+    title: "טרולי סמסונייט Intuo בגודל 55 ס״מ, מה שונה בגרסת Easy Access?",
+    description: "מה ההבדל בעומק ובנפח בין הגרסה הרגילה לגרסת Easy Access של טרולי Samsonite Intuo? השוו מידות לפני ואחרי הרחבה ותמונות של שתי הגרסאות.",
+    standfirst: "שני הדגמים בגודל 55 ס״מ. מה משתנה בעומק ובנפח כשבוחרים בגרסה עם התא הקדמי?",
     publishedAt: "2026-09-30",
     updatedAt: "2026-10-22",
     readingMinutes: 3,
@@ -328,8 +328,8 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "samsonite-intuo-sizes-55-69-81",
     category: "מידות לפי סדרה",
-    title: "מזוודות סמסונייט (Samsonite Intuo): ההבדלים בין 55, 69 ו־81 ס״מ",
-    description: "השוואת מידות ונפח יצרן בשלושה גדלי Samsonite Intuo שמופיעים בגלריה, כולל השינוי שמוסיפה ההרחבה.",
+    title: "איזו מזוודת סמסונייט Intuo לבחור, 55, 69 או 81 ס״מ?",
+    description: "כמה ליטרים מכילה כל מזוודה בסדרת Intuo? השוו את המידות והנפח של שלושת הגדלים לפני ואחרי פתיחת ההרחבה.",
     standfirst: "מידות המזוודה משתנות יחד עם הרוחב, העומק והנפח. כך נראים שלושה גדלי Intuo זה לצד זה לפי מפרט Samsonite.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-10-22",
@@ -358,8 +358,8 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "brics-taormina-four-sizes-dimensions",
     category: "מידות לפי סדרה",
-    title: "מזוודות וטרולי בריקס (Bric's Taormina): השוואת מידות בין 55, 69, 75 ו־82 ס״מ",
-    description: "טבלת מידות היצרן לארבעת גדלי Bric's Taormina, כולל עומק בהרחבה ודרך להשוות את המוצרים בתמונות הגלריה.",
+    title: "מזוודות בריקס Taormina, איך בוחרים בין ארבעה גדלים?",
+    description: "טבלת מידות לדגמי Bric’s Taormina בגודל 55, 69, 75 או 82 ס״מ. השוו את הרוחב ואת העומק של כל מזוודה לפני פתיחת רוכסן ההרחבה ואחריה.",
     standfirst: "ארבעה גדלים באותה סדרה: כך משתנות המידות החיצוניות לפי מפרט Bric's.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-10-22",
@@ -376,8 +376,8 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "brics-x-collection-soft-trolley-55-vs-77",
     category: "השוואת מידות וארגון",
-    title: "מזוודות רכות בריקס (Bric's X-Collection): טרולי בגודל של 55 ס״מ מול מזוודת 77 ס״מ",
-    description: "השוואה בין שני דגמי X-Collection לפי מידות היצרן, כיסים, חלוקה וגלגלים, עם כרטיסי המוצרים בגלריה.",
+    title: "מה ההבדל בין טרולי 55 למזוודת 77 ס״מ של בריקס X-Collection?",
+    description: "מה משותף לשתי המזוודות הרכות של בריקס ומה ההבדל ביניהן? השוואת מידות, כיסים, גלגלים וחלוקה פנימית.",
     standfirst: "שני טרולים רכים באותה קולקציה, עם מידות שונות ופרטי ארגון שאפשר לבדוק בתמונות.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-10-22",
@@ -392,8 +392,8 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "samsonite-urbify-55-68-78-dimensions",
     category: "מידות לפי סדרה",
-    title: "מזוודות רכות סמסונייט (Samsonite Urbify): מה משתנה בין 55, 68 ו־78 ס״מ",
-    description: "השוואת מידות סגורות ובהרחבה בשלושה גדלי Samsonite Urbify לפי מק״ט יצרן ותמונות הגלריה.",
+    title: "איזו מזוודת סמסונייט Urbify לבחור, 55, 68 או 78 ס״מ?",
+    description: "כמה מקום תופסת כל מזוודה כשההרחבה פתוחה? השוו את הרוחב והעומק של שלוש מזוודות רכות מסדרת Samsonite Urbify לפני ואחרי הרחבה.",
     standfirst: "שלושה גדלים של Urbify, עם שינוי הדרגתי במידות החיצוניות לפני ואחרי הרחבה.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-10-22",
@@ -409,8 +409,8 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "mandarina-logoduck-metal-trolley-beauty-case",
     category: "התאמה חזותית",
-    title: "Mandarina Duck Logoduck+ Metal: טרולי ותיק יופי בגוון Lunar",
-    description: "סקירה של שני פריטי Logoduck+ Metal בגוון Lunar: מידות תיק היופי, חלוקתו וחיבורו לידית טרולי לפי היצרן.",
+    title: "איך מחברים את תיק היופי לטרולי מנדרינה דאק Logoduck+ Metal?",
+    description: "איך מחולק תיק היופי בגוון Lunar לשני תאים ואיך משתמשים ברצועה האחורית כדי להצמיד אותו לידית הטרולי?",
     standfirst: "אותו גימור מתכתי בשני פריטים נפרדים — תיק יופי עם רצועת כתף ורצועה לחיבור לטרולי.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
@@ -425,8 +425,8 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "mandarina-eco-coated-large-interior-map",
     category: "מבט מקרוב על הדגם",
-    title: "Mandarina Duck Eco Coated Large: מפת הכיסים והחלוקה",
-    description: "מיפוי התא הראשי, הכיסים, הרצועות והמנעול בטרולי Eco Coated Large לפי עמוד היצרן.",
+    title: "איך מסודרים הכיסים במזוודת מנדרינה דאק Eco Coated Large?",
+    description: "איפה שומרים פריטים שרוצים לשלוף בדרך? היכרות עם הכיסים החיצוניים, שלושת כיסי הרוכסן הפנימיים ורצועות הקיבוע במזוודה הגדולה של מנדרינה דאק.",
     standfirst: "כיס קדמי גדול, כיס עליון ושלושה כיסים פנימיים — כך מתוארת החלוקה בדגם Eco Coated Large.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
@@ -452,9 +452,9 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "brics-taormina-55-interior-and-features",
     category: "מבט מקרוב על הדגם",
-    title: "Bric’s Taormina 55: מבט מקרוב על הארגון והפרטים",
-    description: "מבט במבנה הפנימי ובפרטים החיצוניים של טרולי Bric’s Taormina 55 לפי עמוד היצרן ותמונות הדגם בגלריה.",
-    standfirst: "לא טבלת מידות נוספת: סקירה ממוקדת של הבטנה, רצועות הארגון, ההרחבה והגלגלים בדגם BAH08451.",
+    title: "טרולי בריקס Taormina בגודל 55 ס״מ, מה יש בפנים?",
+    description: "מה יש בתוך טרולי Bric’s Taormina מדגם BAH08451 ואילו פרטים רואים מבחוץ? מבט על רצועות האריזה, רוכסן ההרחבה ושקע USB.",
+    standfirst: "איך מקבעים את הבגדים, איפה נמצא רוכסן ההרחבה ומה כדאי לדעת על שקע הטעינה לפני הטיסה?",
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     readingMinutes: 2,
@@ -465,8 +465,8 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "samsonite-c-lite-75-vs-86",
     category: "השוואת מידות וארגון",
-    title: "מזוודות סמסונייט C-Lite בגודל של 75 מול 86 ס״מ: מידות, נפח ומבנה Curv",
-    description: "השוואה בין שני דגמי C-Lite המוצגים בגלריה: מידות חיצוניות, נפח, חומר המעטפת ופרטי הארגון לפי Samsonite.",
+    title: "מזוודות סמסונייט C-Lite בגודל 75 או 86 ס״מ, כמה נפח נוסף מקבלים?",
+    description: "דגם 75 ס״מ מציע 94 ליטר ודגם 86 ס״מ מציע 144 ליטר. השוו את המידות החיצוניות ואת החלוקה הפנימית בשתי מזוודות סמסונייט C-Lite.",
     standfirst: "C-Lite 75 שחורה מול C-Lite 86 בלבנדר: נתוני היצרן זה לצד זה, יחד עם תמונות של שני הדגמים המדויקים.",
     publishedAt: "2026-09-30",
     updatedAt: "2026-10-22",
@@ -480,10 +480,10 @@ export const galleryArticles: readonly GalleryArticle[] = [
   },
   {
     slug: "samsonite-respark-79-recycled-materials",
-    category: "מפרט לפי מק״ט",
-    title: "מזוודה רכה סמסונייט Respark בגודל של 79 ס״מ: מידות ההרחבה והחומרים",
-    description: "מידות, נפח והגדרת Samsonite לחומר הממוחזר בבד החיצוני ובבטנה של Respark Spinner 79/29 בגוון Light Sage.",
-    standfirst: "מפרט לפי דגם מדויק: מה משתנה כשההרחבה פתוחה, ואילו חלקים מקבלים אחוז PET ממוחזר לפי היצרן.",
+    category: "היכרות עם הדגם",
+    title: "כמה מקום מוסיפה ההרחבה למזוודת סמסונייט Respark בגודל 79 ס״מ?",
+    description: "מזוודת Samsonite Respark מכילה 124 ליטר כשהיא סגורה. אחרי ההרחבה הנפח הוא 140 ליטר. כמה עומק מוסיפה ההרחבה ומה שיעור החומר הממוחזר בבד החיצוני ובבטנה?",
+    standfirst: "כמה ליטרים נוספים מקבלים כשפותחים את רוכסן ההרחבה, ואילו חלקים במזוודה עשויים מחומר ממוחזר?",
     publishedAt: "2026-09-30",
     updatedAt: "2026-10-22",
     readingMinutes: 2,
@@ -500,11 +500,105 @@ const THIN_CONTENT_REDIRECT_SLUGS = new Set([
   "brics-x-collection-wheeled-pilot-case-bxl38124",
 ]);
 
+// Customer copy revisions cover only pages actually edited, independent of the publication date.
+const copyReviewedDecember14 = new Set([
+  "airport-morning-your-own-pace",
+  "american-tourister-urban-groove-ug16-vs-ug25-backpacks",
+  "backpack-pocket-map",
+  "beauty-case-daily-routine",
+  "brics-bbg38301-details",
+  "brics-bbg38303-details",
+  "brics-bellagio-legacy-cream-inside",
+  "brics-bxg45052-details",
+  "brics-bxg45081-details",
+  "brics-bxg45085-details",
+  "brics-bxg45281-details",
+  "brics-bxg45781-details",
+  "brics-bxl42192-details",
+  "brics-bxl43756-details",
+  "brics-bxl44649-details",
+  "brics-bxl58117-details",
+  "brics-metro-backpack-city-routine",
+  "brics-taormina-55-interior-and-features",
+  "brics-taormina-four-sizes-dimensions",
+  "brics-taormina-vs-x-collection-hard-and-soft-luggage",
+  "brics-x-collection-soft-trolley-55-vs-77",
+  "business-first-class-choose",
+  "business-trip-evening-for-yourself",
+  "carryon-packing-rehearsal",
+  "choosing-suitcase-for-home-space",
+  "couple-travel-different-rhythms",
+  "family-city-break-one-anchor",
+  "first-hour-in-a-hotel",
+  "handbag-three-compartments",
+  "hotel-breakfast-or-neighborhood-cafe",
+  "italian-travel-style",
+  "knirps-manual-or-duomatic",
+  "knirps-umbrella-care-after-rain",
+  "knirps-umbrella-for-daily-bag",
+  "lightweight-suitcases-brand-comparison",
+  "lounge-access-couples-family",
+  "mandarina-duck-city-bags-compared",
+  "mandarina-duck-md20-vs-md20-leather-vs-md20-lux-bags",
+  "mandarina-duck-mellow-leather-vs-revival-vs-daisy-bags",
+  "mandarina-duck-pouches-toiletry-compared",
+  "mandarina-duck-suitcase-and-weekender",
+  "mandarina-duck-suitcases-comparison",
+  "mandarina-duck-trolleys-logoduck-vs-zephyr-vs-eco-coated",
+  "mandarina-eco-coated-large-interior-map",
+  "mandarina-hunter-moire-qht08-qht25",
+  "mandarina-logoduck-metal-trolley-beauty-case",
+  "matching-suitcase-set-by-size",
+  "moire-zip-shape",
+  "multigenerational-holiday-together-and-apart",
+  "one-bag-work-to-weekend",
+  "pack-extras",
+  "pack-pocket",
+  "pack-side",
+  "premium-city-weekend",
+  "premium-connections-lounge-time",
+  "premium-family-travel",
+  "premium-hotels-benefits",
+  "rainy-city-day-looking-closer",
+  "rigid-soft-crossbody",
+  "samsonite-c-lite-75-vs-86",
+  "samsonite-c-lite-curv-vs-intuo-large-suitcases",
+  "samsonite-carry-on-55-sku-dimensions",
+  "samsonite-hard-vs-soft-intuo-vs-urbify",
+  "samsonite-intuo-55-vs-easy-access",
+  "samsonite-intuo-sizes-55-69-81",
+  "samsonite-intuo-vs-upscape-hard-suitcases",
+  "samsonite-laptop-backpacks-pro-dlx-6-vs-biz2go-vs-guardit",
+  "samsonite-respark-79-recycled-materials",
+  "samsonite-urbify-55-68-78-dimensions",
+  "shoulder-crossbody-or-backpack",
+  "suitcase-opening-space",
+  "switch-to-a-small-bag",
+  "train-luggage-rack",
+  "travel-concierge-how-to",
+  "travel-notebook-small-memories",
+  "travel-style-day-to-evening",
+  "trolley-front-pocket",
+  "two-bags-one-handle",
+  "two-travelers-one-case",
+  "underseat-and-wheeled-business-bags-urbify-vs-brics-vs-eco-coated",
+  "urban-metro-profile",
+  "view-case",
+  "view-extras",
+  "view-rain",
+  "view-side",
+  "wallet-for-your-daily-routine",
+  "weekender-handles",
+  "what-to-keep-reachable-on-a-trip",
+]);
+
 export const publishableGalleryArticles = galleryArticles.filter(
   (article) => !article.releaseBlocker && !THIN_CONTENT_REDIRECT_SLUGS.has(article.slug),
 ).map(article => {
   const note = selectionNotes[article.slug];
-  return note ? { ...article, updatedAt: "2026-12-12", content: <>{article.content}{note}</> } : article;
+  const changedOn = copyReviewedDecember14.has(article.slug) ? "2026-12-14" : note ? "2026-12-12" : "";
+  const updatedAt = article.updatedAt > changedOn ? article.updatedAt : changedOn;
+  return { ...article, updatedAt, content: note ? <>{article.content}{note}</> : article.content };
 });
 
 export function getGalleryArticle(slug: string): GalleryArticle | undefined {

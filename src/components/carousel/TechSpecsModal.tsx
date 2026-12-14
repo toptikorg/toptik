@@ -81,29 +81,29 @@ export function TechSpecsModal({ item, onClose }: TechSpecsModalProps) {
       className="tech-specs-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label={`פרטים טכניים — ${item.title}`}
+      aria-label={`פרטי הדגם ${item.title}`}
       onClick={onClose}
     >
       <div className="tech-specs-modal" onClick={(e) => e.stopPropagation()}>
         <button className="tech-specs-close" onClick={onClose} aria-label="סגור">✕</button>
 
-        <h2 className="tech-specs-title">פרטים טכניים</h2>
+        <h2 className="tech-specs-title">פרטי הדגם</h2>
         {item.catalogNumber && (
           <div className="tech-specs-catalog">דגם {item.catalogNumber}</div>
         )}
 
         {displayState === "loading" && (
-          <div className="tech-specs-loading">טוען נתונים...</div>
+          <div className="tech-specs-loading">טוענים את פרטי הדגם…</div>
         )}
 
         {displayState === "error" && (
-          <div className="tech-specs-error">לא ניתן לטעון פרטים כרגע</div>
+          <div className="tech-specs-error">לא הצלחנו להציג את פרטי הדגם כרגע.</div>
         )}
 
         {displayState === "done" && displayDetails && (
           <>
             {displayDetails.specs.length === 0 && (
-              <div className="tech-specs-empty">לא נמצאו פרטים טכניים למוצר זה</div>
+              <div className="tech-specs-empty">אין פרטים נוספים לדגם הזה.</div>
             )}
             {displayDetails.specs.map((section: SpecSection, i: number) => (
               <div key={i} className="tech-specs-section">

@@ -5,7 +5,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import Swiper from 'swiper';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const interaction = stripTypeScriptTypes(read('src/lib/carousel/slide-interaction.ts'));
-const { syncSlideHeight } = await import(`data:text/javascript;base64,${Buffer.from(interaction).toString('base64')}`);
+const { syncSlideHeight, scheduleImageHeight } = await import(`data:text/javascript;base64,${Buffer.from(interaction).toString('base64')}`);
 const grid = read('src/components/carousel/CarouselGrid.tsx');
 const body = read('src/app/carousel/CarouselPageClient.tsx');
 const css = read('src/app/globals.css');
@@ -23,7 +23,7 @@ test('page paint prioritizes fresh selection and leaves playback and article/vid
   const page = read('src/app/carousel/page.tsx');
   assert.ok(page.indexOf('__html: firstPagePreload') >= 0 && page.indexOf('__html: firstPagePreload') < page.indexOf('<CarouselPageClient'));
   const films = read('src/lib/editorial/SamsoniteFilms.tsx');
-  assert.match(films, /<video controls playsInline preload="none".*!slug && \{ loading: "lazy" \}/);
+  assert.match(films, /<video controls playsInline preload="none".*!slug && \{ loading: "lazy", width: 1080, height: 1920 \}/);
   assert.doesNotMatch(films, /autoPlay/);
   assert.match(films, /<track default kind="captions"/);
 });
@@ -32,13 +32,45 @@ test('restored scroll reserves both rows until measured, with no minimum on load
   const waiting = '.carousel-loading--pending,\n.carousel-page-body:has(.catalog-carousel .carousel-navrow):not(:has(.swiper[data-catalog-measured]))';
   assert.match(grid, /pages\.length > 0 && <>\s*<div className="carousel-navrow"/);
   assert.match(grid, /onSlidesUpdated=\{\(s\) => syncSlideHeight\(s, "slides"\)\}/);
-  assert.match(grid, /onImageReady=[\s\S]+syncSlideHeight\(swiperInstance, "image"\)/);
+  assert.match(grid, /onImageReady=[\s\S]+scheduleImageHeight\(swiperInstance\)/);
   assert.ok(css.replace(/\r\n/g, '\n').includes(waiting + ' {\n  min-height: var(--catalog-initial-height);'));
   assert.equal(css.split('min-height: var(--catalog-initial-height)').length, 2);
   assert.match(css, /\.carousel-page \{\s*--catalog-initial-height: 1800px;/);
   assert.match(css, /--catalog-initial-height: clamp\(920px, calc\(1340px - 104vw\), 960px\)/);
   assert.match(css, /--catalog-initial-height: clamp\(1030px, calc\(1550px - 140vw\), 1100px\)/);
   assert.doesNotMatch(css, /\.carousel-page-body\s*\{[^}]*min-height: var\(--catalog-initial-height\)/);
+});
+
+test('coalesce ready events within one frame, preserving subsequent frames and replacement instances', t => {
+  const queue = [];
+  const original = globalThis.requestAnimationFrame;
+  globalThis.requestAnimationFrame = cb => queue.push(cb);
+  t.after(() => {
+    if (original === undefined) delete globalThis.requestAnimationFrame;
+    else globalThis.requestAnimationFrame = original;
+  });
+  const measured = [];
+  const make = name => ({
+    el: {dataset:{}}, slides: [{dataset:{swiperSlideIndex:'0'}}], activeIndex:0,
+    wrapperEl: {style:{height:'0px'}}, updateAutoHeight() { measured.push(name); }
+  });
+  const first = make('first'), replacement = make('replacement');
+  for (let i = 0; i < 8; i++) scheduleImageHeight(first);
+  assert.equal(queue.length, 1);
+  queue.shift()();
+  assert.deepEqual(measured, ['first']);
+  assert.equal(first.el.dataset.catalogMeasured, undefined);
+  first.wrapperEl.style.height = '710px';
+  scheduleImageHeight(first);
+  queue.shift()();
+  assert.equal(first.el.dataset.catalogMeasured, 'true');
+  scheduleImageHeight(first);
+  first.destroyed = true;
+  scheduleImageHeight(replacement);
+  scheduleImageHeight(replacement);
+  assert.equal(queue.length, 2);
+  for (const callback of queue.splice(0)) callback();
+  assert.deepEqual(measured, ['first', 'first', 'replacement']);
 });
 
 test('a virtual active slide cannot release the reservation at zero height or wait for its image', () => {

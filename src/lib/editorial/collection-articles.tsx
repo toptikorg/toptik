@@ -17,13 +17,13 @@ export const collectionArticles: readonly GalleryArticle[] = stories.map((story)
     hero: {
       src: `/images/journal/collections-20261001/${story.image}.webp`,
       alt: story.alt, width: 1536, height: 1024,
-      caption: "המחשת אווירה שנוצרה בבינה מלאכותית; הדמויות בדיוניות והתיקים בתמונה להמחשה. צילומי המוצרים מופיעים בכרטיסים בהמשך.",
+      caption: "תמונת אווירה להמחשה. את צילומי הדגמים עצמם תוכלו לראות בעמודי המוצרים.",
     },
     content: <>
       {story.sections.map((section, index) => <section key={section.heading}>
         <h2>{section.heading}</h2>
         {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        {index === 2 && <aside aria-label="מוצרים מהגלריה בהקשר למאמר">
+        {index === 2 && <aside aria-label="דגמים לבחירה">
           <h2>לראות את ההבדלים מקרוב</h2>
           <p>{story.productIntro}</p>
           <ArticleProductCards skus={story.skus} />

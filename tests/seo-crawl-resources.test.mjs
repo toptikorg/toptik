@@ -17,12 +17,14 @@ const permitted = path => [...rules.allow.map(pattern => ({pattern, allow:true})
 
 test("robots permits the exact public JSON and image resources needed for rendering", () => {
   for (const path of ["/carousel", "/api/carousel", "/api/carousel?", "/api/carousel?v=1",
+    "/api/carousel/first-page", "/api/carousel/first-page?brand=knirps&series=all",
     "/api/img-trim?u=https%3A%2F%2Fekgpaoavsavrtbhlbwdg.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fcarousel-media%2Fphoto.jpg&w=720&v=3"])
     assert.equal(permitted(path),true,path);
 });
 
 test("public-resource exceptions do not expose sibling, admin, or arbitrary API paths", () => {
-  for (const path of ["/api/carousel-extra", "/api/carousel/private", "/api/carousel-admin?x=1",
+  for (const path of ["/api/carousel/first-page/private", "/api/carousel/first-page-extra",
+    "/api/carousel/first-page/admin?brand=test", "/api/carousel-extra", "/api/carousel/private", "/api/carousel-admin?x=1",
     "/api/img-trim", "/api/img-trim-other?u=x", "/api/img-trim/private?u=x", "/api/admin/carousel",
     "/api/panel/users", "/api/product-details?url=x", "/api/debug-scrape"])
     assert.equal(permitted(path),false,path);

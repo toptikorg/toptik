@@ -13,16 +13,16 @@ import { comparisonArticles } from '@/lib/editorial/comparison-articles';
 import { bricsBuyingArticles } from "@/lib/editorial/brics-buying-articles";
 export const dynamic = 'force-dynamic';
 
-const JOURNAL_TITLE = "מדריכי השוואת מזוודות, טרולי ותיקים: סמסונייט, בריקס ומנדרינה דאק";
-const JOURNAL_DESCRIPTION = "טבלאות השוואה ומדריכי בחירה לפי מפרט היצרן: מזוודות קשיחות ורכות, טרולי לעלייה למטוס ותיקי גב וצד של סמסונייט, בריקס, מנדרינה דאק ואמריקן טוריסטר.";
+const JOURNAL_TITLE = "איך בוחרים מזוודה, טרולי או תיק לנסיעה?";
+const JOURNAL_DESCRIPTION = "איזה טרולי מתאים לטיסה, כמה שוקלת מזוודה ריקה ואיזה תיק גב מתאים למחשב שלכם? השוו מידות, משקל ונפח בדגמים של סמסונייט, בריקס ומנדרינה דאק.";
 
 const JOURNAL_CATEGORY_PRIORITY = new Map([
   ["השוואת דגמים", 0],
   ["השוואת מידות וארגון", 1],
-  ["השוואה חזותית", 2],
+  ["השוואת גרסאות", 2],
   ["מידות לפי סדרה", 3],
-  ["מידות לפי מק״ט", 4],
-  ["מפרט לפי מק״ט", 5],
+  ["מידות לפי דגם", 4],
+  ["היכרות עם הדגם", 5],
   ["תיקים ליום יום ולעבודה", 6],
 ]);
 
@@ -81,7 +81,7 @@ export default async function JournalArchivePage() {
           <span>מגזין</span>
         </nav>
         <header className={styles.archiveHero}>
-          <p className={styles.eyebrow}>TOPTIK · EDITORIAL</p>
+          <p className={styles.eyebrow}>מגזין טופ תיק</p>
           <h1>{JOURNAL_TITLE}</h1>
           <p>{JOURNAL_DESCRIPTION}</p>
         </header>
@@ -110,8 +110,8 @@ export default async function JournalArchivePage() {
           </ul>
         </nav>
         <nav className={styles.storeGuides} aria-labelledby="journal-comparisons-heading" data-journal-comparison-links="">
-          <h2 id="journal-comparisons-heading">השוואות חדשות לפי סדרה ומק״ט</h2>
-          <p>מדריכים ממוקדים לבחירה בין סדרות, גדלים וחומרים לפי נתוני היצרן.</p>
+          <h2 id="journal-comparisons-heading">מה ההבדל בין הדגמים?</h2>
+          <p>השוו בין הגדלים, החומרים והחלוקה לתאים לפני הקנייה.</p>
           <ul>
             {comparisonArticles.map((article) => (
               <li key={article.slug}><Link href={`/journal/${article.slug}`}>{article.title}</Link></li>
@@ -120,7 +120,7 @@ export default async function JournalArchivePage() {
         </nav>
         <nav className={styles.storeGuides} aria-labelledby="brics-guides" dir="rtl" style={{ textAlign: "right" }}>
           <h2 id="brics-guides">מדריכי בריקס לפי דגם</h2>
-          <p>מצאתם מספר דגם על התווית? בחרו אותו כדי לראות את מבנה התיק או המזוודה ואת אפשרויות הארגון.</p>
+          <p>בחרו תיק או מזוודה כדי לראות את החלוקה לתאים, המידות והצבעים.</p>
           <ul>{bricsBuyingArticles.filter(item => articles.some(a => a.slug === item.slug)).map(item =>
             <li key={item.slug}><Link href={`/journal/${item.slug}`}>{item.title}</Link></li>
           )}</ul>

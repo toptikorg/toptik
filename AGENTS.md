@@ -27,6 +27,10 @@ Workflow for any code change:
 Tal explicitly reopened public gallery indexing on 2026-12-13. Keep `/carousel` `index, follow`. Other safety, synchronization and release holds remain in force. Sitemap submissions and indexing requests still require matching owner authorization.
 <!-- END:deployment-workflow -->
 
+## TopTik customer language review, 2026-12-14
+
+For public page copy, first record the shopper's question, a relevant query or other intent evidence, and the action the page actually supports. Before opening a release, read the search title and description together, then check headings, sharing text, navigation, controls, accessible names and destinations in context. Ask a second reader to describe the offer and next step without seeing the brief. Fix implementation jargon, ambiguous promises, and differences between what the snippet promises and what visitors see. The gallery shows products, photos and specifications, with purchase and price in the store. Keep product details and official model names accurate. Run tests/gallery-shopper-copy.test.mjs and the regular full checks. Never copy a new sentence into a test just to silence a failure. Tests for wording patterns supplement an editorial review. Verify published HTML and distinguish it from the last observed search result. Record the evidence in the active Master.
+
 <!-- BEGIN:figma-export-rules -->
 # Figma Export — MANDATORY post-capture cleanup
 

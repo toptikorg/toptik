@@ -6,6 +6,7 @@ import { A11y, Keyboard, Virtual } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { CarouselItem } from "@/lib/carousel/types";
+import { shopperCardTitle } from "@/lib/carousel/shopper-card-title";
 import { buildModelSiblingSwatches, colorSwatchStyle, resolveItemSwatches, type ResolvedSwatch } from "@/lib/carousel/colors";
 import { trimmedProductSrc, CARD_IMG_WIDTH, COMPACT_CARD_IMG_WIDTH, COMPACT_CARD_MEDIA, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
@@ -14,7 +15,7 @@ import { productCardSummary } from "@/lib/carousel/card-summary";
 import { productImageIdentity } from "@/lib/carousel/product-image";
 import { statusLine } from "@/lib/carousel/selection-summary";
 import { carouselRenderKey } from "@/lib/carousel/render-key";
-import { syncSlideHeight, syncSlideInteraction } from "@/lib/carousel/slide-interaction";
+import { scheduleImageHeight, syncSlideHeight, syncSlideInteraction } from "@/lib/carousel/slide-interaction";
 import type { CategoryKey } from "@/lib/carousel/categories";
 import { ReliableProductImage, type ProductImageState } from "./ReliableProductImage";
 
@@ -120,6 +121,7 @@ export function CatalogCard({
   const [imageState, setImageState] = useState<ProductImageState>("loading");
   const imageReady = imageState === "ready";
   const catalog = extractCatalogNumber(item);
+  const label = shopperCardTitle(item, swatches);
   const purchaseUrl = purchaseUrlFor(item.catalogNumber, item.shopifyLink);
   const description = descriptionWithoutCatalogNumber(item.description, catalog);
 
@@ -171,7 +173,7 @@ export function CatalogCard({
       <div className="catalog-card-body swiper-no-swiping">
         {catalog && <div className="catalog-card-catalog">מספר קטלוגי: {catalog}</div>}
         <div className="catalog-card-main">
-          <div className="catalog-card-title">{item.title}</div>
+          <div className="catalog-card-title">{label}</div>
           {description && <>
             <div className="catalog-card-description catalog-card-description--desktop">{description}</div>
             <div className="catalog-card-mobile-description">
@@ -192,7 +194,7 @@ export function CatalogCard({
               data-mobile-store-link=""
               data-product-name={item.title}
               onClick={(e) => e.stopPropagation()}
-              aria-label={`להמשך רכישה בחנות TopTik: ${item.title}`}
+              aria-label={`להמשך רכישה בחנות TopTik: ${label}`}
             >
               <span>להמשך רכישה בחנות TopTik</span>
             </a>
@@ -204,11 +206,11 @@ export function CatalogCard({
               tabIndex={controlsDisabled ? -1 : undefined}
               onClick={(e) => {
                 e.stopPropagation();
-                onOpenTechSpecs(item, e.currentTarget);
+                onOpenTechSpecs({ ...item, title: label }, e.currentTarget);
               }}
-              aria-label={`נתונים טכניים עבור ${item.title}`}
+              aria-label={`פרטי הדגם ${label}`}
             >
-              <span>לנתונים טכנים</span>
+              <span>פרטי הדגם</span>
             </button>
           )}
         </div>
@@ -223,7 +225,7 @@ export function CatalogCard({
           role={interactive ? "button" : undefined}
           tabIndex={interactive ? (controlsDisabled ? -1 : 0) : undefined}
           aria-disabled={controlsDisabled || undefined}
-          aria-label={interactive ? `פתח זוויות מוצר ${item.title}` : undefined}
+          aria-label={interactive ? `הגדלת התמונה של ${label}` : undefined}
           onKeyDown={interactive ? (event) => {
             if (controlsDisabled) return;
             if (event.target !== event.currentTarget) return;
@@ -325,7 +327,7 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
   return (
     <section
       className="catalog-carousel"
-      aria-label="קטלוג מוצרים"
+      aria-label="בחירת מוצר"
       data-nav-variant="top"
     >
       {visibleItems.length < items.length && (
@@ -431,9 +433,9 @@ export function CarouselGrid({ items, brandLabel, category, onOpenItem, onOpenTe
                       if (previous.has(identity)) return previous;
                       return new Set([...previous, identity]);
                     })}
-                    onImageReady={() => requestAnimationFrame(() => {
-                      if (swiperInstance) syncSlideHeight(swiperInstance, "image");
-                    })}
+                    onImageReady={() => {
+                      if (swiperInstance) scheduleImageHeight(swiperInstance);
+                    }}
                   />
                 ))}
               </div>

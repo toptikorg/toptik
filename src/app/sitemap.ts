@@ -9,12 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "1970-01-01",
   );
   const mainPages: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/knirps"), lastModified: "2026-11-22", changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
-    { url: absoluteUrl("/carousel"), lastModified: "2026-12-12", changeFrequency: "weekly", priority: 0.9 },
-    { url: absoluteUrl("/videos"), changeFrequency: "weekly", priority: 0.7 },
+    { url: absoluteUrl("/knirps"), lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/"), lastModified: "2026-12-14", changeFrequency: "monthly", priority: 1 },
+    { url: absoluteUrl("/carousel"), lastModified: "2026-12-14", changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/videos"), lastModified: "2026-12-14", changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/journal"), lastModified: latestArticleUpdate, changeFrequency: "weekly", priority: 0.8 },
-    { url: absoluteUrl("/accessibility"), changeFrequency: "monthly", priority: 0.3 },
+    { url: absoluteUrl("/accessibility"), lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.3 },
   ];
 
   const articles: MetadataRoute.Sitemap = publishableGalleryArticles.map((article) => ({

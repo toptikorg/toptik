@@ -8,25 +8,25 @@ const features = [
     slug: "mandarina-revival-moire-uxt08",
     category: "תיקים ליום יום",
     title: "Revival Moire: תיק גב מתקפל",
-    summary: "מבט על UXT08 בהדפס מוארה, ידיות הנשיאה ורצועות הגב, עם קישור לרכישה.",
+    summary: "תיק נוסף לנסיעה שאפשר לשאת ביד או על הגב ולקפל כשאין בו צורך.",
   },
   {
     slug: "mandarina-hunter-moire-qht08-qht25",
     category: "תיקים ליום יום",
     title: "Hunter Moire: תיק גב או תיק צד?",
-    summary: "תמונות ומבנה של QHT02, QHT08 ו־QHT25 בהדפס מוארה, עם קישורים לרכישה.",
+    summary: "מה נוח יותר ליום בעיר, תיק קטן לצד הגוף או תיק גב שמשאיר את הידיים פנויות?",
   },
   {
     slug: "samsonite-carry-on-55-sku-dimensions",
-    category: "מידות לפי מק״ט",
+    category: "טרולי למטוס",
     title: "מידות טרולי Samsonite בגודל 55 ס״מ",
-    summary: "טבלת יצרן לפי דגם וגרסה, כולל Easy Access ומידות בהרחבה.",
+    summary: "מה העומק של כל דגם, וכמה מקום נוסף מקבלים כשפותחים את ההרחבה?",
   },
   {
     slug: "samsonite-intuo-55-vs-easy-access",
-    category: "השוואה חזותית",
+    category: "מזוודות עם תא קדמי",
     title: "Intuo 55 מול Easy Access",
-    summary: "ההבדלים בעומק ובנפח, לצד תמונות של שתי הגרסאות.",
+    summary: "בדקו איך התא הקדמי משפיע על מקום האריזה בטרולי.",
   },
 ];
 

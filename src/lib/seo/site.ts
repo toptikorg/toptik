@@ -11,14 +11,14 @@ export const HOME_PATH = "/";
 export const CAROUSEL_PATH = "/carousel";
 
 
-// The visible heading and metadata title stay identical so structured data and
-// the page make the same promise to visitors and search engines.
+// Keep the customer-facing heading and CollectionPage name in sync.
+// Only the tab and share titles need the store suffix.
 export const CAROUSEL_VISIBLE_HEADING =
-  "קטלוג מזוודות, טרולי ותיקים בתצוגת זוויות: סמסונייט, בריקס ומנדרינה דאק";
+  "מזוודות, טרולי ותיקים לפי מותג וסדרה";
 
-export const CAROUSEL_TITLE = CAROUSEL_VISIBLE_HEADING;
+export const CAROUSEL_TITLE = `${CAROUSEL_VISIBLE_HEADING} | טופ תיק`;
 export const CAROUSEL_DESCRIPTION =
-  "השוו תמונות מכל הזוויות ומפרטי יצרן של מזוודות, טרולי, תיקי גב ותיקי צד מבית סמסונייט, בריקס, מנדרינה דאק ואמריקן טוריסטר, והמשיכו לרכישה בחנות.";
+  "מחפשים טרולי למטוס, מזוודה גדולה או תיק גב? בחרו מותג וסדרה, ראו תמונות של דגמי סמסונייט, בריקס ומנדרינה דאק ועברו לחנות טופ תיק לרכישה.";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_ORIGIN).href;

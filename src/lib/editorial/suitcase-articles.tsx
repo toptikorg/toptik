@@ -62,7 +62,7 @@ const matchingSetContent: ReactNode = <>
     ["Bric's Taormina", "55, 69, 75 ו־82 ס״מ", "צבע ומידות של כל וריאנט"],
     ["American Tourister Deep Dive", "55, 66 ו־77 ס״מ", "זמינות הדגם והצבע"],
   ]} />
-  <h2>איך להרכיב התאמה נכונה</h2>
+  <h2>מה בודקים אחרי שבוחרים את גודל המזוודה הראשונה?</h2>
   <p>התחילו מהגודל הנדרש לנסיעה, בדקו שהסדרה מופיעה בגודל נוסף, ולאחר מכן התאימו צבע ומפרט. לפני ההזמנה יש לבדוק את עמוד המוצר, משום שמחיר וזמינות אינם משותפים לכל הגדלים.</p>
   <ArticleProductCards skus={["KL909001", "KL909002", "KL909004", "KO709005", "KO709006", "KO709007"]} />
 </>;
@@ -72,9 +72,9 @@ export const suitcaseArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "lightweight-suitcases-brand-comparison",
     category: "השוואת דגמים",
-    title: "מזוודות קלות משקל: השוואת דגמים לפי משקל יצרן",
-    description: "השוואת מזוודות קלות של סמסונייט לפי משקל, גודל, חומר ומק״ט, עם קישורי רכישה לקטגוריות הרלוונטיות.",
-    standfirst: "נתוני משקל יצרן של דגמים נבחרים, בלי להמציא מידות או נפחים.",
+    title: "כמה שוקלות מזוודות סמסונייט בגדלים שונים?",
+    description: "השוו את המשקל הריק של מזוודות סמסונייט בגודל 55 עד 86 ס״מ וראו איך הוא משתנה לפי הסדרה, הגודל וחומר המעטפת.",
+    standfirst: "גם מזוודה ריקה תופסת חלק ממשקל הכבודה המותר. כמה נשאר לבגדים ולציוד בכל גודל?",
     readingMinutes: 4,
     sourceUrls: [`${STORE}/collections/samsonite-c-lite`, `${STORE}/collections/samsonite-urbify`, `${STORE}/collections/מזוודות-סמסונייט`],
     storeCategoryLinks: [link("מזוודות-סמסונייט", "מזוודות סמסונייט"), link("מזוודות-קשיחות", "מזוודות קשיחות"), link("מזוודות-רכות", "מזוודות רכות")],
@@ -85,8 +85,8 @@ export const suitcaseArticles: readonly GalleryArticle[] = [
     slug: "mandarina-duck-suitcases-comparison",
     category: "השוואת דגמים",
     title: "מזוודות מנדרינה דאק: השוואת Logoduck+, Zephyr ו־Eco Coated",
-    description: "השוואת מזוודות וטרולי Mandarina Duck לפי סדרה, גודל ומבנה, עם קישור ישיר לרכישה.",
-    standfirst: "מזוודות קשיחות ורכות של Mandarina Duck לפי מק״ט ודגם.",
+    description: "מה ההבדל בין המעטפת הקשיחה של Logoduck+ לבד של Zephyr ושל Eco Coated? השוואת גדלים, כיסים ואפשרויות הרחבה במזוודות מנדרינה דאק.",
+    standfirst: "במזוודות של מנדרינה דאק כדאי להשוות גם את סוג המעטפת, הכיסים ואפשרות ההרחבה.",
     readingMinutes: 4,
     sourceUrls: [`${STORE}/collections/mandarina-duck`, `${STORE}/collections/מזוודות-מנדרינה-דאק`],
     storeCategoryLinks: [link("מזוודות-מנדרינה-דאק", "מזוודות מנדרינה דאק"), link("mandarina-duck", "כל מוצרי מנדרינה דאק"), link("טרולי-carry-on", "טרולי ומזוודות עלייה למטוס")],
@@ -96,9 +96,9 @@ export const suitcaseArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "matching-suitcase-set-by-size",
     category: "השוואת מידות וארגון",
-    title: "הרכבת סט מזוודות תואם בשלושה גדלים",
-    description: "איך להרכיב זוג או שלישייה מאותה סדרה לפי גדלים, צבעים ומק״טים, כאשר המוצרים נמכרים כיחידות נפרדות.",
-    standfirst: "מיפוי סדרות שמופיעות בכמה גדלים, עם בדיקת רכישה לכל דגם בנפרד.",
+    title: "איך מרכיבים סט של שתיים או שלוש מזוודות מאותה סדרה?",
+    description: "כך בוחרים מזוודות בגדלים שונים ובצבע תואם כשכל מזוודה נמכרת בנפרד. מה כדאי לבדוק לפני שמזמינים את כולן?",
+    standfirst: "אפשר להתחיל במזוודה בגודל שמתאים לנסיעה הקרובה ולבדוק אילו גדלים נוספים קיימים באותה סדרה.",
     readingMinutes: 3,
     sourceUrls: [`${STORE}/collections/מזוודות`, `${STORE}/collections/מזוודות-וטרולי`],
     storeCategoryLinks: [link("מזוודות", "מזוודות"), link("מזוודות-וטרולי", "כל המזוודות והטרולי"), link("מזוודות-סמסונייט", "מזוודות סמסונייט")],

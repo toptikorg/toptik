@@ -279,9 +279,9 @@ export default function CarouselPageClient() {
       </header>
 
       <p className="carousel-showroom-note" dir="rtl">
-        הגלריה של TopTik מאפשרת להכיר כל דגם, להשוות תמונות, זוויות ומידות, ולבחור בביטחון.
+        לחצו על התמונה להגדלה. למידע נוסף חפשו את הכפתור ״פרטי הדגם״.
         <br />
-        <span id="carousel-brand-help">לבחירת מותג, לחצו על שם המותג מעל הקולקציה</span>
+        <span id="carousel-brand-help">להחלפת מותג לחצו על שם המותג בראש העמוד.</span>
       </p>
 
       <p className="carousel-whatsapp-contact" dir="rtl">
@@ -291,7 +291,7 @@ export default function CarouselPageClient() {
       </p>
 
       {isLoading || !firstPageMatches ? (
-        <div className="carousel-loading carousel-loading--pending" role="status" aria-live="polite"><h2>טוענים את המוצרים…</h2><p>אפשר להמתין כאן. הגלריה תופיע כשהטעינה תסתיים.</p></div>
+        <div className="carousel-loading carousel-loading--pending" role="status" aria-live="polite"><p>טוענים את הדגמים…</p></div>
       ) : galleryUnavailable ? (
         <div id="carousel-brand-results" className="carousel-loading carousel-brand-empty" role="status" dir="rtl">
           <p>{CAROUSEL_UNAVAILABLE_MESSAGE}</p>
@@ -305,7 +305,7 @@ export default function CarouselPageClient() {
             activeSeries={activeSeries} onApply={onApplyFilters} />
           <div id="carousel-brand-results" className="carousel-brand-results">
             <p className="carousel-brand-status" role="status">
-              {brandLabel}: {firstPage?.total ?? visibleItems.length} מוצרים בקטלוג בסינון הנבחר
+              {brandLabel}: {firstPage?.total ?? visibleItems.length} מוצרים מתאימים לבחירה שלכם
             </p>
             {visibleItems.length > 0 ? (
               <CarouselGrid
@@ -334,7 +334,7 @@ export default function CarouselPageClient() {
             )}
           </div>
           <p className="carousel-catalog-progress" role="status" aria-live="polite">
-            {firstPage ? (catalogFailed ? "טעינת יתר המוצרים לא הושלמה." : "טוענים את יתר המוצרים…") : ""}
+            {firstPage ? (catalogFailed ? "לא הצלחנו להציג את כל הדגמים." : "טוענים דגמים נוספים…") : ""}
             {firstPage && catalogFailed && <button type="button" onClick={() => window.location.reload()}>ניסיון נוסף</button>}
           </p>
         </div>
