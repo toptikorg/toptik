@@ -71,6 +71,37 @@ function startMeasurement(path: string, choice: Choice) {
   });
 }
 
+// Shopify's existing page_view records the destination query. Only pass a
+// public section and article slug, never the visitor's URL or campaign data.
+function markStoreArrival(link: HTMLAnchorElement, path: string, destination: URL) {
+  if (!/^\/(?:(?:products|collections|blogs|pages)\/[^/].*)?$/.test(destination.pathname)) return;
+
+  const source = /^\/(carousel|journal)\/?$/.exec(path)?.[1];
+  const article = /^\/journal\/([a-z0-9][a-z0-9-]{0,98})\/?$/.exec(path)?.[1];
+  if (!source && !article) return;
+  const original = link.getAttribute("href");
+  if (!original) return;
+  // Keep unrelated query bytes (including variant, UTM and encoded values)
+  // and the fragment intact. A second activation must not stack markers.
+  const parts = destination.search.slice(1).split("&").filter(part => {
+    const key = new URLSearchParams(part).keys().next().value;
+    return part && key !== "tt_from" && key !== "tt_article";
+  });
+  // Never attribute clicks from a preview or localhost to public traffic.
+  const prefix = window.location.hostname === "landing.toptik.co.il" ? "" : "preview_";
+  parts.push("tt_from=" + prefix + (source || "journal"));
+  if (article) parts.push("tt_article=" + article);
+  destination.search = parts.join("&");
+  const marked = destination.href;
+  if (marked === original) return;
+  // Let the browser handle keyboard, touch, new tabs and Back. Keep canonical
+  // links in rendered HTML and don't overwrite React updates after the click.
+  link.setAttribute("href", marked);
+  window.setTimeout(() => {
+    if (link.getAttribute("href") === marked) link.setAttribute("href", original);
+  }, 0);
+}
+
 function trackStoreSelection(link: HTMLAnchorElement, path: string) {
   const w = window as AnalyticsWindow;
   if (!w.gtag) return;
@@ -94,12 +125,44 @@ function trackStoreSelection(link: HTMLAnchorElement, path: string) {
   });
 }
 
+function observeNavigation(path: string, measure: boolean) {
+  const onStoreClick = (event: MouseEvent) => {
+    if (event.defaultPrevented || event.button !== (event.type === "auxclick" ? 1 : 0)) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLAnchorElement>("a[href]");
+    if (!link || link.hasAttribute("download")) return;
+    let destination: URL;
+    try { destination = new URL(link.href); } catch { return; }
+    if (destination.origin === "https://www.toptik.co.il" && !destination.username && !destination.password) {
+      markStoreArrival(link, path, destination);
+      if (measure) trackStoreSelection(link, path);
+    } else if (measure && destination.origin === window.location.origin && /^\/journal\/[a-z0-9-]+$/.test(destination.pathname)) {
+      (window as AnalyticsWindow).gtag?.("event", "select_content", {
+        send_to: ID,
+        content_type: path === "/carousel" ? "gallery_guide" : "journal_guide",
+        content_id: destination.pathname.slice(9), source_path: path,
+      });
+    }
+  };
+  document.addEventListener("click", onStoreClick, true);
+  document.addEventListener("auxclick", onStoreClick, true);
+  return () => {
+    document.removeEventListener("click", onStoreClick, true);
+    document.removeEventListener("auxclick", onStoreClick, true);
+  };
+}
+
 export function GalleryAnalytics() {
   const path = usePathname();
   const [visible, setVisible] = useState(false);
   const [publicPage, setPublicPage] = useState(false);
   useEffect(() => {
-    if (!permitted(path)) return;
+    // Exercise the same native navigation in Preview without loading GA there.
+    if (!permitted(path)) {
+      if (/^\/(carousel|journal)(\/|$)/.test(path)) return observeNavigation(path, false);
+      return;
+    }
     // Hydrate browser-only consent once without changing the static server output.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPublicPage(true);
@@ -107,24 +170,7 @@ export function GalleryAnalytics() {
     try { choice = localStorage.getItem(KEY); } catch { /* Optional storage. */ }
     setVisible(!choice);
     startMeasurement(path, choice === "granted" ? "granted" : "denied");
-    const onStoreClick = (event: MouseEvent) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const link = target.closest<HTMLAnchorElement>("a[href]");
-      if (!link) return;
-      const destination = new URL(link.getAttribute("href")!, window.location.href);
-      if (destination.origin === window.location.origin && /^\/journal\/[a-z0-9-]+$/.test(destination.pathname)) {
-        (window as AnalyticsWindow).gtag?.("event", "select_content", {
-          send_to: ID,
-          content_type: path === "/carousel" ? "gallery_guide" : "journal_guide",
-          content_id: destination.pathname.slice(9), source_path: path,
-        });
-        return;
-      }
-      if (destination.hostname === "www.toptik.co.il") trackStoreSelection(link, path);
-    };
-    document.addEventListener("click", onStoreClick, true);
-    return () => document.removeEventListener("click", onStoreClick, true);
+    return observeNavigation(path, true);
   }, [path]);
 
   function choose(choice: Choice) {

@@ -81,3 +81,92 @@ test('consent mode defaults to cookieless measurement and keeps advertising deni
   assert.match(source, /העדפות מדידה/);
   assert.match(source, /domain=toptik\.co\.il/);
 });
+
+function navigation(path, measure = true) {
+  const h = harness(measure ? 'landing.toptik.co.il' : 'preview.vercel.app');
+  h.context.URLSearchParams = URLSearchParams;
+  const listeners = new Map(), timers = [], events = [];
+  h.context.window.setTimeout = fn => timers.push(fn);
+  h.context.window.location.origin = 'https://landing.toptik.co.il';
+  h.context.window.gtag = (...args) => events.push(args);
+  h.context.document.addEventListener = (name, fn) => listeners.set(name, fn);
+  h.context.document.removeEventListener = (name, fn) => {
+    assert.equal(listeners.get(name), fn);
+    listeners.delete(name);
+  };
+  h.context.Element = class {
+    constructor(href, download) { this.href = href; this.download = download; this.dataset = {}; }
+    closest() { return this; }
+    getAttribute(name) { return name === 'href' ? this.href : null; }
+    hasAttribute(name) { return name === 'download' && this.download; }
+    setAttribute(name, value) { this[name] = value; }
+  };
+  const dispose = h.run('observeNavigation(' + JSON.stringify(path) + ', ' + measure + ')');
+  return {
+    events, listeners, dispose,
+    activate(href, options = {}) {
+      const target = new h.context.Element(href, options.download);
+      const event = { type: 'click', target, button: 0, ...options };
+      listeners.get(event.type)(event);
+      return target;
+    },
+    restore() { timers.splice(0).forEach(fn => fn()); },
+  };
+}
+
+test('native navigation carries only the public source to the existing shop page_view', () => {
+  const base = 'https://www.toptik.co.il/products/cream?variant=723&utm_source=a%20b&discount=one%2Btwo';
+  for (const [path, marker] of [['/carousel','carousel'], ['/journal','journal'], ['/journal/guide-55','journal&tt_article=guide-55']]) {
+    const n = navigation(path);
+    for (const opts of [{}, {ctrlKey:true}, {metaKey:true}, {type:'auxclick',button:1}]) {
+      const link = n.activate(base + '#details', opts);
+      assert.equal(link.href, base + '&tt_from=' + marker + '#details');
+      n.restore();
+      assert.equal(link.href, base + '#details');
+    }
+    assert.equal(n.events.length, 4);
+    for (const [,name,params] of n.events) {
+      assert.equal(name,'select_item');
+      assert.equal(params.source_path,path);
+      assert.equal(params.link_url,'https://www.toptik.co.il/products/cream');
+    }
+    n.dispose();
+    assert.equal(n.listeners.size,0);
+  }
+});
+
+test('store entry points, stale markers and reuse do not corrupt navigation or generate product clicks', () => {
+  const n = navigation('/journal/test');
+  for (const route of ['/', '/collections/%D7%90', '/blogs/travel/guide', '/pages/store']) {
+    const base = 'https://www.toptik.co.il' + route;
+    const link = n.activate(base + '?tt_from=carousel&tt_article=old&tt_from=journal');
+    assert.equal(link.href, base + '?tt_from=journal&tt_article=test');
+    link.href = 'https://www.toptik.co.il/products/new';
+    n.restore();
+    assert.equal(link.href,'https://www.toptik.co.il/products/new');
+  }
+  assert.equal(n.events.length,0);
+});
+
+test('keep private paths, arbitrary origins, downloads and non-navigation buttons unmarked', () => {
+  const n = navigation('/carousel'), product = 'https://www.toptik.co.il/products/ok';
+  for (const url of ['mailto:a@example.test','https://www.toptik.co.il.example.com/products/ok',
+    'https://name@www.toptik.co.il/products/ok','https://www.toptik.co.il:9443/products/ok',
+    'https://www.toptik.co.il/cart','https://www.toptik.co.il/account','https://www.toptik.co.il/checkout',
+    'https://www.toptik.co.il/search?q=personal','https://landing.toptik.co.il/carousel','not a URL']) {
+    assert.equal(n.activate(url).href,url);
+  }
+  for (const opts of [{download:true},{defaultPrevented:true},{type:'auxclick',button:2}]) {
+    assert.equal(n.activate(product,opts).href,product);
+  }
+  assert.equal(n.events.length,0);
+  for (const path of ['/videos','/admin','/journal/guide?email=user','/journal/private/route','/journal/test%40x']) {
+    assert.equal(navigation(path,false).activate(product).href,product);
+  }
+  const preview = navigation('/carousel',false);
+  assert.equal(preview.activate(product).href,product + '?tt_from=preview_carousel');
+  assert.equal(preview.events.length,0);
+  n.activate('https://landing.toptik.co.il/journal/guide');
+  assert.equal(n.events.length,1);
+  assert.equal(n.events[0][1],'select_content');
+});
