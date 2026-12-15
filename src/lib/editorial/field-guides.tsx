@@ -14,7 +14,7 @@ async function Choices({ group }: { group: readonly string[] }) {
     const href = purchaseUrlFor(item.catalogNumber, item.shopifyLink);
     if (!href) return [];
     const handle = decodeURIComponent(new URL(href).pathname.slice("/products/".length));
-    if (!group.includes(handle) || seen.has(handle)) return [];
+    if ((!group.includes(handle) && !group.includes(item.previousStoreHandle ?? "")) || seen.has(handle)) return [];
     seen.add(handle);
     return [{ item, href, name: item.title.replace(/[-־–—]+/g," ") }];
   }).sort((a,b) => a.name.localeCompare(b.name,"he"));

@@ -23,6 +23,10 @@ test('active reference stays the same even when out of stock',async()=>{
 test('network failures never imply removal or trigger fallback reads',async()=>{
  let reads=0;const r=await resolveProductReference(primary,async()=>{reads++;return {state:'unavailable'}});assert.equal(reads,1);assert.equal(r.product,null);
 });
+test('reused article URL cannot silently replace an approved product',async()=>{
+ const result=await resolveProductReference(primary,async()=>({state:'found',product:{...product(primary),id:'123'}}));
+ assert.equal(result.product,null);
+});
 test('confirmed removal selects an available compatible candidate',async()=>{
  const r=await resolveProductReference(primary,async h=>h===primary?{state:'missing'}:{state:'found',product:{...product(h),id:policy[h].id}});assert.equal(r.replaced,true);assert.equal(r.product.handle,fallback);
 });
