@@ -11,6 +11,9 @@ type Choice = "granted" | "denied";
 type AnalyticsWindow = Window & {
   "ga-disable-G-PEB07Y1DRC"?: boolean;
   toptikGalleryAnalyticsConfigured?: boolean;
+  ttEarlyPicks?: WeakSet<Event>;
+  ttFinishEarlyPicks?: () => void;
+  ttRestorePick?: (a: HTMLAnchorElement) => void;
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
 };
@@ -50,6 +53,9 @@ function setConsent(choice: Choice) {
       // keeps one visitor identity while moving between the gallery and shop.
       cookie_domain: "toptik.co.il",
     });
+    // The existence of gtag only proves the queue exists. Its response to
+    // get proves the configured stream has begun consuming that queue.
+    if (w.ttFinishEarlyPicks) w.gtag("get", ID, "client_id", w.ttFinishEarlyPicks);
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
@@ -92,6 +98,10 @@ function markStoreArrival(link: HTMLAnchorElement, path: string, destination: UR
   parts.push("tt_from=" + prefix + (source || "journal"));
   if (article) parts.push("tt_article=" + article);
   destination.search = parts.join("&");
+  // A mirrored mobile CTA may briefly carry a different activation's flag.
+  if (/^#tt-pick-v1(?:#|$)/.test(destination.hash)) {
+    destination.hash = destination.hash.slice("#tt-pick-v1".length);
+  }
   const marked = destination.href;
   if (marked === original) return;
   // Let the browser handle keyboard, touch, new tabs and Back. Keep canonical
@@ -127,11 +137,15 @@ function trackStoreSelection(link: HTMLAnchorElement, path: string) {
 
 function observeNavigation(path: string, measure: boolean) {
   const onStoreClick = (event: MouseEvent) => {
+    // An early product activation belongs to the destination, even if the
+    // tag finishes loading just before the original document is discarded.
+    if ((window as AnalyticsWindow).ttEarlyPicks?.has(event)) return;
     if (event.defaultPrevented || event.button !== (event.type === "auxclick" ? 1 : 0)) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>("a[href]");
     if (!link || link.hasAttribute("download")) return;
+    (window as AnalyticsWindow).ttRestorePick?.(link);
     let destination: URL;
     try { destination = new URL(link.href); } catch { return; }
     if (destination.origin === "https://www.toptik.co.il" && !destination.username && !destination.password) {

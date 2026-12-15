@@ -1,0 +1,52 @@
+<script id="tt-product-selection-v1">
+(function () {
+  if (window !== top || location.origin !== "https://www.toptik.co.il" ||
+      !/^#tt-pick-v1(?:#|$)/.test(location.hash)) return;
+  // Consume synchronously. Restore any original anchor before scrolling or pixels.
+  var url = new URL(location.href);
+  url.hash = url.hash.slice("#tt-pick-v1".length);
+  try { history.replaceState(history.state, "", url.href); } catch { return; }
+  var nav = performance.getEntriesByType("navigation")[0];
+  if ((nav && nav.type !== "navigate") || !/^https:\/\/landing\.toptik\.co\.il\//.test(document.referrer) ||
+      url.searchParams.has("preview_theme_id") || !/^\/products\/[^/]+\/?$/.test(url.pathname)) return;
+  var from = url.searchParams.get("tt_from"), article = url.searchParams.get("tt_article");
+  if (from !== "journal" && from !== "carousel") return;
+  if (article !== null && (from !== "journal" || !/^[a-z0-9][a-z0-9-]{0,98}$/.test(article))) return;
+  document.addEventListener("DOMContentLoaded", function () {
+    var origin = "https://landing.toptik.co.il";
+    var frame = document.createElement("iframe");
+    // A zero-sized viewport triggers an automatic GA scroll on some browsers.
+    // Keep it outside layout, invisible and inaccessible to focus and input.
+    frame.style.cssText = "position:fixed;inset:0;width:1px;height:1px;visibility:hidden;border:0;pointer-events:none";
+    frame.tabIndex = -1;
+    frame.setAttribute("aria-hidden", "true");
+    frame.referrerPolicy = "no-referrer";
+    frame.src = origin + "/selection-v1.html";
+    function dispose() {
+      window.removeEventListener("message", complete);
+      window.removeEventListener("pagehide", dispose);
+      frame.remove();
+    }
+    function complete(e) {
+      if (e.origin !== origin || e.source !== frame.contentWindow || e.data !== "tt-pick-done-v1") return;
+      // Google signals processing, not HTTP completion. Only defer disposal
+      // of this frame after arrival. Never hold navigation or repeat an event.
+      window.removeEventListener("message", complete);
+      setTimeout(dispose, 2000);
+    }
+    window.addEventListener("message", complete);
+    window.addEventListener("pagehide", dispose, { once: true });
+    frame.addEventListener("load", function () {
+      var allow = false;
+      try { allow = window.Shopify.customerPrivacy.analyticsProcessingAllowed() === true; } catch {}
+      var title = document.querySelector('meta[property="og:title"]');
+      frame.contentWindow.postMessage({
+        kind: "tt-pick-v1", source: "/" + from + (article ? "/" + article : ""),
+        product: url.pathname.replace(/\/$/, ""), title: title ? title.content : "",
+        storeAllows: allow
+      }, origin);
+    }, { once: true });
+    document.body.appendChild(frame);
+  }, { once: true });
+})();
+</script>
