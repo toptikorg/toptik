@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/selection-v1.html",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors https://www.toptik.co.il" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
         // Start the usual gallery read with the HTML response, before CSS.
         // A filtered document creates its own exact hint in the page instead.
         source: "/carousel",

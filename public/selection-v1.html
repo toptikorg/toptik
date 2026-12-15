@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>TopTik</title>
+<script>
+/* The store delivers a single selection to its original consent context.
+   No Shopify tag changes, no page view, no user or session IDs in transit. */
+(function () {
+  if (location.origin !== "https://landing.toptik.co.il" ||
+      window === parent || parent !== top) return;
+  const shop = "https://www.toptik.co.il";
+  function accept(event) {
+    if (event.origin !== shop || event.source !== parent) return;
+    const data = event.data;
+    if (!data || data.kind !== "tt-pick-v1") return;
+    const { source, product, title } = data;
+    if (typeof source !== "string" || !/^\/(?:carousel|journal(?:\/[a-z0-9][a-z0-9-]{0,98})?)$/.test(source) ||
+        typeof product !== "string" || !/^\/products\/(?:[a-zA-Z0-9._~-]|%[0-9a-fA-F]{2}){1,650}$/.test(product) ||
+        new URL(product, shop).pathname !== product) return;
+    window.removeEventListener("message", accept);
+    let storage = "denied";
+    try {
+      if (data.storeAllows === true && localStorage.getItem("toptik-analytics-consent-v1") === "granted") storage = "granted";
+    } catch { /* No storage available. */ }
+    const id = "G-PEB07Y1DRC";
+    window.dataLayer = [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("consent", "default", {
+      analytics_storage: storage, ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"
+    });
+    gtag("js", new Date());
+    const list = source.slice(1, 91), handle = product.slice(10);
+    const page = location.origin + source;
+    const name = typeof title === "string" && title.trim() ? title.trim().slice(0, 150) : handle;
+    const label = source.startsWith("/journal") ? "TopTik Journal" : "TopTik Gallery";
+    gtag("config", id, {
+      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_domain: "toptik.co.il", page_location: page, page_referrer: "", page_title: label
+    });
+    gtag("event", "select_item", {
+      send_to: id, source_path: source, link_url: shop + product, transport_type: "beacon",
+      event_callback: function () { parent.postMessage("tt-pick-done-v1", shop); },
+      item_list_id: list, item_list_name: label, page_location: page, page_referrer: "",
+      items: [{ item_id: handle, item_name: name, item_list_id: list }]
+    });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(script);
+  }
+  window.addEventListener("message", accept);
+})();
+</script>
+</head>
+<body style="height:200vh;overflow:hidden"></body>
+</html>

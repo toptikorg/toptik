@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { GalleryAnalytics } from "@/components/GalleryAnalytics";
+import { earlyProductClick } from "@/lib/early-product-click";
 
 // Keep all faces on body, including for portals. Use the CSS asset URL only:
 // cached CSS and Next's preload tags can carry different deployment IDs for
@@ -79,6 +80,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="he" dir="rtl" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: earlyProductClick }} />
+      </head>
       <body
         suppressHydrationWarning
         className={`${italiana.variable} ${rubik.variable} ${assistant.variable} ${poppins.variable} ${heebo.variable} antialiased`}
