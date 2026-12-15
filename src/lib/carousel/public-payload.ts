@@ -5,6 +5,7 @@ import { appendKnirpsItems } from "./knirps-catalog";
 import { readStoreClassification, applyStoreClassification } from "./store-classification";
 import { publicCollectionItems } from "./brands";
 import { appendLuggageScale, readPublicLuggageScale } from "./luggage-scale";
+import { appendReviewedCases } from "./reviewed-cases";
 
 /**
  * The public gallery catalog includes reviewed Samsonite and Knirps supplements and
@@ -28,7 +29,8 @@ export async function getPublicCarouselPayload(onTiming?: (name: string, ms: num
   ]);
   if (isUnavailableCarouselPayload(payload)) return payload;
 
-  let items = appendLuggageScale(appendKnirpsItems(appendSamsoniteItems(payload.items), classification), luggageScale).filter((item) => item.isActive)
+  const reviewed = appendReviewedCases(payload.items);
+  let items = appendLuggageScale(appendKnirpsItems(appendSamsoniteItems(reviewed), classification), luggageScale).filter((item) => item.isActive)
     .filter((item) => item.shopifyLink?.isPublished !== false);
   if (applySpecs) items = applySpecs(items);
   const classified = applyStoreClassification(items, classification);
