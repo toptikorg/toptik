@@ -37,7 +37,24 @@ test('American Tourister is public only with explicit brand identity and active 
 });
 const storeSource=readFileSync('src/lib/carousel/store-classification.ts','utf8')
  .replace('import "server-only";','').replace('"./brands"',JSON.stringify(brands)).replace('"./series"',JSON.stringify(seriesModuleUrl));
-const {classificationIndex,applyStoreClassification}=await import(moduleUrl(storeSource));
+const {classificationIndex,applyStoreClassification,completeIndex}=await import(moduleUrl(storeSource));
+
+test('public card follows a unique variant move without changing the reviewed image or hidden rows',()=>{
+ const row={...item('TEST123','mandarina-duck'),title:'old',coverImagePath:'approved.jpg',shopifyLink:{handle:'old',variantId:'999',isPublished:true}};
+ const product={title:'current',vendor:'Mandarina Duck',handle:'new',tags:[],variants:[{id:999,sku:'TEST123'}],product_type:'תיק כתף'};
+ const apply=(rows,products)=>applyStoreClassification(rows,completeIndex(products));
+ const [card]=apply([row],[product]);
+ assert.equal(card.title,'current');
+ assert.equal(card.coverImagePath,row.coverImagePath);
+ assert.equal(card.previousStoreHandle,'old');
+ assert.equal(card.shopifyLink.handle,'new');
+ assert.equal(row.shopifyLink.handle,'old');
+ assert.deepEqual(apply([row],[{...product,variants:[{id:998,sku:'TEST123'}]}]),[]);
+ assert.deepEqual(apply([row],[{...product,variants:[{id:999,sku:'TEST124'}]}]),[]);
+ assert.equal(apply([{...row,isActive:false}],[product])[0].shopifyLink.handle,'old');
+ assert.equal(apply([row],[])[0].shopifyLink.handle,'old');
+ assert.equal(applyStoreClassification([row],null)[0],row);
+});
 
 test('Active Lux shopper requires its exact public Gun Metal variant and preserves editor decisions',()=>{
  const row={...item('P10ZJT06-24U-TU','mandarina-duck'),id:'1e38395c-0c91-4a31-9df8-9645a4f555b2',shopifyLink:null};

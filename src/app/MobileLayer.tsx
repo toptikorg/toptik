@@ -79,7 +79,7 @@ export default function MobileLayer({ heading, isCarouselEnabled = true }: Mobil
           <span className="m-wa-label">דברו איתנו</span>
           <a
             className="m-wa-icon"
-            href="https://wa.me/"
+            href="https://wa.me/972544444918"
             target="_blank"
             rel="noopener"
             aria-label="דברו איתנו בוואטסאפ"

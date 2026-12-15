@@ -141,7 +141,7 @@ export default function Home() {
             {carouselEnabled && <HomeToCarouselCta heroImageUrl="/hero-web-airport.png" />}
             <a
               className="cta-icon"
-              href="https://wa.me/"
+              href="https://wa.me/972544444918"
               target="_blank"
               rel="noopener"
               aria-label="דברו איתנו בוואטסאפ"

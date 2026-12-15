@@ -46,6 +46,7 @@ export interface CarouselItem {
   catalogNumber?: string | null;
   /** Live Shopify navigation binding, hydrated from the narrow public link projection. */
   shopifyLink?: { handle: string; variantId: string; isPublished: boolean } | null;
+  previousStoreHandle?: string;
   sourceUrl?: string | null;
   coverImagePath: string;
   coverImageAlt?: string | null;

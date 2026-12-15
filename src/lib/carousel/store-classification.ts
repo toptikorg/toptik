@@ -4,7 +4,7 @@ import { brandForItem } from "./brands";
 import { REVIEWED_SERIES, type GallerySeries } from "./series";
 import type { ProductCategory } from "./categories";
 
-type StoreProduct = { vendor: string; product_type: string; tags: string[]; handle?: string; variants: { sku: string; id?: string | number }[] };
+type StoreProduct = { title?: string; vendor: string; product_type: string; tags: string[]; handle?: string; variants: { sku: string; id?: string | number }[] };
 export type StoreClassification = { brand: string; series: GallerySeries | null; category: ProductCategory | null;
   purchaseLink?: CarouselItem["shopifyLink"];
   identity?: { sku: string; handle: string; variantId: string; vendor: string } };
@@ -52,6 +52,31 @@ export function classificationIndex(products: StoreProduct[]): Map<string,Classi
   return index;
 }
 
+type Index = Map<string, Classification | null>;
+type Binding = { handle: string; sku: string; title?: string };
+const snapshots = new WeakMap<Index, Map<string, Binding>>();
+
+// Only a complete public catalog may retire links. Never infer a new variant
+// from a similar name, and never replace a manually reviewed gallery photo.
+export function completeIndex(products: StoreProduct[]): Index {
+  const index = classificationIndex(products);
+  const variants = new Map<string, Binding>();
+  const handles = new Set<string>();
+  for (const product of products) {
+    const handle = product.handle;
+    if (!handle || handles.has(handle) || !product.variants.length) return index;
+    handles.add(handle);
+    for (const variant of product.variants) {
+      const id = String(variant.id ?? "");
+      if (!/^\d+$/.test(id) || variants.has(id)) return index;
+      variants.set(id, { handle, sku: normalize(variant.sku || ""),
+        title: product.variants.length === 1 ? product.title?.trim() : undefined });
+    }
+  }
+  if (variants.size) snapshots.set(index, variants);
+  return index;
+}
+
 export async function readStoreClassification(): Promise<Map<string,Classification | null> | null> {
   // Read public catalog data only, never prices, stock, credentials or customers.
   // Bound total cold-fetch time; an unavailable store must not take down gallery.
@@ -66,7 +91,7 @@ export async function readStoreClassification(): Promise<Map<string,Classificati
       const body = await response.json();
       if (!Array.isArray(body.products)) throw new Error("STORE_CLASSIFICATION_SHAPE_INVALID");
       products.push(...body.products);
-      if (body.products.length < 250) return classificationIndex(products);
+      if (body.products.length < 250) return completeIndex(products);
     }
     throw new Error("STORE_CLASSIFICATION_INCOMPLETE");
   } catch {
@@ -77,7 +102,22 @@ export async function readStoreClassification(): Promise<Map<string,Classificati
 
 export function applyStoreClassification(items: CarouselItem[], index: Map<string,Classification | null> | null): CarouselItem[] {
   if (!index) return items;
-  return items.map(item => {
+  const bindings = snapshots.get(index);
+  const verified = items.flatMap(item => {
+    const link = item.shopifyLink;
+    if (!bindings || !item.isActive || !link?.isPublished) return [item];
+    const current = bindings.get(link.variantId);
+    if (!current) return [];
+    const moved = current.handle !== link.handle;
+    const key = normalize(item.catalogNumber ?? "");
+    const identity = index.get(key)?.identity;
+    if (moved && (!key || key !== current.sku || identity?.variantId !== link.variantId ||
+      identity.handle !== current.handle)) return [];
+    if (!moved && (!current.sku || current.sku !== key)) return [item];
+    return [{ ...item, title: current.title?.replace(/ – /g, " בצבע ") || item.title,
+      ...(moved ? { previousStoreHandle: link.handle, shopifyLink: { ...link, handle: current.handle } } : {}) }];
+  });
+  return verified.map(item => {
     const value = index.get(normalize(item.catalogNumber ?? ""));
     if (!value) return item;
     let classified = item;

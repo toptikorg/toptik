@@ -13,10 +13,10 @@ const read = cache(async (handle: string): Promise<ProductRead> => {
     const p = await response.json();
     const image = typeof p.featured_image === 'string' ? p.featured_image.replace(/^\/\//, 'https://') : '';
     const url = new URL(image);
-    if (p.handle !== handle || typeof p.title !== 'string' || typeof p.vendor !== 'string' || typeof p.type !== 'string' || typeof p.available !== 'boolean' ||
+    if (p.handle !== handle || typeof p.title !== 'string' || typeof p.vendor !== 'string' || typeof p.type !== 'string' ||
       url.protocol !== 'https:' || url.hostname !== 'cdn.shopify.com' || !url.pathname.startsWith('/s/files/1/0622/8082/7130/')) return { state: 'unavailable' };
     const preview = p.media?.find((m: { preview_image?: { src?: string } }) => m.preview_image?.src?.split('?')[0] === image.split('?')[0])?.preview_image;
-    return { state: 'found', product: { id: String(p.id), handle, title: p.title, vendor: p.vendor, type: p.type, available: p.available,
+    return { state: 'found', product: { id: String(p.id), handle, title: p.title, vendor: p.vendor, type: p.type,
       image, width: preview?.width || 1000, height: preview?.height || 1000 } };
   } catch { return { state: 'unavailable' }; }
 });

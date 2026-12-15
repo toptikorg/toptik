@@ -3,7 +3,7 @@ import policyJson from './product-reference-policy.json';
 export type ReferencePolicy = { id: string; vendor: string; type: string; family: string | null; skus: string[]; fallbacks: string[] };
 export const referencePolicy: Record<string, ReferencePolicy> = policyJson;
 export type PublicArticleProduct = {
-  id: string; handle: string; title: string; vendor: string; type: string; available: boolean;
+  id: string; handle: string; title: string; vendor: string; type: string;
   image: string; width: number; height: number;
 };
 export function storeHandle(href: string): string | null {
@@ -19,13 +19,17 @@ export function storeHandle(href: string): string | null {
 export type ProductRead = { state: 'found'; product: PublicArticleProduct } | { state: 'missing' | 'unavailable' };
 export async function resolveProductReference(handle: string, read: (handle: string) => Promise<ProductRead>) {
   const original = await read(handle);
-  if (original.state === 'found') return { product: original.product, replaced: false, state: 'found' as const };
+  if (original.state === 'found') {
+    const expected = referencePolicy[handle]?.id;
+    if (expected && String(original.product.id) !== expected) return { product: null, replaced: false, state: 'unavailable' as const };
+    return { product: original.product, replaced: false, state: 'found' as const };
+  }
   // A timeout, rate limit or malformed payload is NOT evidence of removal.
   if (original.state !== 'missing') return { product: null, replaced: false, state: 'unavailable' as const };
   const rule = referencePolicy[handle];
   for (const candidate of rule?.fallbacks ?? []) {
     const result = await read(candidate);
-    if (result.state === 'found' && result.product.id === referencePolicy[candidate]?.id && result.product.available && result.product.vendor === rule.vendor && result.product.type === rule.type) {
+    if (result.state === 'found' && result.product.id === referencePolicy[candidate]?.id && result.product.vendor === rule.vendor && result.product.type === rule.type) {
       return { product: result.product, replaced: true, state: 'found' as const };
     }
   }
