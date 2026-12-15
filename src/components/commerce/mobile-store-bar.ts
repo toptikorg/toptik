@@ -81,7 +81,12 @@ export function mountMobileStoreBar(root: HTMLElement, className: string) {
     passed = !!original && original.getBoundingClientRect().bottom < 0;
     sync();
   };
-  const mutations = new MutationObserver(bind);
+  // The promoted intro link is a mirror, never a source. A temporary href
+  // change on activation must survive until the browser follows that link.
+  const mutations = new MutationObserver((records) => {
+    if (records.length && records.every(r => r.attributeName === 'href' && r.target === introLink)) return;
+    bind();
+  });
   mutations.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'aria-hidden', 'style'] });
   document.addEventListener('DOMContentLoaded', bind);
   window.addEventListener('load', bind);

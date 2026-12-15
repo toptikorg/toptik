@@ -22,7 +22,7 @@ function fixture({ bottom = 500, mobile = true, intro = false, empty = false, hr
   let observer;
   let mutation;
   function Observer(fn, options) { observer = { fn, options, observe(target) { this.target = target; }, disconnect() { this.target = null; } }; return observer; }
-  function Mutation(fn) { mutation = { fn, observe() {}, disconnect() { this.closed = true; } }; return mutation; }
+  function Mutation(fn) { mutation = { fn: (records = []) => fn(records), observe() {}, disconnect() { this.closed = true; } }; return mutation; }
   const context = vm.createContext({ document: { body, createElement: create, ...events }, window: { scrollY: 0, innerWidth: 375, matchMedia: () => media, ...events },
     IntersectionObserver: Observer, MutationObserver: Mutation, getComputedStyle: () => ({ visibility: 'visible' }), URL });
   vm.runInContext(source + '\nthis.mount = mountMobileStoreBar;', context);
@@ -34,6 +34,21 @@ test('initial visible source hides bar and preserves exact product/variant/track
   const f = fixture(); const bar = f.body.children[0];
   assert.equal(bar.hidden, true); assert.equal(bar.parentElement, f.body);
   assert.equal(bar.children[0].textContent, 'Verified product'); assert.equal(bar.children[1].href, f.anchor.href); f.cleanup();
+});
+test('an activated intro link keeps the referral until navigation and still follows author changes', () => {
+  const f = fixture({ bottom: 2500, intro: true });
+  const promoted = f.introHost.children[0];
+  const marked = f.anchor.href + '&tt_from=journal&tt_article=example';
+  promoted.href = marked;
+  const introChange = { target: promoted, attributeName: 'href' };
+  f.mutation.fn([introChange]);
+  assert.equal(promoted.href, marked);
+  assert.equal(f.body.children[0].children[1].href, f.anchor.href);
+  f.anchor.href = 'https://www.toptik.co.il/products/next?variant=43';
+  f.mutation.fn([introChange, { target: f.anchor, attributeName: 'href' }]);
+  assert.equal(promoted.href, f.anchor.href);
+  assert.equal(f.body.children[0].children[1].href, f.anchor.href);
+  f.cleanup();
 });
 test('fast jump past source shows bar and reentry hides it', () => {
   const f = fixture(); const bar = f.body.children[0];
