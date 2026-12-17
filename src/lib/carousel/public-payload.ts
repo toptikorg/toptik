@@ -29,7 +29,7 @@ export async function getPublicCarouselPayload(onTiming?: (name: string, ms: num
   ]);
   if (isUnavailableCarouselPayload(payload)) return payload;
 
-  const reviewed = appendReviewedCases(payload.items);
+  const reviewed = appendReviewedCases(payload.items, classification);
   let items = appendLuggageScale(appendKnirpsItems(appendSamsoniteItems(reviewed), classification), luggageScale).filter((item) => item.isActive)
     .filter((item) => item.shopifyLink?.isPublished !== false);
   if (applySpecs) items = applySpecs(items);

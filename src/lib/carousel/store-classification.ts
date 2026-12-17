@@ -9,7 +9,7 @@ export type StoreClassification = { brand: string; series: GallerySeries | null;
   purchaseLink?: CarouselItem["shopifyLink"];
   identity?: { sku: string; handle: string; variantId: string; vendor: string } };
 type Classification = StoreClassification;
-const brands: Record<string,string> = { "mandarina duck":"mandarina-duck", mandarinaduck:"mandarina-duck", "bric's":"brics", "bric’s":"brics", brics:"brics", samsonite:"samsonite", "american tourister":"american-tourister" };
+const brands: Record<string,string> = { "mandarina duck":"mandarina-duck", mandarinaduck:"mandarina-duck", "bric's":"brics", "bric’s":"brics", brics:"brics", samsonite:"samsonite", "american tourister":"american-tourister", verage:"brand:verage" };
 const categories: Record<string,ProductCategory> = {
   "מזוודה":"suitcase", "checked luggage":"suitcase", "טרולי":"carryon", "carry-on luggage":"carryon",
   "תיק צד":"fashion-bags", "תיק כתף":"fashion-bags", "תיק יד":"fashion-bags", "crossbody bag":"fashion-bags", "shoulder bag":"fashion-bags",
