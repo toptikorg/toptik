@@ -48,8 +48,34 @@ const nextConfig: NextConfig = {
       })),
     ];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [
+        {
+          // Only missing public documents requested as Markdown. Existing
+          // routes, ordinary navigation, assets and admin/API stay untouched.
+          source: "/:missing((?!(?:api|_next|admin|auth|dashboard|login|reset|settings|setup)(?:/|$)).+)",
+          has: [
+            { type: "host", value: "landing.toptik.co.il" },
+            { type: "header", key: "accept", value: ".*text/markdown.*" },
+          ],
+          destination: "/api/public-document-not-found",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
+      ...([
+        ["/about", "https://www.toptik.co.il/pages/%D7%90%D7%95%D7%93%D7%95%D7%AA"],
+        ["/contact", "https://www.toptik.co.il/pages/contact"],
+        ["/privacy", "https://www.toptik.co.il/policies/privacy-policy"],
+      ] as const).map(([source, destination]) => ({
+        source, destination, permanent: true,
+        has: [{ type: "host" as const, value: "landing.toptik.co.il" }],
+      })),
       ...["site.toptik.co.il", "toptik-iota.vercel.app"].map((host) => ({
         source: "/:path*",
         has: [{ type: "host" as const, value: host }],
