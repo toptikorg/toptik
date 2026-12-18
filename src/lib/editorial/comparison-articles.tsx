@@ -26,7 +26,12 @@ const common = {
 } as const;
 
 const intuoUpscapeContent = <>
-  <p>סדרות Intuo ו־Upscape של סמסונייט (Samsonite) הן שתי סדרות מזוודות קשיחות מרכזיות, העשויות מפוליפרופילן עם אפשרות הרחבה ובטנה פנימית נשלפת הניתנת לשטיפה. ההשוואה מציגה את נתוני היצרן של שתי הסדרות זו לצד זו בדגמי העלייה למטוס בגודל של 55 ס״מ, כולל גרסאות Easy Access עם תא מחשב קדמי, ובדגמים הגדולים בגודל של 81 ס״מ.</p>
+  <p><strong>אם בכרטיס הטיסה מוגדר עומק מרבי של 20 ס״מ, שני דגמי ה־55 ס״מ הרגילים מתאימים במידות כשההרחבה סגורה: 55×40×20 ס״מ. גרסאות Easy Access מתחילות בעומק 23 ס״מ.</strong> בדקו גם את מגבלת המשקל ואת יתר התנאים בכרטיס.</p>
+  <p>מה בכל זאת שונה? בדגם Upscape יש גלגלים בולמי זעזועים. אם אתם בוחרים מזוודה גדולה של 81 ס״מ, ה־Upscape קלה ב־200 גרם, אך עמוקה בסנטימטר אחד. טבלת המידות למטה משווה גם את גרסאות Easy Access.</p>
+  <ul>
+    <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 בשחור, מחיר וזמינות בחנות</a></li>
+    <li><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">Upscape 55 בשחור, מחיר וזמינות בחנות</a></li>
+  </ul>
   <h2>מידות, משקל ונפח בכל דגם</h2>
   <Table label="השוואת Samsonite Intuo מול Upscape" headings={["דגם וגודל", "מק״ט בגלריה", "מידות חיצוניות", "נפח", "משקל", "מאפיינים בולטים"]} rows={[
     ["Intuo בגודל של 55 ס״מ", "KL909001", "55 × 40 × 20 / 23 ס״מ", "39 / 45 ליטר", "2.3 ק״ג", "גלגלים כפולים, מנעול TSA ובטנה נשלפת"],
@@ -205,11 +210,11 @@ export const comparisonArticles: readonly GalleryArticle[] = [
   {
     ...common,
     slug: "samsonite-intuo-vs-upscape-hard-suitcases",
-    updatedAt: "2026-11-05",
+    updatedAt: "2026-12-18",
     category: "השוואת דגמים",
-    title: "סמסונייט Intuo או Upscape? השוואת משקל ונפח בגדלים 55 ו־81 ס״מ",
-    description: "השוו משקל, נפח ומידות של מזוודות סמסונייט Intuo ו־Upscape בגודל 55 ו־81 ס״מ, כולל גרסאות Easy Access בגודל 55 ס״מ עם תא קדמי למחשב.",
-    standfirst: "נתוני היצרן של Intuo ו־Upscape זה לצד זה, מטרולי עלייה למטוס ועד מזוודה גדולה בגודל של 81 ס״מ.",
+    title: "סמסונייט Intuo מול Upscape: מה ההבדל בטרולי 55 ס״מ?",
+    description: "שני דגמי הטרולי הרגילים הם 55×40×20 ס״מ כשהם סגורים. השוו גלגלים, משקל ונפח, וראו מה משתנה בגרסאות Easy Access ובמזוודות 81 ס״מ.",
+    standfirst: "אותה מידה כשהטרולי סגור, אבל הבדל בגלגלים ובעומק של דגמי Easy Access. הנה ההשוואה של 55 ו־81 ס״מ.",
     readingMinutes: 4,
     hero: { src: `${STORE}/cdn/shop/files/01-868538ee7e64.jpg?v=1788460841&width=1200`, alt: "מזוודת טרולי קשיחה סמסונייט Upscape בגודל של 55 ס״מ בצבע שחור", width: 1200, height: 1200, caption: "Samsonite Upscape בגודל של 55 ס״מ" },
     sourceUrls: ["https://www.samsonite.ro/cataloage/EXPERIENCE_1H2026.pdf", `${STORE}/collections/samsonite-intuo`, `${STORE}/collections/samsonite-upscape`],
