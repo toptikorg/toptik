@@ -93,10 +93,10 @@ const carryOnSizesContent: ReactNode = <>
   <div className="journal-table-scroll" role="region" aria-label="השוואת דגמי הטרולי בעומק 20 ס״מ" tabIndex={0}>
     <table className="journal-table">
       <caption>דגמים בעומק 20 ס״מ כשההרחבה סגורה</caption>
-      <thead><tr><th scope="col">דגם ומק״ט</th><th scope="col">מידות סגורות</th><th scope="col">מידות בהרחבה</th><th scope="col">משקל</th><th scope="col">בחנות</th></tr></thead>
+      <thead><tr><th scope="col">דגם ומק״ט</th><th scope="col">מידות סגורות</th><th scope="col">מידות בהרחבה</th><th scope="col">בחנות</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Intuo 55 שחור <bdi>KL909001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td>2.3 ק״ג</td><td><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">מחיר ומלאי של Intuo 55</a></td></tr>
-        <tr><th scope="row">Upscape 55 שחור <bdi>KJ109001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td>2.3 ק״ג</td><td><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">מחיר ומלאי של Upscape 55</a></td></tr>
+        <tr><th scope="row">Intuo 55 שחור <bdi>KL909001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">מחיר ומלאי של Intuo 55</a></td></tr>
+        <tr><th scope="row">Upscape 55 שחור <bdi>KJ109001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">מחיר ומלאי של Upscape 55</a></td></tr>
       </tbody>
     </table>
   </div>
