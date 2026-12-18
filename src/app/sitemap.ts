@@ -3,6 +3,12 @@ import { publishableGalleryArticles } from "@/lib/editorial/gallery-articles";
 import { absoluteUrl } from "@/lib/seo/site";
 import { galleryVideos } from "@/lib/video-gallery";
 
+// Next.js 16.2 serializes video title and description directly into XML.
+function escapeVideoXml(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestArticleUpdate = publishableGalleryArticles.reduce(
     (latest, article) => article.updatedAt > latest ? article.updatedAt : latest,
@@ -28,6 +34,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(`/videos/${video.slug}`),
     changeFrequency: "monthly",
     priority: 0.6,
+    // Only individual watch pages contain primary videos, not the gallery or article embeds.
+    videos: [{
+      title: escapeVideoXml(video.title),
+      description: escapeVideoXml(video.seoDescription),
+      thumbnail_loc: absoluteUrl(`/videos/${video.file}.webp`),
+      content_loc: absoluteUrl(`/videos/${video.file}.mp4`),
+      ...(typeof video.durationSeconds === "number" && video.durationSeconds >= 1
+        ? { duration: Math.round(video.durationSeconds) }
+        : {}),
+    }],
   }));
 
   return [...mainPages, ...articles, ...videos];
