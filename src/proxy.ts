@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { ADMIN_HOST, PANEL_PREFIXES } from "@/lib/admin/config";
+import { acceptsGalleryMarkdown, galleryHomeMarkdown } from "@/lib/seo/home-guide";
 import { hasSupabasePublicEnv, supabaseEnv } from "@/lib/supabase/env";
 
 // Next.js 16 renamed Middleware → Proxy (same functionality). This runs before
@@ -20,6 +21,25 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   const isPreview = host.endsWith(".vercel.app");
   const panelHost = isAdminHost || isLocal || isPreview;
   const panelPath = isPanelPath(pathname);
+
+  // Only an explicit Markdown request to the public homepage is handled
+  // here. Ordinary HTML, admin routes and catalog URLs are unchanged.
+  if (
+    host === "landing.toptik.co.il" &&
+    pathname === "/" &&
+    (request.method === "GET" || request.method === "HEAD") &&
+    acceptsGalleryMarkdown(request.headers.get("accept") ?? "")
+  ) {
+    return new NextResponse(request.method === "HEAD" ? null : galleryHomeMarkdown(), {
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Language": "he",
+        "Cache-Control": "private, no-store",
+        "Vary": "Accept",
+        "Link": '<https://landing.toptik.co.il/>; rel="canonical"',
+      },
+    });
+  }
 
   // A panel path requested on the public landing/apex host → push it to the
   // admin subdomain (the panel is not meant to live on the marketing host).
@@ -73,15 +93,17 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   return response;
 }
 
-// Matcher. The bare root `/` is intercepted ONLY on the admin subdomain (where it
-// rewrites to /dashboard) — host-scoping it keeps the PUBLIC landing root out of
-// the proxy entirely, so `landing.toptik.co.il/` stays a pure static/CDN hit with
-// no edge-function hop. Panel paths match on every host: on the landing/apex host
+// The ordinary public HTML homepage stays a static/CDN hit. Only the admin
+// homepage and explicit Markdown requests hit this root proxy. Panel paths match on every host: on the landing/apex host
 // they redirect to the admin subdomain; on the admin host they get a fresh
 // session. (The host literal must match ADMIN_HOST in src/lib/admin/config.ts.)
 export const config = {
   matcher: [
     { source: "/", has: [{ type: "host", value: "admin.toptik.co.il" }] },
+    { source: "/", has: [
+      { type: "host", value: "landing.toptik.co.il" },
+      { type: "header", key: "accept", value: ".*text/markdown.*" },
+    ] },
     "/admin",
     "/login/:path*",
     "/setup/:path*",

@@ -8,6 +8,8 @@ import { InfoMenu } from "@/components/InfoMenu";
 import { AccessibilityWidget } from "@/components/AccessibilityWidget";
 import { isCarouselEnabled } from "@/lib/carousel/feature-flag";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
+import { jsonLdString } from "@/lib/seo/structured-data";
+import { galleryIntro, galleryMainLinks } from "@/lib/seo/home-guide";
 
 // These two display faces are exclusive to the landing page. Keep their
 // preloads off the gallery, guides and video routes.
@@ -92,6 +94,23 @@ export const metadata: Metadata = {
 export default function Home() {
   const carouselEnabled = isCarouselEnabled();
   const heading = "מזוודות ותיקי נסיעות בטופ תיק";
+
+  const identity = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${absoluteUrl("/")}#website`,
+    name: "גלריית טופ תיק",
+    url: absoluteUrl("/"),
+    description: galleryIntro[0],
+    inLanguage: "he",
+    publisher: {
+      "@type": "Organization",
+      "@id": "https://www.toptik.co.il/#organization",
+      name: SITE_NAME,
+      description: "טופ תיק היא רשת ישראלית לחנויות מזוודות, תיקים ואביזרי נסיעה.",
+      url: "https://www.toptik.co.il/",
+    },
+  };
 
   return (
     <div className={`page ${greatVibes.variable} ${playfair.variable}`}>
@@ -201,6 +220,19 @@ export default function Home() {
         {/* ═══ MOBILE LAYER (<768px only - hidden on desktop via CSS) ═══ */}
         <MobileLayer heading={heading} isCarouselEnabled={carouselEnabled} />
       </div>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(identity) }} />
+      <main className="mx-auto max-w-4xl space-y-4 px-5 py-12 text-right leading-relaxed">
+        <h2 className="text-2xl font-semibold">השוו בין הדגמים לפני הקנייה</h2>
+        {galleryIntro.map((text) => <p key={text}>{text}</p>)}
+        <nav aria-label="גלריה, מגזין וחנות">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
+            {galleryMainLinks.map(({ href, label }) => (
+              <li key={href}><a className="underline underline-offset-4" href={href}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </main>
 
       {/* Site-wide accessibility menu (floating button, bottom-left in RTL) */}
       <AccessibilityWidget />
