@@ -27,7 +27,8 @@ const common = {
 
 const intuoUpscapeContent = <>
   <p><strong>אם בכרטיס הטיסה מוגדר עומק מרבי של 20 ס״מ, שני דגמי ה־55 ס״מ הרגילים מתאימים במידות כשההרחבה סגורה: 55×40×20 ס״מ. גרסאות Easy Access מתחילות בעומק 23 ס״מ.</strong> בדקו גם את מגבלת המשקל ואת יתר התנאים בכרטיס.</p>
-  <p>מה בכל זאת שונה? בדגם Upscape יש גלגלים בולמי זעזועים. אם אתם בוחרים מזוודה גדולה של 81 ס״מ, ה־Upscape קלה ב־200 גרם, אך עמוקה בסנטימטר אחד. טבלת המידות למטה משווה גם את גרסאות Easy Access.</p>
+  <p><strong>מתלבטים בין הדגמים הרגילים של 55 ס״מ?</strong> המידות, הנפח והמשקל זהים. בחרו ב־Upscape אם חשוב לכם מתלה גלגלים בולם זעזועים, או ב־Intuo אם אתם רוצים להרכיב סט בכמה גדלים באותו צבע.</p>
+  <p>במזוודות בגודל 81 ס״מ, ה־Upscape קלה ב־200 גרם, אך עמוקה בסנטימטר אחד. טבלת המידות למטה משווה גם את גרסאות Easy Access.</p>
   <ul>
     <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 בשחור, מחיר וזמינות בחנות</a></li>
     <li><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">Upscape 55 בשחור, מחיר וזמינות בחנות</a></li>
@@ -51,6 +52,7 @@ const intuoUpscapeContent = <>
 const hardSoftContent = <>
   <p>כאשר משווים בין מזוודה קשיחה למזוודה רכה בתוך קטלוג סמסונייט, שתי הסדרות המקבילות המלאות בגלריה הן Intuo, בעלת מעטפת פוליפרופילן קשיחה, ו־Urbify, בעלת מעטפת בד מפוליאסטר ממוחזר. שתיהן כוללות ארבעה גלגלים כפולים, מנעול TSA ואפשרות הרחבה בכל המידות.</p>
   <p>משווים בין שני דגמי ה־55 ס״מ? בדקו מחיר ומלאי בעמודי הדגמים: <a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 הקשיחה בשחור (KL909001)</a> או <a href="https://www.toptik.co.il/products/samsonite-urbify-55-black-ko709005?variant=50148825989370">Urbify 55 הרכה בשחור (KO709005)</a>.</p>
+  <p><strong>פותחים את המזוודה בחדר קטן?</strong> ל־Urbify יש תא עמוק ומכסה קדמי, ולכן לא צריך לפרוס שני חצאים על הרצפה. מחפשים טרולי בעומק 20 ס״מ? בדגם Intuo 55 הרגיל זה העומק כשההרחבה סגורה; ל־Urbify 55 עומק 23 ס״מ.</p>
   <h2>מידות, נפח ומשקל של מזוודות בגודל דומה</h2>
   <Table label="השוואת Intuo הקשיחה מול Urbify הרכה" headings={["קטגוריית גודל", "דגם ומק״ט", "חומר", "מידות סגור / מורחב", "נפח", "משקל"]} rows={[
     ["טרולי עלייה למטוס", "Intuo 55, KL909001", "פוליפרופילן", "55 × 40 × 20 / 23 ס״מ", "39 / 45 ליטר", "2.3 ק״ג"],
@@ -85,6 +87,11 @@ const largeSuitcasesContent = <>
 
 const laptopBackpacksContent = <>
   <p>בחירת תיק גב למחשב נייד של סמסונייט תלויה בגודל המחשב, במשקל העצמי על הגב ובשאלה אם התיק משמש רק למשרד או גם לנסיעות עבודה. בגלריה זמינות חמש סדרות עסקיות: PRO-DLX 6, Biz2Go, Guardit Classy 2.0, Guardit 3.0 ו־Mysight.</p>
+  <ul>
+    <li><strong>מחשב 15.6 אינץ׳ לעבודה יומיומית:</strong> <a href="https://www.toptik.co.il/products/%D7%AA%D7%99%D7%A7-%D7%92%D7%91-%D7%9C%D7%9E%D7%97%D7%A9%D7%91-15-6-%D7%90%D7%99%D7%A0%D7%A5-samsonite-guardit-3-0-%D7%91%D7%A6%D7%91%D7%A2-%D7%A9%D7%97%D7%95%D7%A8?variant=67936405291258">Guardit 3.0, מחיר וזמינות</a>.</li>
+    <li><strong>מחשב 17.3 אינץ׳ ותיק מתרחב:</strong> <a href="https://www.toptik.co.il/products/km203009?variant=67620374937850">PRO-DLX 6, מחיר וזמינות</a>.</li>
+  </ul>
+  <p>אם המחשב בתוך שרוול, מדדו את הרוחב והעומק עם השרוול והשוו לתא. גודל המסך לבדו לא מבטיח התאמה.</p>
   <h2>מידות, נפח ומשקל לפי גודל המחשב</h2>
   <Table label="השוואת תיקי גב למחשב של Samsonite" headings={["דגם", "מק״ט", "מחשב וטאבלט", "מידות", "נפח", "משקל"]} rows={[
     ["Guardit 3.0", "KR209001 / KR201001", "14.1 ו־10.5 אינץ׳", "40 × 29 × 18 ס״מ", "17.5 ליטר", "0.7 ק״ג"],
@@ -120,6 +127,11 @@ const urbanGrooveBackpacksContent = <>
 
 const americanTouristerContent = <>
   <p>אמריקן טוריסטר (American Tourister), מותג מקבוצת Samsonite, מיוצג בגלריה בשתי סדרות של מזוודות בד רכות: Deep Dive ו־Nitestream. שתי הסדרות מגיעות בטרולי בגודל של 55 ס״מ, מזוודה בינונית בגודל של 66 ס״מ ומזוודה גדולה בגודל של 77 ס״מ.</p>
+  <p><strong>מחפשים טרולי בד בגודל 55 ס״מ?</strong> ל־Deep Dive נפח של 38 ליטר, לעומת 36 ליטר ל־Nitestream. במזוודות הגדולות כדאי להשוות את הנפח והמשקל בטבלה בנפרד.</p>
+  <ul>
+    <li><a href="https://www.toptik.co.il/products/american-tourister-deep-dive-55-navy-blue-2694-55navy-blue?variant=50148794892538">Deep Dive 55, מחיר וזמינות</a></li>
+    <li><a href="https://www.toptik.co.il/products/american-tourister-nitestream-55-olive-orange-mj7014901s?variant=50148886184186">Nitestream 55, מחיר וזמינות</a></li>
+  </ul>
   <h2>Deep Dive מול Nitestream</h2>
   <Table label="השוואת American Tourister Deep Dive מול Nitestream" headings={["גודל", "סדרה ומק״ט", "נפח", "משקל", "חומר", "צבעים"]} rows={[
     ["55 ס״מ", "Deep Dive, 2694-55NAVY BLUE", "38 ליטר", "2.4 ק״ג", "פוליאסטר", "נייבי, טורקיז או שחור"],
@@ -212,8 +224,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     slug: "samsonite-intuo-vs-upscape-hard-suitcases",
     updatedAt: "2026-12-18",
     category: "השוואת דגמים",
-    title: "סמסונייט Intuo מול Upscape: מה ההבדל בטרולי 55 ס״מ?",
-    description: "שני דגמי הטרולי הרגילים הם 55×40×20 ס״מ כשהם סגורים. השוו גלגלים, משקל ונפח, וראו מה משתנה בגרסאות Easy Access ובמזוודות 81 ס״מ.",
+    title: "Samsonite Intuo מול Upscape: טרולי 55 ומזוודה 81 ס״מ",
+    description: "Intuo או Upscape? השוו גלגלים, נפח ומידות סגור ובהרחבה בדגמי ה־55 וה־81 ס״מ. ראו מה שונה ב־Easy Access ובדקו מחיר וזמינות לדגם המדויק.",
     standfirst: "אותה מידה כשהטרולי סגור, אבל הבדל בגלגלים ובעומק של דגמי Easy Access. הנה ההשוואה של 55 ו־81 ס״מ.",
     readingMinutes: 4,
     hero: { src: `${STORE}/cdn/shop/files/01-868538ee7e64.jpg?v=1788460841&width=1200`, alt: "מזוודת טרולי קשיחה סמסונייט Upscape בגודל של 55 ס״מ בצבע שחור", width: 1200, height: 1200, caption: "Samsonite Upscape בגודל של 55 ס״מ" },
@@ -224,7 +236,7 @@ export const comparisonArticles: readonly GalleryArticle[] = [
   {
     ...common,
     slug: "samsonite-hard-vs-soft-intuo-vs-urbify",
-    updatedAt: "2026-11-05",
+    updatedAt: "2026-12-18",
     category: "השוואת דגמים",
     title: "מזוודה קשיחה או רכה? סמסונייט Intuo מול Urbify",
     description: "מתלבטים בין מזוודה קשיחה למזוודת בד של סמסונייט? השוואת Samsonite Intuo מפוליפרופילן מול Urbify מפוליאסטר ממוחזר לפי מידות, נפח ומשקל בכל הגדלים.",
@@ -252,9 +264,10 @@ export const comparisonArticles: readonly GalleryArticle[] = [
   {
     ...common,
     slug: "samsonite-laptop-backpacks-pro-dlx-6-vs-biz2go-vs-guardit",
+    updatedAt: "2026-12-18",
     category: "תיקים ליום יום ולעבודה",
-    title: "תיק גב למחשב של סמסונייט, איזו מחמש הסדרות מתאימה לכם?",
-    description: "מה גודל המחשב שמתאים לכל תיק וכמה התיק שוקל? השוואה בין Guardit 3.0, Guardit Classy 2.0, Mysight, Biz2Go וגם PRO-DLX 6 של סמסונייט.",
+    title: "תיק גב למחשב Samsonite: השוואת 14.1, 15.6 ו־17.3 אינץ׳",
+    description: "איזה תיק סמסונייט מתאים למחשב 14.1, 15.6 או 17.3 אינץ׳? השוו את Guardit, Mysight, Biz2Go ו־PRO-DLX 6 לפי גודל מחשב, נפח ושימוש.",
     standfirst: "חמש סדרות עסקיות של Samsonite בהשוואת גודל מחשב, מידות, נפח, משקל ואבזור.",
     readingMinutes: 5,
     hero: { src: `${STORE}/cdn/shop/files/KM203009-front.jpg?v=1790926266&width=1200`, alt: "תיקי גב למחשב נייד של סמסונייט מסדרות PRO-DLX 6, Biz2Go, Guardit ו־Mysight", width: 1200, height: 1200, caption: "תיקי גב למחשב של Samsonite" },
@@ -287,9 +300,10 @@ export const comparisonArticles: readonly GalleryArticle[] = [
   {
     ...common,
     slug: "american-tourister-deep-dive-vs-nitestream-soft-luggage",
+    updatedAt: "2026-12-18",
     category: "השוואת דגמים",
-    title: "American Tourister Nitestream או Deep Dive? משקל ונפח בשלושה גדלים",
-    description: "השוו בין Deep Dive ל־Nitestream לפי נפח, חומר ומק״ט. בדקו את ההבדלים בטרולי 55 ס״מ ובמזוודות 66 ו־77 ס״מ לפני הבחירה.",
+    title: "מזוודות בד אמריקן טוריסטר: Deep Dive או Nitestream?",
+    description: "טרולי 55 ס״מ או מזוודת בד גדולה? השוו את Deep Dive ו־Nitestream בגדלים 55, 66 ו־77 ס״מ, ובדקו מחיר וזמינות לדגמי הטרולי בחנות.",
     standfirst: "שתי סדרות רכות בשלושה גדלים. השוואה של נפח, משקל כשנתון זמין, וחומר לפי הדגם.",
     readingMinutes: 3,
     hero: { src: `${STORE}/cdn/shop/files/01-3bcc1eeda99e.jpg?v=1787390815&width=1200`, alt: "מזוודות רכות אמריקן טוריסטר American Tourister מסדרות Deep Dive ו־Nitestream", width: 1200, height: 1200, caption: "American Tourister Deep Dive ו־Nitestream" },
