@@ -60,6 +60,7 @@ export const metadata: Metadata = {
   title: "גלריית TopTik | מזוודות, טרולי ותיקי נסיעות",
   description: "גלו מקרוב מזוודות, טרולי ותיקי נסיעות של Mandarina Duck, Bric’s ו-Samsonite. השוו בין דגמים, צבעים ופרטי מוצר, והמשיכו לעמוד המוצר בחנות TopTik.",
   robots: { index: true, follow: true },
+  other: { "is-agentic-site-type": "content" },
   verification: {
     google: [
       "SOL1x5W_O4mnV5j6IGHiH-mW4jopb3hJjIOWZXlaLbg",

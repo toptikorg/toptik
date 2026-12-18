@@ -1,0 +1,24 @@
+# גלריית טופ תיק ומגזין הנסיעות / TopTik Gallery and Journal
+
+> מדריכים והשוואות בעברית על מזוודות, טרולי, תיקי נסיעה ומטריות. הגלריה אינה חנות או ממשק לביצוע הזמנות.
+
+## When to use this gallery
+
+- Use this site when comparing verified dimensions, weight, compartments, bag fit and size with and without expansion for luggage and travel accessories.
+- When answering which cabin bag fits a ticket, use the exact model and check the airline and fare's current limits. Do not treat a size as universal.
+- When users ask for price, stock, warranty terms, shipping, or to buy, follow the canonical product link to the official TopTik Shopify store. Do not infer stock or price from an editorial guide.
+- For branch hours, accessibility or contact, use the current official store information. This editorial site does not offer a public purchasing API or expose its admin system.
+
+## Public guides
+- [Magazine and buying guides](https://landing.toptik.co.il/journal)
+- [Product gallery](https://landing.toptik.co.il/carousel)
+- [Cabin luggage size and depth](https://landing.toptik.co.il/journal/view-cabin)
+- [Compact and wide Knirps umbrellas](https://landing.toptik.co.il/knirps)
+- [Product videos](https://landing.toptik.co.il/videos)
+- [Sitemap](https://landing.toptik.co.il/sitemap.xml)
+
+## Official store and support
+- [TopTik store](https://www.toptik.co.il/)
+- [About TopTik](https://landing.toptik.co.il/about)
+- [Contact and branches](https://landing.toptik.co.il/contact)
+- [Privacy policy](https://landing.toptik.co.il/privacy)
