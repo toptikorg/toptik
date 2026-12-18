@@ -8,8 +8,8 @@ import styles from "@/components/editorial/Journal.module.css";
 import local from "./page.module.css";
 
 const copy = {
-  title: "מטריות Knirps מתקפלות, פתיחה ידנית או אוטומטית? | טופ תיק",
-  description: "השוו בין מטריות קנירפס לפי האורך כשהן סגורות, רוחב הכיסוי בגשם ואופן הפתיחה. בחרו דגם שמתאים לתיק שלכם ועברו לחנות טופ תיק לרכישה.",
+  title: "מטרייה מתקפלת לתיק קטן או לרוח? השוואת Knirps | טופ תיק",
+  description: "השוו בין מטרייה מתקפלת קלה ושטוחה לתיק קטן לבין דגם אוטומטי עם חופה רחבה יותר: Knirps US.050 מול T.200, עם מידות, מבחני רוח וקישורים לדגמים בחנות.",
 };
 
 export const metadata: Metadata = {
@@ -29,9 +29,25 @@ export default function KnirpsPage() {
     </nav>
     <header className={styles.archiveHero}>
       <p className={styles.eyebrow}>KNIRPS</p>
-      <h1>איך בוחרים מטרייה מתקפלת של Knirps?</h1>
-      <p>לדרך לעבודה, ליום בעיר ולתיק שמלווה אותך. כאן אפשר להשוות מנגנוני פתיחה, לראות את המטרייה פתוחה וסגורה ולבחור דגם וצבע. המחיר, המפרט והזמינות העדכניים מופיעים בחנות.</p>
+      <h1>מטרייה מתקפלת לתיק קטן או ליום עם רוחות?</h1>
+      <p>אם חשוב לכם שהמטרייה תישאר בתיק בלי לתפוס הרבה מקום, התחילו מ־US.050. אם יש לכם מקום לעוד 7 ס״מ בתיק ואתם מעדיפים חופה רחבה יותר ופתיחה בלחיצה, השוו אותה ל־T.200.</p>
     </header>
+    <section aria-labelledby="knirps-quick-compare">
+      <h2 id="knirps-quick-compare" className={local.heading}>US.050 מול T.200: מה מקבלים בכל דגם?</h2>
+      <div className={styles.archiveGrid}>
+        <article className={styles.archiveCard}>
+          <h3>Knirps US.050: דגם ידני לתיק קטן</h3>
+          <p>21 ס״מ כשהיא סגורה, 115 גרם וקוטר חופה של 90 ס״מ. נפתחת ידנית.</p>
+          <a href="https://www.toptik.co.il/products/knirps-00501001" className={styles.cardLink}>למחיר ולמלאי של US.050 השחורה</a>
+        </article>
+        <article className={styles.archiveCard}>
+          <h3>Knirps T.200: חופה רחבה יותר ופתיחה בלחיצה</h3>
+          <p>28 ס״מ כשהיא סגורה וקוטר חופה של 97 ס״מ. החופה נפתחת ונסגרת בלחיצה.</p>
+          <a href="https://www.toptik.co.il/products/knirps-9532011000" className={styles.cardLink}>למחיר ולמלאי של T.200 השחורה</a>
+        </article>
+      </div>
+      <p>לפי Knirps, <a href="https://knirps.com/ultra-light-umbrellas/">US.050 נבדקה עד 100 קמ״ש</a> ו־<a href="https://knirps.com/953201-t-200-medium-duomatic-new.html">T.200 עד 150 קמ״ש</a> במנהרת רוח. אלו בדיקות מעבדה, לא הבטחה לעמידות במשבי רוח ברחוב.</p>
+    </section>
     <KnirpsFit gallery />
     <Link href="/videos/knirps-umbrella-in-the-city" className={styles.cardLink}>לצפייה בעמוד הסרטון</Link>
     <section aria-labelledby="knirps-guides">
