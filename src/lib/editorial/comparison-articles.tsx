@@ -117,14 +117,14 @@ const americanTouristerContent = <>
   <h2>Deep Dive מול Nitestream</h2>
   <Table label="השוואת American Tourister Deep Dive מול Nitestream" headings={["גודל", "סדרה ומק״ט", "נפח", "משקל", "חומר", "צבעים"]} rows={[
     ["55 ס״מ", "Deep Dive, 2694-55NAVY BLUE", "38 ליטר", "2.4 ק״ג", "פוליאסטר", "נייבי, טורקיז או שחור"],
-    ["55 ס״מ", "Nitestream, MJ7014901S", "36 ליטר", "2.3 ק״ג", "פוליאסטר ארוג", "זית וכתום"],
+    ["55 ס״מ", "Nitestream, MJ7014901S", "36 ליטר", "לא מצוין", "פוליאסטר ארוג", "זית וכתום"],
     ["66 ס״מ", "Deep Dive, 1062-66BLACK GRE", "69 / 74 ליטר", "3.33 ק״ג", "פוליאסטר", "שחור, נייבי או טורקיז"],
     ["66 ס״מ", "Nitestream, MJ7014902L", "59 ליטר", "3.0 ק״ג", "פוליאסטר ארוג", "זית וכתום"],
     ["77 ס״מ", "Deep Dive, 2694-77NAVY BLUE", "108 / 118 ליטר", "4.05 ק״ג", "פוליאסטר", "נייבי, שחור או טורקיז"],
     ["77 ס״מ", "Nitestream, MJ7014903", "92 ליטר", "3.5 ק״ג", "פוליאסטר ארוג", "זית וכתום"],
   ]} />
   <h2>ההבדלים המרכזיים</h2>
-  <p>Deep Dive מעניקה נפח גדול יותר בשלושת הגדלים ומציעה שלושה שילובי צבעים. Nitestream קלה יותר במשקל העצמי, עם קו עיצוב ירוק־זית והדגשים בכתום.</p>
+  <p>בדגמים בטבלה, Deep Dive מציעה יותר נפח בכל אחד משלושת הגדלים. בטרולי של 55 ס״מ ההבדל הוא 38 ליטר לעומת 36 ליטר. לטרולי Nitestream בגודל הזה לא מוצג משקל השוואתי עד לאימות המפרט לפי המק״ט.</p>
   <ArticleProductCards skus={["2694-55NAVY BLUE", "MJ7014901S", "1062-66BLACK GRE", "MJ7014902L", "2694-77NAVY BLUE", "MJ7014903"]} />
 </>;
 
@@ -283,8 +283,8 @@ export const comparisonArticles: readonly GalleryArticle[] = [
     slug: "american-tourister-deep-dive-vs-nitestream-soft-luggage",
     category: "השוואת דגמים",
     title: "American Tourister Nitestream או Deep Dive? משקל ונפח בשלושה גדלים",
-    description: "בדגמים שנבדקו Nitestream קלה יותר ואילו Deep Dive מציעה יותר נפח. השוו את ההפרש בטרולי 55 ס״מ ובמזוודות 66 ו־77 ס״מ לפני הבחירה.",
-    standfirst: "שתי סדרות רכות בשלושה גדלים, עם השוואת נפח, משקל וחומר לפי נתוני היצרן.",
+    description: "השוו בין Deep Dive ל־Nitestream לפי נפח, חומר ומק״ט. בדקו את ההבדלים בטרולי 55 ס״מ ובמזוודות 66 ו־77 ס״מ לפני הבחירה.",
+    standfirst: "שתי סדרות רכות בשלושה גדלים. השוואה של נפח, משקל כשנתון זמין, וחומר לפי הדגם.",
     readingMinutes: 3,
     hero: { src: `${STORE}/cdn/shop/files/01-3bcc1eeda99e.jpg?v=1787390815&width=1200`, alt: "מזוודות רכות אמריקן טוריסטר American Tourister מסדרות Deep Dive ו־Nitestream", width: 1200, height: 1200, caption: "American Tourister Deep Dive ו־Nitestream" },
     sourceUrls: [`${STORE}/collections/american-tourister-deep-dive`, `${STORE}/collections/american-tourister-nitestream`],
