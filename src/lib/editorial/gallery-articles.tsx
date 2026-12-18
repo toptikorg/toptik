@@ -90,10 +90,16 @@ function IntuoColorsTable() {
 
 const carryOnSizesContent: ReactNode = <>
   <h2>שני דגמים בעומק 20 ס״מ כשההרחבה סגורה</h2>
-  <ul>
-    <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Samsonite Intuo 55 השחור, מק״ט KL909001: מחיר ומלאי</a>. המידות החיצוניות הן <bdi>55×40×20</bdi> ס״מ, ובעת הרחבה העומק עולה ל־23 ס״מ.</li>
-    <li><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">Samsonite Upscape 55 השחור, מק״ט KJ109001: מחיר ומלאי</a>. המידות החיצוניות הן <bdi>55×40×20</bdi> ס״מ, ובעת הרחבה העומק עולה ל־23 ס״מ.</li>
-  </ul>
+  <div className="journal-table-scroll" role="region" aria-label="השוואת דגמי הטרולי בעומק 20 ס״מ" tabIndex={0}>
+    <table className="journal-table">
+      <caption>דגמים בעומק 20 ס״מ כשההרחבה סגורה</caption>
+      <thead><tr><th scope="col">דגם ומק״ט</th><th scope="col">מידות סגורות</th><th scope="col">מידות בהרחבה</th><th scope="col">בחנות</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Intuo 55 שחור <bdi>KL909001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">מחיר ומלאי של Intuo 55</a></td></tr>
+        <tr><th scope="row">Upscape 55 שחור <bdi>KJ109001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">מחיר ומלאי של Upscape 55</a></td></tr>
+      </tbody>
+    </table>
+  </div>
   <p>כשבודקים התאמה למגבלת כבודת יד, מודדים מבחוץ, כולל הגלגלים והידית כשהיא סגורה. אם בכרטיס שלכם מותר עומק של עד 20 ס״מ, השאירו את ההרחבה סגורה. זו השוואת מידות של דגמים, לא אישור לעלייה למטוס.</p>
   <h2>השוואת מידות לפי דגם ומק״ט</h2>
   <SizesTable />
@@ -101,9 +107,8 @@ const carryOnSizesContent: ReactNode = <>
   <h2>איך לקרוא את הטבלה</h2>
   <ul><li><strong>בהרחבה:</strong> עומק המזוודה כשהרוכסן ההיקפי פתוח.</li><li><strong>נפח כפול:</strong> הנתון הראשון הוא הנפח הסגור והשני הוא הנפח לאחר הרחבה.</li><li><strong>מק״ט:</strong> מזהה את השילוב המדויק של דגם וגרסה, ולא רק את שם הסדרה.</li></ul>
   <p>מידות כבודת היד והכללת טרולי בכרטיס הטיסה נקבעות לפי חברת התעופה, סוג הכרטיס והמסלול. כדאי לבדוק את המידע העדכני ישירות מול חברת התעופה לפני הנסיעה.</p>
-  <h2>טרולי קשיח או טרולי מבד?</h2>
-  <p>אפשר לראות את ההבדלים החזותיים בין מעטפת קשיחה, מזוודה מבד ושתי גרסאות באותה סדרה:</p>
-  <ArticleProductCards skus={["KL909001", "KJ109001", "KO709005"]} />
+  <h2>מתי כדאי לבדוק גם טרולי מבד?</h2>
+  <p>אם אתם מעדיפים כיס קדמי וגוף מבד, Urbify 55 מופיע בטבלת הדגמים. עומקו 23 ס״מ כשהוא סגור, ולכן הוא לא מתאים למגבלת עומק של 20 ס״מ.</p>
   <h2>איפה אפשר לראות טרולי ברמת אביב?</h2>
   <p>אם אתם רוצים לנסות את הידית או להרגיש את המשקל לפני הקנייה, סניף טופ תיק נמצא בברודצקי 43, ליד קניון רמת אביב ולא בתוך הקניון. <a href="https://www.toptik.co.il/pages/%D7%97%D7%A0%D7%95%D7%AA-%D7%9E%D7%96%D7%95%D7%95%D7%93%D7%95%D7%AA-%D7%A8%D7%9E%D7%AA-%D7%90%D7%91%D7%99%D7%91">לשעות הפתיחה ולהוראות הגעה לסניף ברודצקי</a>. כדאי לברר מראש אם הדגם והצבע שאתם מחפשים זמינים בסניף.</p>
 </>;
