@@ -40,7 +40,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       description: escapeVideoXml(video.seoDescription),
       thumbnail_loc: absoluteUrl(`/videos/${video.file}.webp`),
       content_loc: absoluteUrl(`/videos/${video.file}.mp4`),
-      duration: Math.round(video.durationSeconds),
+      ...(typeof video.durationSeconds === "number" && video.durationSeconds >= 1
+        ? { duration: Math.round(video.durationSeconds) }
+        : {}),
     }],
   }));
 
