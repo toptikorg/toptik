@@ -122,6 +122,15 @@ const intuoContent: ReactNode = <>
     </tbody></table>
   </div>
   <p>לפי הנתונים האלה, Easy Access עמוקה ב-3 ס״מ ומציעה כ-3 ליטר נוספים בשני מצבי ההרחבה. זהו הבדל במידות ובנפח, לא קביעה איזו גרסה מתאימה יותר לכל נוסע.</p>
+  <h2>בסרטון: המידות של Intuo 55 הרגילה</h2>
+  <figure className="my-6">
+    <video controls playsInline preload="none" width={360} height={640} className="h-auto max-w-full rounded-xl" aria-label="מידות Intuo 55 רגילה, כולל גלגלים וידית סגורה">
+      <source src="/media/samsonite-intuo-55-dimensions-he.mp4" type="video/mp4" />
+      <track kind="captions" src="/media/samsonite-intuo-55-dimensions-he.vtt" srcLang="he" label="עברית" default />
+      הדפדפן אינו תומך בנגן. <a href="/media/samsonite-intuo-55-dimensions-he.mp4">פתחו את הסרטון</a>.
+    </video>
+    <figcaption>Intuo 55 הרגילה: 55×40×20 ס״מ במצב סגור, 55×40×23 ס״מ עם ההרחבה.</figcaption>
+  </figure>
   <h2>כך נראות שתי הגרסאות</h2>
   <p>התמונות בגלריה מאפשרות לבדוק את החזית, הצד, הפתיחה והפרטים החיצוניים של כל גרסה. אפשר לפתוח כל מוצר, לעבור בין הזוויות, ואז להמשיך לעמוד הדגם המדויק בחנות.</p>
   <ArticleProductCards skus={["KL909001", "KL909005"]} />
