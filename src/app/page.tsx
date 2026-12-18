@@ -109,6 +109,22 @@ export default function Home() {
       name: SITE_NAME,
       description: "טופ תיק היא רשת ישראלית לחנויות מזוודות, תיקים ואביזרי נסיעה.",
       url: "https://www.toptik.co.il/",
+      sameAs: [
+        "https://www.facebook.com/TopTik.il/",
+        "https://www.instagram.com/toptikltd/",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+972-54-444-4918",
+        url: "https://www.toptik.co.il/pages/contact",
+        availableLanguage: "he",
+      },
+      location: [
+        { "@type": "Place", name: "טופ תיק רמת אביב", address: { "@type": "PostalAddress", streetAddress: "ברודצקי 43", addressLocality: "תל אביב-יפו", addressCountry: "IL" } },
+        { "@type": "Place", name: "טופ תיק גן העיר", address: { "@type": "PostalAddress", streetAddress: "אבן גבירול 71", addressLocality: "תל אביב-יפו", addressCountry: "IL" } },
+        { "@type": "Place", name: "טופ תיק ויצמן סיטי", address: { "@type": "PostalAddress", streetAddress: "ויצמן 14", addressLocality: "תל אביב-יפו", addressCountry: "IL" } },
+      ],
     },
   };
 
