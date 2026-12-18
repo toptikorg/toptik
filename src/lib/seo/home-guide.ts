@@ -4,12 +4,18 @@ export const galleryIntro = [
   "הגלריה והמגזין מספקים מידע והשוואות לפני קנייה. המחירים, המלאי, הזמנת המוצרים ואפשרויות המשלוח והאיסוף מופיעים בחנות הרשמית של טופ תיק. אם תרצו לראות מוצר בחנות פיזית, בדקו זמינות מול הסניף לפני הגעה.",
 ] as const;
 
+export const shopTrustLinks = [
+  { href: "https://www.toptik.co.il/pages/%D7%90%D7%95%D7%93%D7%95%D7%AA", label: "אודות טופ תיק" },
+  { href: "https://www.toptik.co.il/pages/contact", label: "סניפים ושירות לקוחות" },
+  { href: "https://www.toptik.co.il/policies/privacy-policy", label: "מדיניות פרטיות" },
+] as const;
+
 export const galleryMainLinks = [
   { href: "/carousel", label: "גלריית הדגמים" },
   { href: "/journal", label: "מגזין ומדריכי קנייה" },
   { href: "/videos", label: "סרטוני מוצרים" },
   { href: "https://www.toptik.co.il/", label: "החנות הרשמית של טופ תיק" },
-  { href: "https://www.toptik.co.il/pages/contact", label: "כתובות, שעות וטלפונים של הסניפים" },
+  ...shopTrustLinks,
 ] as const;
 
 const landingOrigin = "https://landing.toptik.co.il";

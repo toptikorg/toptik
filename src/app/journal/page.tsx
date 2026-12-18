@@ -6,6 +6,7 @@ import styles from "@/components/editorial/Journal.module.css";
 import { publishableGalleryArticles } from "@/lib/editorial/gallery-articles";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 import { jsonLdString } from "@/lib/seo/structured-data";
+import { shopTrustLinks } from "@/lib/seo/home-guide";
 import { resolveArticleHero } from '@/lib/editorial/product-reference';
 import { STORE_BRANDS, STORE_MAIN_CATEGORIES } from '@/lib/editorial/store-categories';
 import { STORE_ORIGIN } from '@/lib/seo/site';
@@ -100,7 +101,7 @@ export default async function JournalArchivePage() {
         <ReaderGuideIndex section="journal" />
         <nav className={styles.storeGuides} aria-labelledby="journal-store-heading" data-journal-store-links="">
           <h2 id="journal-store-heading">לקנייה בחנות TopTik</h2>
-          <p>כל הדגמים שמופיעים במגזין נמכרים בחנות, עם משלוח חינם לכל הארץ.</p>
+          <p>בדפי המוצר בחנות תוכלו לראות מחיר, מלאי ואפשרויות משלוח ואיסוף.</p>
           <ul>
             {STORE_MAIN_CATEGORIES.map((link) => <li key={link.href}><a href={link.href}>{link.title}</a></li>)}
           </ul>
@@ -143,6 +144,13 @@ export default async function JournalArchivePage() {
         </section>
         <footer className={styles.articleFooter}>
           <Link className={styles.backLink} href="/carousel">חזרה לגלריה <span aria-hidden="true">←</span></Link>
+          <nav aria-label="שירות ומידע על טופ תיק" className="mt-4">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {shopTrustLinks.map(({ href, label }) => (
+                <li key={href}><a className="underline underline-offset-4" href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
         </footer>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(archiveStructuredData()) }} />
       </div>
