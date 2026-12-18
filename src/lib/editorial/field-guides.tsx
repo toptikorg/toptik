@@ -54,6 +54,7 @@ export const fieldGuides: readonly GalleryArticle[] = topics.flatMap(topic =>
       title, description:intro, standfirst:intro, publishedAt:"2026-12-13", updatedAt:"2026-12-13",
       readingMinutes:2, byline:"מערכת טופ תיק", sourceUrls:[guide],
       content:<div dir="rtl" style={{textAlign:"right"}}>
+        {gallery && topic.key === "cabin" && <p><Link href="/journal/samsonite-carry-on-55-sku-dimensions">צריכים טרולי בעומק 20 ס״מ? השוו את דגמי סמסונייט לפי מידה ומק״ט</Link>.</p>}
         <h2>{h1}</h2><p>{a}</p>
         {topic.film && gallery && <figure>
           <video controls playsInline preload="none" poster={video+".webp"} style={{width:"100%",maxHeight:"60vh"}} aria-label={topic.filmTitle}>
