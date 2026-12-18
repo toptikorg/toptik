@@ -20,7 +20,7 @@ const features = [
     slug: "samsonite-carry-on-55-sku-dimensions",
     category: "טרולי למטוס",
     title: "מידות טרולי Samsonite בגודל 55 ס״מ",
-    summary: "מה העומק של כל דגם, וכמה מקום נוסף מקבלים כשפותחים את ההרחבה?",
+    summary: "אילו דגמים עומדים במידה 55 על 40 על 20 ס״מ? בדקו את המידות עם ההרחבה סגורה ופתוחה.",
   },
   {
     slug: "samsonite-intuo-55-vs-easy-access",
