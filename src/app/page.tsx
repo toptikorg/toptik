@@ -95,6 +95,20 @@ export default function Home() {
   const carouselEnabled = isCarouselEnabled();
   const heading = "מזוודות ותיקי נסיעות בטופ תיק";
 
+  const branchLocations = [
+    { name: "טופ תיק רמת אביב", streetAddress: "ברודצקי 43" },
+    { name: "טופ תיק גן העיר", streetAddress: "אבן גבירול 71" },
+    { name: "טופ תיק ויצמן סיטי", streetAddress: "ויצמן 14" },
+  ].map(({ name, streetAddress }) => ({
+    "@type": "Place",
+    name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress,
+      addressLocality: "תל אביב-יפו",
+      addressCountry: "IL",
+    },
+  }));
   const identity = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -120,11 +134,8 @@ export default function Home() {
         url: "https://www.toptik.co.il/pages/contact",
         availableLanguage: "he",
       },
-      location: [
-        { "@type": "Place", name: "טופ תיק רמת אביב", address: { "@type": "PostalAddress", streetAddress: "ברודצקי 43", addressLocality: "תל אביב-יפו", addressCountry: "IL" } },
-        { "@type": "Place", name: "טופ תיק גן העיר", address: { "@type": "PostalAddress", streetAddress: "אבן גבירול 71", addressLocality: "תל אביב-יפו", addressCountry: "IL" } },
-        { "@type": "Place", name: "טופ תיק ויצמן סיטי", address: { "@type": "PostalAddress", streetAddress: "ויצמן 14", addressLocality: "תל אביב-יפו", addressCountry: "IL" } },
-      ],
+      address: branchLocations.map(({ address }) => address),
+      location: branchLocations,
     },
   };
 
