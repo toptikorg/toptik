@@ -268,7 +268,11 @@ const bricsTaorminaCabinDetailsContent: ReactNode = <>
 </>;
 
 const samsoniteCLite75vs86Content: ReactNode = <>
-  <p>שני דגמי C-Lite המופיעים בגלריה מדגימים את המעבר ממזוודה גדולה ל-XXL: 75 ס״מ בשחור ו-86 ס״מ בלבנדר. ההשוואה כאן היא של נתוני היצרן והמבנה, לא המלצה על גודל שמתאים לכל נסיעה.</p>
+  <p><strong>אם 94 ליטר מספיקים, בחרו ב־C-Lite 75.</strong> היא תופסת פחות מקום בתא המטען ובבית. דגם 86 ס״מ נותן 144 ליטר, תוספת של 50 ליטר, אם אתם אורזים לשניים במזוודה אחת או צריכים מקום לפריטים גדולים. לפני שמחליטים, בדקו את המידות המותרות בכרטיס: סכום המידות החיצוניות הוא 157 ס״מ בדגם 75 ו־180 ס״מ בדגם 86. אם הכרטיס מגביל ל־158 ס״מ בסך הכול, רק דגם 75 עומד במגבלת המידות הזאת; מגבלת המשקל נבדקת בנפרד.</p>
+  <ul>
+    <li><a href="https://www.toptik.co.il/products/samsonite-c-lite-75-black-s209004?variant=50148812325114">C-Lite 75 ס״מ בשחור, מחיר וזמינות בחנות</a></li>
+    <li><a href="https://www.toptik.co.il/products/samsonite-c-lite-86-lavender-s281006?variant=50148814749946">C-Lite 86 ס״מ בלבנדר, מחיר וזמינות בחנות</a></li>
+  </ul>
   <h2>ההבדל במידות ובנפח</h2>
   <div className="journal-table-scroll" role="region" aria-label="השוואת Samsonite C-Lite 75 ו-86 ס״מ" tabIndex={0}>
     <table className="journal-table"><thead><tr><th scope="col">נתון יצרן</th><th scope="col">C-Lite 75 · שחור</th><th scope="col">C-Lite 86 · לבנדר</th></tr></thead><tbody>
@@ -490,11 +494,11 @@ export const galleryArticles: readonly GalleryArticle[] = [
   {
     slug: "samsonite-c-lite-75-vs-86",
     category: "השוואת מידות וארגון",
-    title: "מזוודות סמסונייט C-Lite בגודל 75 או 86 ס״מ, כמה נפח נוסף מקבלים?",
-    description: "דגם 75 ס״מ מציע 94 ליטר ודגם 86 ס״מ מציע 144 ליטר. השוו את המידות החיצוניות ואת החלוקה הפנימית בשתי מזוודות סמסונייט C-Lite.",
-    standfirst: "C-Lite 75 שחורה מול C-Lite 86 בלבנדר: נתוני היצרן זה לצד זה, יחד עם תמונות של שני הדגמים המדויקים.",
+    title: "סמסונייט C-Lite ‏75 או 86 ס״מ: איזו מזוודה לבחור?",
+    description: "94 ליטר או 144 ליטר? השוו את שתי מזוודות סמסונייט C-Lite לפי המידות החיצוניות והנפח, בדקו חריגה ממגבלת 158 ס״מ וראו את הדגמים בחנות.",
+    standfirst: "דגם 75 ס״מ תופס פחות מקום. דגם 86 ס״מ מוסיף 50 ליטר, אבל כדאי לבדוק אם המידות שלו מותרות בכרטיס הטיסה.",
     publishedAt: "2026-09-30",
-    updatedAt: "2026-10-22",
+    updatedAt: "2026-12-18",
     readingMinutes: 3,
     byline: "מערכת מגזין TopTik",
     sourceUrls: [
