@@ -107,7 +107,12 @@ const carryOnSizesContent: ReactNode = <>
 </>;
 
 const intuoContent: ReactNode = <>
-  <p>ב-Samsonite Intuo בגודל 55 ס״מ קיימות בגלריה שתי גרסאות שנראות דומות במבט ראשון: Intuo הרגילה ו-Intuo Easy Access. ההבדל המעשי הבולט במפרט הוא העומק: גרסת Easy Access עמוקה יותר גם כשהיא סגורה וגם כשההרחבה פתוחה.</p>
+  <p><strong>אם מגבלת העומק בכרטיס שלכם היא 20 ס״מ, בחרו ב־Intuo 55 הרגילה והשאירו את ההרחבה סגורה.</strong> העומק שלה הוא 20 ס״מ כשהיא סגורה ו־23 ס״מ בהרחבה. בדקו גם את הגובה, הרוחב והמשקל המותרים לפני הטיסה.</p>
+  <p><strong>אם חשוב לכם לשלוף את המחשב בלי לפתוח את תא הבגדים, בדקו את Easy Access.</strong> יש לה תא קדמי למחשב נייד עד 15.6 אינץ׳. עומק הדגם הוא 23 ס״מ כשהוא סגור ו־26 ס״מ בהרחבה, ולכן הוא לא עומד במגבלת עומק של 20 ס״מ גם כשההרחבה סגורה.</p>
+  <ul>
+    <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 רגילה בשחור, מק״ט KL909001</a></li>
+    <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-easy-access-black-kl909005">Intuo 55 Easy Access בשחור, מק״ט KL909005</a></li>
+  </ul>
   <h2>הבדלים במידות ובנפח</h2>
   <div className="journal-table-scroll" role="region" aria-label="השוואת Intuo 55 ו-Easy Access" tabIndex={0}>
     <table className="journal-table"><thead><tr><th scope="col">נתון יצרן</th><th scope="col">Intuo 55</th><th scope="col">Intuo 55 Easy Access</th></tr></thead><tbody>
@@ -317,15 +322,15 @@ export const galleryArticles: readonly GalleryArticle[] = [
     slug: "samsonite-intuo-55-vs-easy-access",
     category: "השוואת גרסאות",
     title: "טרולי סמסונייט Intuo בגודל 55 ס״מ, מה שונה בגרסת Easy Access?",
-    description: "מה ההבדל בעומק ובנפח בין הגרסה הרגילה לגרסת Easy Access של טרולי Samsonite Intuo? השוו מידות לפני ואחרי הרחבה ותמונות של שתי הגרסאות.",
+    description: "Intuo 55 רגילה בעומק 20 ס״מ, או Easy Access עם תא קדמי למחשב בעומק 23 ס״מ? השוו עומק סגור ומורחב, נפח ומק״טים לפני הקנייה.",
     standfirst: "שני הדגמים בגודל 55 ס״מ. מה משתנה בעומק ובנפח כשבוחרים בגרסה עם התא הקדמי?",
     publishedAt: "2026-09-30",
-    updatedAt: "2026-10-22",
+    updatedAt: "2026-12-18",
     readingMinutes: 3,
     byline: "מערכת מגזין TopTik",
     sourceUrls: [
-      "https://www.samsonite.fi/intuo-spinner-expandable-55cm--black/146913-1041.html",
-      "https://www.samsonite.fi/intuo-spinner-55-20-exp-easy-access-55cm--black/150720-1041.html",
+      "https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001",
+      "https://www.toptik.co.il/products/samsonite-intuo-55-easy-access-black-kl909005",
     ],
     content: intuoContent,
   },
