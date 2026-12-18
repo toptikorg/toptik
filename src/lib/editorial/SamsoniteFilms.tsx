@@ -9,11 +9,11 @@ const films = [
     "gallery": "חפשו בתמונות את הרוכסן שמקיף את התא הקדמי. בדקו לאיזה צד התא נפתח והיכן תניחו את המטען כדי שלא יפריע לשליפת המחשב.",
     "products": [
       {
-        "title": "Intuo בצבע ליים",
+        "title": "Intuo 55 Easy Access בצבע ליים",
         "href": "https://www.toptik.co.il/products/samsonite-intuo-55-easy-access-lime-kl974005"
       },
       {
-        "title": "Upscape בירוק",
+        "title": "Upscape 55 Easy Access בירוק",
         "href": "https://www.toptik.co.il/products/samsonite-upscape-55-easy-access-climbing-ivy-kj114007"
       }
     ],
@@ -47,7 +47,8 @@ export function SamsoniteFilms({ slug }: { slug?: string }) {
         <source src={`/videos/${item.file}.mp4`} type="video/mp4" />
         <track default kind="captions" srcLang="he" label="עברית" src={`/videos/${item.file}.he.vtt`} />
       </video>
-      <ul>{item.products.map(product => <li key={product.href}><a style={{ textDecoration: "underline" }} href={product.href}>{product.title} בחנות</a></li>)}</ul>
+      <ul>{item.products.map(product => <li key={product.href}><a style={{ textDecoration: "underline" }} href={product.href}>{product.title} בחנות</a>{item.file === "01-intuo-vs-upscape" && <span>, עומק 23 ס״מ סגור ו־26 ס״מ בהרחבה</span>}</li>)}</ul>
+      {item.file === "01-intuo-vs-upscape" && <p>מגבלת עומק של 20 ס״מ? <Link href="/journal/samsonite-carry-on-55-sku-dimensions" style={{ textDecoration: "underline" }}>השוו את דגמי ה־20 ס״מ</Link>.</p>}
       <p><a style={{ textDecoration: "underline" }} href={item.guide}>למדריך הקנייה בחנות</a> · <Link style={{ textDecoration: "underline" }} href={slug ? "/carousel#" + item.file : "/journal/" + item.slug}>{slug ? "לתצוגת הדגמים בגלריה" : "להשוואת הדגמים במגזין"}</Link></p>
     </section>)}
   </div>;
