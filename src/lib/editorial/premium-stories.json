@@ -135,12 +135,16 @@
     "alt": "תמונת אווירה שנוצרה בבינה מלאכותית: איך בודקים אם חבילת ההטבות במלון משתלמת?",
     "products": [
       {
+        "title": "מזוודה Bric’s Bellagio בגודל 70.5 ס״מ, קרם",
+        "url": "https://www.toptik.co.il/products/bbg38303014"
+      },
+      {
         "title": "מזוודה Bric's Taormina 75 ס\"מ מתרחבת – שחור",
         "url": "https://www.toptik.co.il/products/bah08453-001"
       },
       {
-        "title": "תיק מנשא Mandarina Duck Eco Coated OST02 בצבע שחור",
-        "url": "https://www.toptik.co.il/products/p10ost02651"
+        "title": "תיק גב מעור Bric’s Volterra בצבע Tobacco",
+        "url": "https://www.toptik.co.il/products/boo05956003"
       }
     ],
     "related": {
@@ -149,7 +153,8 @@
     },
     "sourceUrls": [
       "https://rewards.americanexpress.co.il/benefitsforall/travel-vacations/fine-hotels-and-resorts-program-2161/"
-    ]
+    ],
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "travel-concierge-how-to",
@@ -234,12 +239,16 @@
     "alt": "תמונת אווירה שנוצרה בבינה מלאכותית: האם תספיקו לעצור בטרקלין בזמן הקונקשן?",
     "products": [
       {
-        "title": "תיק גב למחשב 17.3 אינץ׳ American Tourister At Work NXT – שחור",
-        "url": "https://www.toptik.co.il/products/american-tourister-at-work-nxt-17-3-black-mk609005"
-      },
-      {
         "title": "תיק פיילוט Bric's X-Collection – שחור",
         "url": "https://www.toptik.co.il/products/bxl38124101"
+      },
+      {
+        "title": "תיק עסקים מאלומיניום RIMOWA בצבע כסוף",
+        "url": "https://www.toptik.co.il/products/rimowa-aluminum-business-case-silver"
+      },
+      {
+        "title": "תיק גב מעור Bric’s Volterra בצבע Tobacco",
+        "url": "https://www.toptik.co.il/products/boo05956003"
       }
     ],
     "related": {
@@ -248,7 +257,8 @@
     },
     "sourceUrls": [
       "https://www.prioritypass.com/en-GB/conditions-of-use"
-    ]
+    ],
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "italian-travel-style",
@@ -331,12 +341,16 @@
     "alt": "תמונת אווירה שנוצרה בבינה מלאכותית: איך מחלקים את הציוד ומתכננים את יום ההגעה בחופשה עם ילדים?",
     "products": [
       {
-        "title": "מזוודה גדולה American Tourister Deep Dive – שחור/אפור",
-        "url": "https://www.toptik.co.il/products/american-tourister-deep-dive-black-grey-1062-77black-gre"
+        "title": "מזוודה Bric's Taormina 75 ס\"מ מתרחבת – שחור",
+        "url": "https://www.toptik.co.il/products/bah08453-001"
       },
       {
-        "title": "תיק מנשא Mandarina Duck Eco Coated OST02 בצבע שחור",
-        "url": "https://www.toptik.co.il/products/p10ost02651"
+        "title": "מזוודה Bric’s Bellagio בגודל 70.5 ס״מ, קרם",
+        "url": "https://www.toptik.co.il/products/bbg38303014"
+      },
+      {
+        "title": "תיק גב מעור Bric’s Volterra בצבע Tobacco",
+        "url": "https://www.toptik.co.il/products/boo05956003"
       }
     ],
     "related": {
@@ -345,7 +359,8 @@
     },
     "sourceUrls": [
       "https://memberhelp.prioritypass.com/en-GB/support/our-lounges/can-i-take-guests-into-the-lounge"
-    ]
+    ],
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "premium-city-weekend",
@@ -382,18 +397,23 @@
     "alt": "תמונת אווירה שנוצרה בבינה מלאכותית: איך מתכננים סוף שבוע בעיר בלי למלא כל שעה מראש?",
     "products": [
       {
-        "title": "טרולי Mandarina Duck Eco Coated OSV01 בצבע ירוק כהה",
-        "url": "https://www.toptik.co.il/products/p10osv0116q"
+        "title": "טרולי Bric’s Bellagio בגודל 55 ס״מ, קרם",
+        "url": "https://www.toptik.co.il/products/bbg38301014"
       },
       {
-        "title": "טרולי עלייה למטוס Bric's Taormina 55 ס\"מ מתרחב – שחור",
-        "url": "https://www.toptik.co.il/products/bah08451-001"
+        "title": "טרולי Porsche Design Roadster 55 ס״מ – שחור מבריק",
+        "url": "https://www.toptik.co.il/products/ori05500-909"
+      },
+      {
+        "title": "תיק גב מעור Bric’s Volterra בצבע Tobacco",
+        "url": "https://www.toptik.co.il/products/boo05956003"
       }
     ],
     "related": {
       "title": "טרולי לנסיעת פרימיום: נוחות מתחילה באריזה",
       "url": "https://www.toptik.co.il/blogs/מדריכים/premium-carry-on-packing"
     },
-    "sourceUrls": []
+    "sourceUrls": [],
+    "updatedAt": "2026-12-19"
   }
 ]
