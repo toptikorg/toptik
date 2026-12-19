@@ -175,8 +175,7 @@ export function CatalogCard({
         <div className="catalog-card-main">
           <div className="catalog-card-title">{label}</div>
           {description && <>
-            <div className="catalog-card-description catalog-card-description--desktop">{description}</div>
-            <div className="catalog-card-mobile-description">
+            <div className="catalog-card-short-description">
               <p className="catalog-card-description">{productCardSummary(description)}</p>
               <details className="catalog-card-full-description">
                 <summary>לתיאור המלא</summary>
