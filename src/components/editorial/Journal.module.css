@@ -165,6 +165,8 @@
 .heroFigure img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .heroFigure figcaption { margin-top: 10px; color: #b9af9f; font-size: 12px; line-height: 1.7; }
 .articleBody a { color: #e5c895; text-underline-offset: 4px; }
+/* Product cards keep their own dark label; the article link colour made it gold on gold. */
+.articleBody :global(a.catalog-card-buy-btn) { color: #43320f; }
 .articleBody a:focus-visible, .archiveCard a:focus-visible { outline: 2px solid #f7d9a4; outline-offset: 4px; }
 .magazineHomeLink { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; }
 .magazineHomeLink:hover { text-decoration: underline; text-underline-offset: 4px; }
