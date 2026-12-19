@@ -6,6 +6,7 @@ export type FieldSection = { heading: string; text?: readonly string[]; list?: r
 export type FieldGuide = {
   title: string; description: string; intro: string; short: string;
   sections: readonly FieldSection[]; skus: readonly string[]; guide: string; more: string;
+  collection?: { href: string; label: string };
 };
 export type FieldTopic = { key: string; film?: string; filmTitle?: string; gallery: FieldGuide; journal: FieldGuide };
 

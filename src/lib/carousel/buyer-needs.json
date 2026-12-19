@@ -1,7 +1,8 @@
 [
   {
     "title": "תיק צד לטלפון וארנק",
-    "guide": "/journal/shoulder-crossbody-or-backpack",
+    "guide": "/journal/crescent-phone-fit",
+    "guideTitle": "תיק צד קטן לטלפון: איזה גודל צריך באמת?",
     "products": [
       {
         "sku": "P10QMTV1651",
@@ -19,41 +20,47 @@
         "variantId": "67616513261818"
       },
       {
-        "sku": "P10QMT58651",
-        "handle": "p10qmt58651",
-        "variantId": "67621581717754"
+        "sku": "P10SJT04651",
+        "handle": "mandarina-duck-sjt04-black",
+        "variantId": "68490964599034"
       }
     ]
   },
   {
     "title": "תיק שנכנס בו דף A4",
-    "guide": "/journal/pack-work",
+    "guide": "/journal/view-hand",
+    "guideTitle": "תיק צד גדול לנשים: מה נכנס ומתי הוא כבד מדי?",
     "products": [
       {
         "sku": "P10FZT7208Q",
         "handle": "p10fzt7208q",
-        "variantId": "67636210499834"
+        "variantId": "67636210499834",
+        "dimensionsCm": "30×33×10"
       },
       {
         "sku": "P10QMT17A46",
         "handle": "p10qmt17a46",
-        "variantId": "67621581455610"
+        "variantId": "67621581455610",
+        "dimensionsCm": "27×36×10"
       },
       {
-        "sku": "P10TKTZ427D",
-        "handle": "תיק-גב-מעור-mandarina-duck-md20-leather-tktz4-בצבע-חום-indian-tan",
-        "variantId": "68132658315514"
+        "sku": "P10UKT01A28",
+        "handle": "p10ukt01a28",
+        "variantId": "67616643121402",
+        "dimensionsCm": "28×38×16"
       },
       {
         "sku": "KT009004",
         "handle": "samsonite-guardit-classy-2-0-15-6-black-kt009004",
-        "variantId": "50149301584122"
+        "variantId": "50149301584122",
+        "dimensionsCm": "44×30×20"
       }
     ]
   },
   {
     "title": "תיק גב למחשב",
     "guide": "/journal/samsonite-laptop-backpacks-pro-dlx-6-vs-biz2go-vs-guardit",
+    "guideTitle": "תיק גב למחשב Samsonite: השוואת 14.1, 15.6 ו־17.3 אינץ׳",
     "products": [
       {
         "sku": "KI109005",
@@ -80,6 +87,7 @@
   {
     "title": "טרולי בעומק 20 ס״מ",
     "guide": "/journal/samsonite-carry-on-55-sku-dimensions",
+    "guideTitle": "טרולי 55×40×20 ס״מ: אילו דגמי סמסונייט מתאימים למידה?",
     "products": [
       {
         "sku": "KL909001",
@@ -105,7 +113,8 @@
   },
   {
     "title": "מזוודה גדולה",
-    "guide": "/journal/samsonite-c-lite-curv-vs-intuo-large-suitcases",
+    "guide": "/journal/two-travelers-one-case",
+    "guideTitle": "מזוודה גדולה לזוג: 75, 81 או 86 ס״מ?",
     "products": [
       {
         "sku": "BAH08454.001",
@@ -131,7 +140,8 @@
   },
   {
     "title": "תיק רחצה ואיפור",
-    "guide": "/journal/mandarina-duck-pouches-toiletry-compared",
+    "guide": "/journal/view-organizer",
+    "guideTitle": "תיק רחצה לטיול: איזה גודל וסוג מתאימים לכם?",
     "products": [
       {
         "sku": "P10OUN01-A89-TU",

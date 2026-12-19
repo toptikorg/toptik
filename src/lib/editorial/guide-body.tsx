@@ -25,6 +25,7 @@ export function GuideBody({ guide, media, children }: { guide: FieldGuide; media
       {index === 0 && media}
     </Fragment>)}
     <p>פרטי המוצרים נלקחו מדפי החנות ב־19 בדצמבר 2026. בדקו את המפרט של הצבע שבחרתם לפני ההזמנה.</p>
+    {guide.collection && <p><a href={guide.collection.href}>{guide.collection.label}</a></p>}
     {children}
     <p><a href={storeGuideUrl(guide.guide)}>{guide.more}, במדריך החנות</a></p>
   </div>;

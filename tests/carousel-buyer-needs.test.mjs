@@ -65,3 +65,37 @@ test("inactive, unlinked, unpublished, or remapped catalog rows cannot appear", 
   for (const { catalogNumber } of items.slice(0, 4)) assert.ok(!markup.includes(`data-need-product="${catalogNumber}"`));
   assert.equal(renderToStaticMarkup(CarouselBuyerNeeds({ payload: null })), "");
 });
+
+test("the guide labels are the article titles and link to the requested guides", () => {
+  const markup = renderToStaticMarkup(CarouselBuyerNeeds({ payload }));
+  const guides = [
+    ["/journal/crescent-phone-fit", "תיק צד קטן לטלפון: איזה גודל צריך באמת?"],
+    ["/journal/view-hand", "תיק צד גדול לנשים: מה נכנס ומתי הוא כבד מדי?"],
+    ["/journal/samsonite-laptop-backpacks-pro-dlx-6-vs-biz2go-vs-guardit", "תיק גב למחשב Samsonite: השוואת 14.1, 15.6 ו־17.3 אינץ׳"],
+    ["/journal/samsonite-carry-on-55-sku-dimensions", "טרולי 55×40×20 ס״מ: אילו דגמי סמסונייט מתאימים למידה?"],
+    ["/journal/two-travelers-one-case", "מזוודה גדולה לזוג: 75, 81 או 86 ס״מ?"],
+    ["/journal/view-organizer", "תיק רחצה לטיול: איזה גודל וסוג מתאימים לכם?"],
+  ];
+  for (const [href, title] of guides) {
+    const linkText = [...markup.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+      .find(([, url]) => url === href)?.[2];
+    assert.equal(linkText, escapeMarkup(title), href);
+  }
+});
+
+test("only the four A4 products show both verified bag and paper dimensions", () => {
+  const markup = renderToStaticMarkup(CarouselBuyerNeeds({ payload }));
+  const expected = {
+    P10FZT7208Q: "30×33×10", P10QMT17A46: "27×36×10",
+    P10UKT01A28: "28×38×16", KT009004: "44×30×20",
+  };
+  const comparisons = [...markup.matchAll(/<li[^>]+data-need-product="([^"]+)"[^>]*>(.*?)<\/li>/g)]
+    .filter(([, , row]) => row.includes("data-a4-comparison"));
+  assert.equal(comparisons.length, 4);
+  assert.deepEqual(Object.fromEntries(comparisons.map(([, sku, row]) => [
+    sku, row.match(/מידות חיצוניות: <bdi dir="ltr">([^<]+)<\/bdi>/)?.[1],
+  ])), expected);
+  for (const [, , row] of comparisons) assert.match(row, /דף A4: <bdi dir="ltr">21×29\.7<\/bdi> ס״מ/);
+  assert.match(markup, /data-need-product="P10SJT04651"/);
+  assert.doesNotMatch(markup, /data-need-product="(?:P10QMT58651|P10TKTZ427D)"/);
+});
