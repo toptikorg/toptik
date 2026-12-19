@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { journalChoices } from "@/lib/editorial/journal-choices";
+import { journalShareImage } from "@/lib/editorial/journal-share";
 import { UmbrellaGuideLink } from "@/components/editorial/UmbrellaGuideLink";
 import Link from "next/link";
 import { SamsoniteFilms } from "@/lib/editorial/SamsoniteFilms";
@@ -29,6 +31,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = getGalleryArticle(slug);
   if (!article) return { title: "המאמר לא נמצא" };
   const hero = await resolveArticleHero(article.hero);
+  const shareImage = hero
+    ? { url: absoluteUrl(hero.src), width: hero.width, height: hero.height, alt: hero.alt }
+    : journalShareImage;
 
   return {
     title: article.title,
@@ -43,8 +48,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: absoluteUrl(`/journal/${article.slug}`),
       publishedTime: `${article.publishedAt}T00:00:00+03:00`,
       modifiedTime: `${article.updatedAt}T00:00:00+03:00`,
-      ...(hero ? { images: [{ url: absoluteUrl(hero.src), width: hero.width, height: hero.height, alt: hero.alt }] } : {}),
+      images: [shareImage],
     },
+    twitter: { card: "summary_large_image", title: article.title, description: article.description, images: [shareImage.url] },
   };
 }
 
@@ -89,6 +95,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
   const storeGuides = getStoreGuides(article.slug);
   const storeCategories = getStoreCategoryLinks(article);
   const related = getRelatedGalleryArticles(article.slug);
+  const choices = journalChoices[article.slug];
 
   return (
     <main className={styles.article} dir="rtl" data-mobile-store-page="article">
@@ -119,6 +126,19 @@ export default async function JournalArticlePage({ params }: PageProps) {
           </Link> : <Image src={article.hero.src} alt={article.hero.alt} width={article.hero.width} height={article.hero.height} sizes="(max-width: 780px) 94vw, 740px" quality={75} loading="eager" fetchPriority="high" unoptimized />}
           <figcaption>{article.hero.caption}</figcaption>
         </figure>}
+        {choices && choices.length > 0 && (
+          <section className={styles.storeGuides} aria-labelledby="journal-choices-heading" data-journal-choices="">
+            <h2 id="journal-choices-heading">מוצרים שכדאי להשוות לפני שקונים</h2>
+            <ul>
+              {choices.map(([handle, name, compare]) => (
+                <li key={handle}>
+                  <a href={`${STORE_ORIGIN}/products/${handle}`} data-mobile-store-link="" data-product-name={name}>{name}</a>
+                  <p>{compare}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className={styles.articleBody}>{article.content}</div>
         <UmbrellaGuideLink slug={article.slug} />
         <SamsoniteFilms slug={article.slug} />
