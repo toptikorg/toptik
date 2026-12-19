@@ -12,7 +12,7 @@ export function ReaderGuideIndex({ section }: { section: "journal" | "gallery" }
     style={{textAlign:"right", padding:"24px max(5%, 18px)", lineHeight:1.8, ...(gallery ? {background:"#f5f2ed",color:"#252220"} : {})}}>
     <h2 id="reader-title" style={{fontSize:"1.45rem",fontWeight:700}}>{gallery ? "מבט מקרוב על הדגמים" : "מדריכים חדשים לדרך"}</h2>
     <ul style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 285px),1fr))",columnGap:24,marginBlock:16}}>
-      {topics.map(t => <li key={t.key}><Link prefetch={false} style={{display:"block",paddingBlock:10,textDecoration:"underline",textUnderlineOffset:4}} href={"/journal/"+(gallery ? "view-" : "pack-")+t.key}>{(gallery ? t.gallery : t.journal)[0]}</Link></li>)}
+      {topics.map(t => <li key={t.key}><Link prefetch={false} style={{display:"block",paddingBlock:10,textDecoration:"underline",textUnderlineOffset:4}} href={"/journal/"+(gallery ? "view-" : "pack-")+t.key}>{(gallery ? t.gallery : t.journal).title}</Link></li>)}
       {data.stories.filter(s => s.section === section).map(s =>
         <li key={s.slug}><Link prefetch={false} style={{display:"block",paddingBlock:10,textDecoration:"underline",textUnderlineOffset:4}} href={"/journal/"+s.slug}>{s.title}</Link></li>)}
     </ul>
