@@ -13,7 +13,7 @@ export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story
   description: story.description,
   standfirst: story.description,
   publishedAt: "2026-12-06",
-  updatedAt: "2026-12-12",
+  updatedAt: "2026-12-19",
   readingMinutes: 3,
   byline: "מערכת מגזין טופ תיק",
   sourceUrls: story.sourceUrls,
