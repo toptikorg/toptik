@@ -1,5 +1,6 @@
 import { ReaderGuideIndex } from "@/lib/editorial/reader-guides";
 import type { Metadata } from "next";
+import { journalShareImage } from "@/lib/editorial/journal-share";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "@/components/editorial/Journal.module.css";
@@ -46,7 +47,9 @@ export const metadata: Metadata = {
     title: JOURNAL_TITLE,
     description: JOURNAL_DESCRIPTION,
     url: absoluteUrl("/journal"),
+    images: [journalShareImage],
   },
+  twitter: { card: "summary_large_image", title: JOURNAL_TITLE, description: JOURNAL_DESCRIPTION, images: [journalShareImage.url] },
 };
 
 function archiveStructuredData() {
