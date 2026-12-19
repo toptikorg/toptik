@@ -1004,6 +1004,13 @@ body:has(.carousel-page) {
   overflow-wrap: anywhere;
 }
 
+/* Show the short intro first on every screen; the full copy stays one click away. */
+.catalog-card-short-description p { margin:0; }
+.catalog-card-full-description { margin-top:6px; }
+.catalog-card-full-description summary { min-height:44px; display:list-item; align-content:center; cursor:pointer; color:#2f3b49; text-decoration:underline; text-underline-offset:3px; font-size:14px; }
+.catalog-card-full-description summary:focus-visible { outline:3px solid #2465a8; outline-offset:2px; }
+.catalog-card-full-description[open] summary { margin-bottom:8px; }
+
 .catalog-card-cta {
   position: absolute;
   top: 14px;
@@ -3785,10 +3792,3 @@ html.a11y-big-cursor * {
   }
   .catalog-card-tech-btn { white-space: normal; }
 }
-
-/* Show the short intro first on every screen; the full copy stays one click away. */
-.catalog-card-short-description p { margin:0; }
-.catalog-card-full-description { margin-top:6px; }
-.catalog-card-full-description summary { min-height:44px; display:list-item; align-content:center; cursor:pointer; color:#2f3b49; text-decoration:underline; text-underline-offset:3px; font-size:14px; }
-.catalog-card-full-description summary:focus-visible { outline:3px solid #2465a8; outline-offset:2px; }
-.catalog-card-full-description[open] summary { margin-bottom:8px; }
