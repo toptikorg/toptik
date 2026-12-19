@@ -52,6 +52,7 @@ export const readerNeeds: Readonly<Record<string, FieldGuide>> = {
       { heading: "איך מחלקים מזוודה אחת לשניים?", list: ["כל אחד מקבל צד אחד.", "נעליים של שניכם בתחתית, ליד הגלגלים.", "תיק רחצה אחד משותף.", "החלפת בגדים של כל אחד בתיק היד, למקרה שהמזוודה מתעכבת."] },
     ],
     skus: ["KL909003", "S209004", "KO709007"], guide: "luggage-capacity-liters", more: "מה אומר הנפח בליטרים",
+    collection: { href: "https://www.toptik.co.il/collections/מזוודות-גדולות", label: "לכל המזוודות הגדולות והענקיות בחנות" },
   },
   "umbrella-bag-fit": {
     title: "מטרייה קטנה לתיק: איזו מידה תיכנס לתיק שלכם?",
