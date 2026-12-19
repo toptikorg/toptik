@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const article = getGalleryArticle(slug);
   if (!article) return { title: "המאמר לא נמצא" };
+  const title = article.title;
   const hero = await resolveArticleHero(article.hero);
   const shareImage = hero
     ? { url: absoluteUrl(hero.src), width: hero.width, height: hero.height, alt: hero.alt }
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       modifiedTime: `${article.updatedAt}T00:00:00+03:00`,
       images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title: article.title, description: article.description, images: [shareImage.url] },
+    twitter: { card: "summary_large_image", title, description: article.description, images: [shareImage.url] },
   };
 }
 
