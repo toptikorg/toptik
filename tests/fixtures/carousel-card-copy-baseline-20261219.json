@@ -1,0 +1,4612 @@
+{
+  "measuredOn": "2026-12-19",
+  "source": "https://landing.toptik.co.il/api/carousel",
+  "active": 468,
+  "definitions": {
+    "short": "includes four missing descriptions",
+    "generic": "includes all grammatical forms containing איכות מוכרת",
+    "duplicate": "normalized matching opening, including four blank openings"
+  },
+  "counts": {
+    "repeat": 179,
+    "short": 202,
+    "generic": 57,
+    "duplicate": 71,
+    "empty": 4
+  },
+  "exactGenericPhrase": 32,
+  "items": [
+    {
+      "sku": "P10JNV05465",
+      "title": "טרולי/תרמיל Mandarina Duck Smile & Go בצבע פלדה",
+      "model": "JNV05",
+      "issues": [],
+      "handle": "טרולי-תרמיל-פלדה-smile-go-trolley-m",
+      "variant": "42624928415994"
+    },
+    {
+      "sku": "P10GXV24A32",
+      "title": "טרולי עלייה למטוס מנדרינה דאק Logoduck+ Glitter בצבע טורקיז נצנצים",
+      "model": "GXV24",
+      "issues": [],
+      "handle": "p10gxv24a32",
+      "variant": "50083959898362"
+    },
+    {
+      "sku": "P10JNV0508Q",
+      "title": "טרולי/תרמיל Mandarina Duck Smile & Go בצבע כחול",
+      "model": "JNV05",
+      "issues": [],
+      "handle": "smile-go-trolley-m-i-טרולי",
+      "variant": "42466128494842"
+    },
+    {
+      "sku": "BXL38124078",
+      "title": "תיק פיילוט Bric's X-Collection בצבע זית",
+      "model": "BXL38124",
+      "issues": [],
+      "handle": "bxl38124078",
+      "variant": "50083959243002"
+    },
+    {
+      "sku": "BAH08453.001",
+      "title": "מזוודה Bric's Taormina 75 ס\"מ מתרחבת בצבע שחור",
+      "model": "BAH08453",
+      "issues": [],
+      "handle": "bah08453-001",
+      "variant": "50083958980858"
+    },
+    {
+      "sku": "BAH08453.006",
+      "title": "מזוודה Bric's Taormina 75 ס\"מ מתרחבת בצבע כחול",
+      "model": "BAH08453",
+      "issues": [],
+      "handle": "bah08453-006",
+      "variant": "50083959046394"
+    },
+    {
+      "sku": "BAH08451.001",
+      "title": "טרולי עלייה למטוס Bric's Taormina 55 ס\"מ מתרחב בצבע שחור",
+      "model": "BAH08451",
+      "issues": [],
+      "handle": "bah08451-001",
+      "variant": "50083958882554"
+    },
+    {
+      "sku": "BAH08454.001",
+      "title": "מזוודה גדולה Bric's Taormina 82 ס\"מ מתרחבת בצבע שחור",
+      "model": "BAH08454",
+      "issues": [],
+      "handle": "bah08454-001",
+      "variant": "50083959177466"
+    },
+    {
+      "sku": "BAH08453.078",
+      "title": "מזוודה Bric's Taormina 75 ס\"מ מתרחבת בצבע זית",
+      "model": "BAH08453",
+      "issues": [],
+      "handle": "bah08453-078",
+      "variant": "50083959111930"
+    },
+    {
+      "sku": "BXL58117.101",
+      "title": "טרולי עלייה למטוס Bric's X-Collection 55 ס\"מ בצבע שחור",
+      "model": "BXL58117",
+      "issues": [],
+      "handle": "bxl58117-101",
+      "variant": "50083959406842"
+    },
+    {
+      "sku": "BXL38124101",
+      "title": "תיק פיילוט Bric's X-Collection בצבע שחור",
+      "model": "BXL38124",
+      "issues": [],
+      "handle": "bxl38124101",
+      "variant": "50083959341306"
+    },
+    {
+      "sku": "BXL58145.101",
+      "title": "מזוודה Bric's X-Collection 77 ס\"מ בצבע שחור",
+      "model": "BXL58145",
+      "issues": [],
+      "handle": "bxl58145-101",
+      "variant": "50083959668986"
+    },
+    {
+      "sku": "BXL58145.050",
+      "title": "מזוודה Bric's X-Collection 77 ס\"מ בצבע נייבי",
+      "model": "BXL58145",
+      "issues": [],
+      "handle": "bxl58145-050",
+      "variant": "50083959505146"
+    },
+    {
+      "sku": "BXL58145.078",
+      "title": "מזוודה Bric's X-Collection 77 ס\"מ בצבע זית",
+      "model": "BXL58145",
+      "issues": [],
+      "handle": "bxl58145-078",
+      "variant": "50083959603450"
+    },
+    {
+      "sku": "P10SZV24-05J-TU",
+      "title": "טרולי Mandarina Duck Logoduck+ מתרחב 55 ס״מ בצבע צהוב",
+      "model": "SZV24",
+      "issues": [],
+      "handle": "logoduck-i-טרולי",
+      "variant": "42465754808570"
+    },
+    {
+      "sku": "P10SZV24-A83-TU",
+      "title": "טרולי עלייה למטוס מנדרינה דאק Logoduck+ מתרחב בצבע שוקולד",
+      "model": "SZV24",
+      "issues": [],
+      "handle": "p10szv24-a83-tu",
+      "variant": "50083960389882"
+    },
+    {
+      "sku": "P10UJV24-A92-TU",
+      "title": "טרולי עלייה למטוס מנדרינה דאק Logoduck+ Moire מתרחב בצבע מוארה",
+      "model": "UJV24",
+      "issues": [],
+      "handle": "p10ujv24-a92-tu",
+      "variant": "50083960783098"
+    },
+    {
+      "sku": "P10SZV24-A81-TU",
+      "title": "טרולי עלייה למטוס מנדרינה דאק Logoduck+ מתרחב בצבע מוקה לבן",
+      "model": "SZV24",
+      "issues": [],
+      "handle": "p10szv24-a81-tu",
+      "variant": "50083960291578"
+    },
+    {
+      "sku": "P10OUV24-A89-TU",
+      "title": "טרולי עלייה למטוס מנדרינה דאק Logoduck+ Metal מתרחב בצבע לונר",
+      "model": "OUV24",
+      "issues": [],
+      "handle": "p10ouv24-a89-tu",
+      "variant": "50083959996666"
+    },
+    {
+      "sku": "P10OUN01-A89-TU",
+      "title": "ביוטי קייס מנדרינה דאק Logoduck+ Metal בצבע לונר",
+      "model": "OUN01",
+      "issues": [],
+      "handle": "p10oun01-a89-tu",
+      "variant": "50083959963898"
+    },
+    {
+      "sku": "P10UJN01-A92-TU",
+      "title": "ביוטי קייס מנדרינה דאק Logoduck+ Moire בצבע מוארה",
+      "model": "UJN01",
+      "issues": [],
+      "handle": "p10ujn01-a92-tu",
+      "variant": "50083960717562"
+    },
+    {
+      "sku": "ORI05500.909",
+      "title": "טרולי Porsche Design Roadster 55 ס\"מ בצבע שחור מבריק",
+      "model": "ORI05500",
+      "issues": [],
+      "handle": "ori05500-909",
+      "variant": "50083959832826"
+    },
+    {
+      "sku": "ORI05500.024",
+      "title": "טרולי Porsche Design Roadster 55 ס\"מ בצבע צהוב רייסינג",
+      "model": "ORI05500",
+      "issues": [],
+      "handle": "ori05500-024",
+      "variant": "50083959767290"
+    },
+    {
+      "sku": "P10OSV04-05J-TU",
+      "title": "מזוודה גדולה מתרחבת Mandarina Duck Eco Coated OSV04 בצבע צהוב",
+      "model": "OSV04",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10osv0405j",
+      "variant": "67612818669818"
+    },
+    {
+      "sku": "P10ZJT06-24U-TU",
+      "title": "תיק שופינג מנדרינה דאק Active Lux בגוון Gun Metal",
+      "model": null,
+      "issues": [],
+      "handle": null,
+      "variant": null,
+      "unresolved": "אין קישור קנייה מאומת בכרטיס"
+    },
+    {
+      "sku": "KJ114007",
+      "title": "מזוודת טרולי 55 ס״מ Easy Access Samsonite Upscape בצבע ירוק",
+      "model": "KJ1007",
+      "issues": [],
+      "handle": "samsonite-upscape-55-easy-access-climbing-ivy-kj114007",
+      "variant": "50223213150458"
+    },
+    {
+      "sku": "KJ114001",
+      "title": "מזוודת טרולי 55 ס״מ מתרחבת Samsonite Upscape בצבע ירוק",
+      "model": "KJ1001",
+      "issues": [],
+      "handle": "samsonite-upscape-55-climbing-ivy-kj114001",
+      "variant": "50223212790010"
+    },
+    {
+      "sku": "KJ111001",
+      "title": "מזוודת טרולי 55 ס״מ מתרחבת Samsonite Upscape בצבע כחול",
+      "model": "KJ1001",
+      "issues": [],
+      "handle": "samsonite-upscape-55-nautical-blue-kj111001",
+      "variant": "50223210692858"
+    },
+    {
+      "sku": "KJ109001",
+      "title": "מזוודת טרולי 55 ס״מ מתרחבת Samsonite Upscape בצבע שחור",
+      "model": "KJ1001",
+      "issues": [],
+      "handle": "samsonite-upscape-55-black-kj109001",
+      "variant": "50223209677050"
+    },
+    {
+      "sku": "KJ106007",
+      "title": "מזוודת טרולי 55 ס״מ Easy Access Samsonite Upscape בצבע צהוב",
+      "model": "KJ1007",
+      "issues": [],
+      "handle": "samsonite-upscape-55-easy-access-yellow-kj106007",
+      "variant": "50223208595706"
+    },
+    {
+      "sku": "KL974005",
+      "title": "מזוודת טרולי 55 ס״מ Easy Access Samsonite Intuo בצבע ליים",
+      "model": "KL9005",
+      "issues": [],
+      "handle": "samsonite-intuo-55-easy-access-lime-kl974005",
+      "variant": "50223208005882"
+    },
+    {
+      "sku": "KL974004",
+      "title": "מזוודה 81 ס״מ מתרחבת Samsonite Intuo בצבע ליים",
+      "model": "KL9004",
+      "issues": [],
+      "handle": "samsonite-intuo-81-lime-kl974004",
+      "variant": "50223207547130"
+    },
+    {
+      "sku": "KL974003",
+      "title": "מזוודה 75 ס״מ מתרחבת Samsonite Intuo בצבע ליים",
+      "model": "KL9003",
+      "issues": [],
+      "handle": "samsonite-intuo-75-lime-kl974003",
+      "variant": "50223206400250"
+    },
+    {
+      "sku": "KL974002",
+      "title": "מזוודה 69 ס״מ מתרחבת Samsonite Intuo בצבע ליים",
+      "model": "KL9002",
+      "issues": [],
+      "handle": "samsonite-intuo-69-lime-kl974002",
+      "variant": "50223206072570"
+    },
+    {
+      "sku": "KL974001",
+      "title": "מזוודת טרולי 55 ס״מ מתרחבת Samsonite Intuo בצבע ליים",
+      "model": "KL9001",
+      "issues": [],
+      "handle": "samsonite-intuo-55-lime-kl974001",
+      "variant": "50223205056762"
+    },
+    {
+      "sku": "KT009004",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Guardit Classy 2.0 בצבע שחור",
+      "model": "KT0004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-guardit-classy-2-0-15-6-black-kt009004",
+      "variant": "50149301584122"
+    },
+    {
+      "sku": "KO776007",
+      "title": "מזוודה 78 ס״מ מתרחבת Samsonite Urbify בצבע לבה",
+      "model": "KO7007",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-78-lava-ko776007",
+      "variant": "50148831887610"
+    },
+    {
+      "sku": "KO709007",
+      "title": "מזוודה 78 ס״מ מתרחבת Samsonite Urbify בצבע שחור",
+      "model": "KO7007",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-78-black-ko709007",
+      "variant": "50148831789306"
+    },
+    {
+      "sku": "KO704006",
+      "title": "מזוודה 68 ס״מ מתרחבת Samsonite Urbify בצבע ירוק אורן",
+      "model": "KO7006",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-68-pine-green-ko704006",
+      "variant": "50148831363322"
+    },
+    {
+      "sku": "KO701006",
+      "title": "מזוודה 68 ס״מ מתרחבת Samsonite Urbify בצבע כחול נייבי",
+      "model": "KO7006",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-68-navy-blue-ko701006",
+      "variant": "50148829266170"
+    },
+    {
+      "sku": "KO776006",
+      "title": "מזוודה 68 ס״מ מתרחבת Samsonite Urbify בצבע לבה",
+      "model": "KO7006",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-68-lava-ko776006",
+      "variant": "50148829036794"
+    },
+    {
+      "sku": "KO709006",
+      "title": "מזוודה 68 ס״מ מתרחבת Samsonite Urbify בצבע שחור",
+      "model": "KO7006",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-68-black-ko709006",
+      "variant": "50148827693306"
+    },
+    {
+      "sku": "KO704005",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Urbify בצבע ירוק אורן",
+      "model": "KO7005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-55-pine-green-ko704005",
+      "variant": "50148827332858"
+    },
+    {
+      "sku": "KO701005",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Urbify בצבע כחול נייבי",
+      "model": "KO7005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-55-navy-blue-ko701005",
+      "variant": "50148826611962"
+    },
+    {
+      "sku": "KO776005",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Urbify בצבע לבה",
+      "model": "KO7005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-55-lava-ko776005",
+      "variant": "50148826317050"
+    },
+    {
+      "sku": "KO709005",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Urbify בצבע שחור",
+      "model": "KO7005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-55-black-ko709005",
+      "variant": "50148825989370"
+    },
+    {
+      "sku": "KO709011",
+      "title": "תיק 3 דרכים מתחת למושב Samsonite Urbify בצבע שחור",
+      "model": "KO7011",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-urbify-3-black-ko709011",
+      "variant": "50148825497850"
+    },
+    {
+      "sku": "KJ17176004",
+      "title": "מזוודה 81 ס״מ מתרחבת Samsonite Upscape בצבע לבה",
+      "model": "KJ17176004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-upscape-81-lava-kj17176004",
+      "variant": "50148820910330"
+    },
+    {
+      "sku": "KJ106001",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Upscape בצבע צהוב",
+      "model": "KJ1001",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-upscape-55-yellow-kj106001",
+      "variant": "50148820517114"
+    },
+    {
+      "sku": "KJ344007",
+      "title": "מזוודה 79 ס״מ מתרחבת Samsonite Respark בצבע מרווה בהירה",
+      "model": "KJ3007",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-respark-79-light-sage-kj344007",
+      "variant": "50148820320506"
+    },
+    {
+      "sku": "KL924004",
+      "title": "מזוודה 81 ס״מ מתרחבת Samsonite Intuo בצבע ירוק זית",
+      "model": "KL9004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-81-olive-green-kl924004",
+      "variant": "50148820025594"
+    },
+    {
+      "sku": "KL966004",
+      "title": "מזוודה 81 ס״מ מתרחבת Samsonite Intuo בצבע צהוב הדרים",
+      "model": "KL9004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-81-citrus-kl966004",
+      "variant": "50148819796218"
+    },
+    {
+      "sku": "KL901004",
+      "title": "מזוודה 81 ס״מ מתרחבת Samsonite Intuo בצבע כחול לילה",
+      "model": "KL9004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-81-blue-nights-kl901004",
+      "variant": "50148819665146"
+    },
+    {
+      "sku": "KL909004",
+      "title": "מזוודה 81 ס״מ מתרחבת Samsonite Intuo בצבע שחור",
+      "model": "KL9004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-81-black-kl909004",
+      "variant": "50148819599610"
+    },
+    {
+      "sku": "KL924003",
+      "title": "מזוודה 75 ס״מ מתרחבת Samsonite Intuo בצבע ירוק זית",
+      "model": "KL9003",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-75-olive-green-kl924003",
+      "variant": "50148818583802"
+    },
+    {
+      "sku": "KL966003",
+      "title": "מזוודה 75 ס״מ מתרחבת Samsonite Intuo בצבע צהוב הדרים",
+      "model": "KL9003",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-75-citrus-kl966003",
+      "variant": "50148818551034"
+    },
+    {
+      "sku": "KL901003",
+      "title": "מזוודה 75 ס״מ מתרחבת Samsonite Intuo בצבע כחול לילה",
+      "model": "KL9003",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-75-blue-nights-kl901003",
+      "variant": "50148818419962"
+    },
+    {
+      "sku": "KL909003",
+      "title": "מזוודה 75 ס״מ מתרחבת Samsonite Intuo בצבע שחור",
+      "model": "KL9003",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-75-black-kl909003",
+      "variant": "50148818092282"
+    },
+    {
+      "sku": "KL924002",
+      "title": "מזוודה 69 ס״מ מתרחבת Samsonite Intuo בצבע ירוק זית",
+      "model": "KL9002",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-69-olive-green-kl924002",
+      "variant": "50148817633530"
+    },
+    {
+      "sku": "KL966002",
+      "title": "מזוודה 69 ס״מ מתרחבת Samsonite Intuo בצבע צהוב הדרים",
+      "model": "KL9002",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-69-citrus-kl966002",
+      "variant": "50148817142010"
+    },
+    {
+      "sku": "KL901002",
+      "title": "מזוודה 69 ס״מ מתרחבת Samsonite Intuo בצבע כחול לילה",
+      "model": "KL9002",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-69-blue-nights-kl901002",
+      "variant": "50148816879866"
+    },
+    {
+      "sku": "KL909002",
+      "title": "מזוודה 69 ס״מ מתרחבת Samsonite Intuo בצבע שחור",
+      "model": "KL9002",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-69-black-kl909002",
+      "variant": "50148816486650"
+    },
+    {
+      "sku": "KL924001",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Intuo בצבע ירוק זית",
+      "model": "KL9001",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-olive-green-kl924001",
+      "variant": "50148816388346"
+    },
+    {
+      "sku": "KL924005",
+      "title": "טרולי 55 ס״מ Easy Access Samsonite Intuo בצבע ירוק זית",
+      "model": "KL9005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-easy-access-olive-green-kl924005",
+      "variant": "50148816027898"
+    },
+    {
+      "sku": "KL966005",
+      "title": "טרולי 55 ס״מ Easy Access Samsonite Intuo בצבע צהוב הדרים",
+      "model": "KL9005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-easy-access-citrus-kl966005",
+      "variant": "50148815929594"
+    },
+    {
+      "sku": "KL901005",
+      "title": "טרולי 55 ס״מ Easy Access Samsonite Intuo בצבע כחול לילה",
+      "model": "KL9005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-easy-access-blue-nights-kl901005",
+      "variant": "50148815700218"
+    },
+    {
+      "sku": "KL909005",
+      "title": "טרולי 55 ס״מ Easy Access Samsonite Intuo בצבע שחור",
+      "model": "KL9005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-easy-access-black-kl909005",
+      "variant": "50148815536378"
+    },
+    {
+      "sku": "KL966001",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Intuo בצבע צהוב הדרים",
+      "model": "KL9001",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-citrus-kl966001",
+      "variant": "50148815339770"
+    },
+    {
+      "sku": "KL901001",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Intuo בצבע כחול לילה",
+      "model": "KL9001",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-blue-nights-kl901001",
+      "variant": "50148815208698"
+    },
+    {
+      "sku": "KL909001",
+      "title": "טרולי 55 ס״מ מתרחב Samsonite Intuo בצבע שחור",
+      "model": "KL9001",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-intuo-55-black-kl909001",
+      "variant": "50148815044858"
+    },
+    {
+      "sku": "S281006",
+      "title": "מזוודה 86 ס״מ Samsonite C-Lite בצבע לבנדר",
+      "model": "S281006",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-c-lite-86-lavender-s281006",
+      "variant": "50148814749946"
+    },
+    {
+      "sku": "S209004",
+      "title": "מזוודה 75 ס״מ Samsonite C-Lite בצבע שחור",
+      "model": "S209004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-c-lite-75-black-s209004",
+      "variant": "50148812325114"
+    },
+    {
+      "sku": "KI100005",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go בצבע אדום טרקוטה",
+      "model": "KI1005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-biz2go-15-6-terracotta-red-ki100005",
+      "variant": "50148812062970"
+    },
+    {
+      "sku": "KI106005",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go בצבע צהוב",
+      "model": "KI1005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-biz2go-15-6-radiant-yellow-ki106005",
+      "variant": "50148798071034"
+    },
+    {
+      "sku": "KI139005",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go בצבע גרפיט/משמש",
+      "model": "KI1005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-biz2go-15-6-graphite-apricot-ki139005",
+      "variant": "50148797808890"
+    },
+    {
+      "sku": "KI104005",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go בצבע ירוק אדמה",
+      "model": "KI1005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-biz2go-15-6-earth-green-ki104005",
+      "variant": "50148797645050"
+    },
+    {
+      "sku": "KI101004",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go בצבע כחול עמוק",
+      "model": "KI1004",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-biz2go-15-6-deep-blue-ki101004",
+      "variant": "50148797350138"
+    },
+    {
+      "sku": "KI109005",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go בצבע שחור",
+      "model": "KI1005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "samsonite-biz2go-15-6-black-ki109005",
+      "variant": "50148797251834"
+    },
+    {
+      "sku": "P10OSN0105J",
+      "title": "תיק רחצה Mandarina Duck Eco Coated OSN01 בצבע צהוב",
+      "model": "OSN01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10osn0105j",
+      "variant": "67616503202042"
+    },
+    {
+      "sku": "P10OSN0205J",
+      "title": "תיק רחצה Mandarina Duck Eco Coated OSN02 בצבע צהוב",
+      "model": "OSN02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10osn0205j",
+      "variant": "67616503759098"
+    },
+    {
+      "sku": "P10OST02651",
+      "title": "תיק מנשא Mandarina Duck Eco Coated OST02 בצבע שחור",
+      "model": "OST02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ost02651",
+      "variant": "67616503791866"
+    },
+    {
+      "sku": "P10OSV0116Q",
+      "title": "טרולי Mandarina Duck Eco Coated OSV01 בצבע ירוק כהה",
+      "model": "OSV01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10osv0116q",
+      "variant": "67616503824634"
+    },
+    {
+      "sku": "P10OSV0316Q",
+      "title": "מזוודה בינונית מתרחבת Mandarina Duck Eco Coated OSV03 בצבע ירוק כהה",
+      "model": "OSV03",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10osv0316q",
+      "variant": "67616504971514"
+    },
+    {
+      "sku": "P10OSV0416Q",
+      "title": "מזוודה גדולה מתרחבת Mandarina Duck Eco Coated OSV04 בצבע ירוק כהה",
+      "model": "OSV04",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10osv0416q",
+      "variant": "67616505266426"
+    },
+    {
+      "sku": "P10OSV0505J",
+      "title": "מזוודה גדולה במיוחד מתרחבת Mandarina Duck Eco Coated OSV05 בצבע צהוב",
+      "model": "OSV05",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10osv0505j",
+      "variant": "67616505299194"
+    },
+    {
+      "sku": "P10OSV05651",
+      "title": "מזוודה גדולה במיוחד מתרחבת Mandarina Duck Eco Coated OSV05 בצבע שחור",
+      "model": "OSV05",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10osv05651",
+      "variant": "67616505889018"
+    },
+    {
+      "sku": "P10OSV0605J",
+      "title": "תיק גב על גלגלים Mandarina Duck Eco Coated OSV06 בצבע צהוב",
+      "model": "OSV06",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10osv0605j",
+      "variant": "67616507134202"
+    },
+    {
+      "sku": "P10OSV06651",
+      "title": "תיק גב על גלגלים Mandarina Duck Eco Coated OSV06 בצבע שחור",
+      "model": "OSV06",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10osv06651",
+      "variant": "67616507461882"
+    },
+    {
+      "sku": "P10TKTV8001",
+      "title": "תיק צד Mandarina Duck MD20 Leather TKTV8 בצבע שחור",
+      "model": "TKTV8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10tktv8001",
+      "variant": "67616507822330"
+    },
+    {
+      "sku": "P10SZV33466",
+      "title": "מזוודה גדולה מתרחבת Mandarina Duck Logoduck+ SZV33 בצבע כסוף",
+      "model": "SZV33",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10szv33466",
+      "variant": "67616508248314"
+    },
+    {
+      "sku": "P10SZV35466",
+      "title": "מזוודה גדולה במיוחד מתרחבת Mandarina Duck Logoduck+ SZV35 בצבע כסוף",
+      "model": "SZV35",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10szv35466",
+      "variant": "67616508444922"
+    },
+    {
+      "sku": "P10QMMM301V",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM3 בצבע מנטה",
+      "model": "QMMM3",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmmm301v",
+      "variant": "67616509526266"
+    },
+    {
+      "sku": "P10QMMM3B03",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM3 בצבע בורדו",
+      "model": "QMMM3",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10qmmm3b03",
+      "variant": "67616509690106"
+    },
+    {
+      "sku": "P10QMMM3B06",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM3 בצבע ענבר",
+      "model": "QMMM3",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmmm3b06",
+      "variant": "67616510017786"
+    },
+    {
+      "sku": "P10QMMM3B09",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM3 בצבע Cocoon",
+      "model": "QMMM3",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmmm3b09",
+      "variant": "67616510083322"
+    },
+    {
+      "sku": "P10QMMM3B10",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM3 בצבע Cosmic",
+      "model": "QMMM3",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmmm3b10",
+      "variant": "67616510542074"
+    },
+    {
+      "sku": "P10QMMO1B09",
+      "title": "נרתיק Mandarina Duck MD20 QMMO1 בצבע Cocoon",
+      "model": "QMMO1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmmo1b09",
+      "variant": "67616510673146"
+    },
+    {
+      "sku": "P10QMMO1B10",
+      "title": "נרתיק Mandarina Duck MD20 QMMO1 בצבע Cosmic",
+      "model": "QMMO1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmmo1b10",
+      "variant": "67616511394042"
+    },
+    {
+      "sku": "P10QMN01B09",
+      "title": "תיק רחצה Mandarina Duck MD20 QMN01 בצבע Cocoon",
+      "model": "QMN01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmn01b09",
+      "variant": "67616511459578"
+    },
+    {
+      "sku": "P10QMN01B10",
+      "title": "תיק רחצה Mandarina Duck MD20 QMN01 בצבע Cosmic",
+      "model": "QMN01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmn01b10",
+      "variant": "67616511885562"
+    },
+    {
+      "sku": "P10QMT04B03",
+      "title": "תיק צד Mandarina Duck MD20 QMT04 בצבע בורדו",
+      "model": "QMT04",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10qmt04b03",
+      "variant": "67616512147706"
+    },
+    {
+      "sku": "P10QMT09B06",
+      "title": "תיק כתף וגב Mandarina Duck MD20 QMT09 בצבע ענבר",
+      "model": "QMT09",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt09b06",
+      "variant": "67616512475386"
+    },
+    {
+      "sku": "P10QMT17B06",
+      "title": "תיק גב Mandarina Duck MD20 QMT17 בצבע ענבר",
+      "model": "QMT17",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt17b06",
+      "variant": "67616512639226"
+    },
+    {
+      "sku": "P10QMT2809K",
+      "title": "תיק צד Mandarina Duck MD20 QMT28 בצבע טאופ",
+      "model": "QMT28",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt2809k",
+      "variant": "67616513065210"
+    },
+    {
+      "sku": "P10QMT28651",
+      "title": "תיק צד Mandarina Duck MD20 QMT28 בצבע שחור",
+      "model": "QMT28",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt28651",
+      "variant": "67616513261818"
+    },
+    {
+      "sku": "P10QMT3201V",
+      "title": "תיק צד Mandarina Duck MD20 QMT32 בצבע מנטה",
+      "model": "QMT32",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt3201v",
+      "variant": "67616513327354"
+    },
+    {
+      "sku": "P10QMT32B09",
+      "title": "תיק צד Mandarina Duck MD20 QMT32 בצבע Cocoon",
+      "model": "QMT32",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt32b09",
+      "variant": "67616514015482"
+    },
+    {
+      "sku": "P10QMT3901V",
+      "title": "תיק גב Mandarina Duck MD20 QMT39 בצבע מנטה",
+      "model": "QMT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt3901v",
+      "variant": "67616514310394"
+    },
+    {
+      "sku": "P10QMT3909K",
+      "title": "תיק גב Mandarina Duck MD20 QMT39 בצבע טאופ",
+      "model": "QMT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt3909k",
+      "variant": "67616514736378"
+    },
+    {
+      "sku": "P10QMT39465",
+      "title": "תיק גב Mandarina Duck MD20 QMT39 בצבע אפור פלדה",
+      "model": "QMT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt39465",
+      "variant": "67616515129594"
+    },
+    {
+      "sku": "P10QMT39651",
+      "title": "תיק גב Mandarina Duck MD20 QMT39 בצבע שחור",
+      "model": "QMT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt39651",
+      "variant": "67616515358970"
+    },
+    {
+      "sku": "P10QMT39B06",
+      "title": "תיק גב Mandarina Duck MD20 QMT39 בצבע ענבר",
+      "model": "QMT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt39b06",
+      "variant": "67616515784954"
+    },
+    {
+      "sku": "P10QMT39B09",
+      "title": "תיק גב Mandarina Duck MD20 QMT39 בצבע Cocoon",
+      "model": "QMT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt39b09",
+      "variant": "67616516079866"
+    },
+    {
+      "sku": "P10QMT49651",
+      "title": "תיק גב Mandarina Duck MD20 QMT49 בצבע שחור",
+      "model": "QMT49",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt49651",
+      "variant": "67616516309242"
+    },
+    {
+      "sku": "P10QMT49B09",
+      "title": "תיק גב Mandarina Duck MD20 QMT49 בצבע Cocoon",
+      "model": "QMT49",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt49b09",
+      "variant": "67616516407546"
+    },
+    {
+      "sku": "P10QMT5809K",
+      "title": "תיק צד Mandarina Duck MD20 QMT58 בצבע טאופ",
+      "model": "QMT58",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt5809k",
+      "variant": "67616516931834"
+    },
+    {
+      "sku": "P10QMT58465",
+      "title": "תיק צד Mandarina Duck MD20 QMT58 בצבע אפור פלדה",
+      "model": "QMT58",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt58465",
+      "variant": "67616517030138"
+    },
+    {
+      "sku": "P10QMT69465",
+      "title": "תיק צד Mandarina Duck MD20 QMT69 בצבע אפור פלדה",
+      "model": "QMT69",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt69465",
+      "variant": "67616517587194"
+    },
+    {
+      "sku": "P10QMT69651",
+      "title": "תיק צד Mandarina Duck MD20 QMT69 בצבע שחור",
+      "model": "QMT69",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt69651",
+      "variant": "67616517980410"
+    },
+    {
+      "sku": "P10QMT7109K",
+      "title": "תיק גב Mandarina Duck MD20 QMT71 בצבע טאופ",
+      "model": "QMT71",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt7109k",
+      "variant": "67616518144250"
+    },
+    {
+      "sku": "P10QMT71465",
+      "title": "תיק גב Mandarina Duck MD20 QMT71 בצבע אפור פלדה",
+      "model": "QMT71",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt71465",
+      "variant": "67616518701306"
+    },
+    {
+      "sku": "P10QMT71651",
+      "title": "תיק גב Mandarina Duck MD20 QMT71 בצבע שחור",
+      "model": "QMT71",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt71651",
+      "variant": "67616519454970"
+    },
+    {
+      "sku": "P10QMT71B06",
+      "title": "תיק גב Mandarina Duck MD20 QMT71 בצבע ענבר",
+      "model": "QMT71",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt71b06",
+      "variant": "67616519586042"
+    },
+    {
+      "sku": "P10QMT71B09",
+      "title": "תיק גב Mandarina Duck MD20 QMT71 בצבע Cocoon",
+      "model": "QMT71",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmt71b09",
+      "variant": "67616586793210"
+    },
+    {
+      "sku": "P10QMTT101V",
+      "title": "תיק גב Mandarina Duck MD20 QMTT1 בצבע מנטה",
+      "model": "QMTT1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtt101v",
+      "variant": "67616586825978"
+    },
+    {
+      "sku": "P10QMTT1B03",
+      "title": "תיק גב Mandarina Duck MD20 QMTT1 בצבע בורדו",
+      "model": "QMTT1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtt1b03",
+      "variant": "67616586989818"
+    },
+    {
+      "sku": "P10QMTT1B06",
+      "title": "תיק גב Mandarina Duck MD20 QMTT1 בצבע ענבר",
+      "model": "QMTT1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtt1b06",
+      "variant": "67616587088122"
+    },
+    {
+      "sku": "P10QMTT1B09",
+      "title": "תיק גב Mandarina Duck MD20 QMTT1 בצבע Cocoon",
+      "model": "QMTT1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtt1b09",
+      "variant": "67616587251962"
+    },
+    {
+      "sku": "P10QMTT2B03",
+      "title": "תיק גב Mandarina Duck MD20 QMTT2 בצבע בורדו",
+      "model": "QMTT2",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10qmtt2b03",
+      "variant": "67616588005626"
+    },
+    {
+      "sku": "P10QMTT2B06",
+      "title": "תיק גב Mandarina Duck MD20 QMTT2 בצבע ענבר",
+      "model": "QMTT2",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtt2b06",
+      "variant": "67616588202234"
+    },
+    {
+      "sku": "P10OXT05001",
+      "title": "תיק יד Mandarina Duck Revival 2.0 OXT05 בצבע שחור",
+      "model": "OXT05",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt05001",
+      "variant": "67616590299386"
+    },
+    {
+      "sku": "P10QMTT7B09",
+      "title": "תיק צד Mandarina Duck MD20 QMTT7 בצבע Cocoon",
+      "model": "QMTT7",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtt7b09",
+      "variant": "67616595214586"
+    },
+    {
+      "sku": "P10QMTV109K",
+      "title": "תיק צד Mandarina Duck MD20 QMTV1 בצבע טאופ",
+      "model": "QMTV1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtv109k",
+      "variant": "67616598130938"
+    },
+    {
+      "sku": "P10QMTV1651",
+      "title": "תיק צד Mandarina Duck MD20 QMTV1 בצבע שחור",
+      "model": "QMTV1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtv1651",
+      "variant": "67616600621306"
+    },
+    {
+      "sku": "P10QMTV1B03",
+      "title": "תיק צד Mandarina Duck MD20 QMTV1 בצבע בורדו",
+      "model": "QMTV1",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10qmtv1b03",
+      "variant": "67616602947834"
+    },
+    {
+      "sku": "P10OXT0529O",
+      "title": "תיק יד Mandarina Duck Revival 2.0 OXT05 בצבע ירוק עלווה",
+      "model": "OXT05",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt0529o",
+      "variant": "67616604881146"
+    },
+    {
+      "sku": "P10QMTV1B09",
+      "title": "תיק צד Mandarina Duck MD20 QMTV1 בצבע Cocoon",
+      "model": "QMTV1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtv1b09",
+      "variant": "67616605307130"
+    },
+    {
+      "sku": "P10QMTV8B03",
+      "title": "תיק צד Mandarina Duck MD20 QMTV8 בצבע בורדו",
+      "model": "QMTV8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtv8b03",
+      "variant": "67616605929722"
+    },
+    {
+      "sku": "P10QMTV8B06",
+      "title": "תיק צד Mandarina Duck MD20 QMTV8 בצבע ענבר",
+      "model": "QMTV8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtv8b06",
+      "variant": "67616606093562"
+    },
+    {
+      "sku": "P10QMTV8B09",
+      "title": "תיק צד Mandarina Duck MD20 QMTV8 בצבע Cocoon",
+      "model": "QMTV8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtv8b09",
+      "variant": "67616606585082"
+    },
+    {
+      "sku": "P10QMTX501V",
+      "title": "תיק צד Mandarina Duck MD20 QMTX5 בצבע מנטה",
+      "model": "QMTX5",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtx501v",
+      "variant": "67616606617850"
+    },
+    {
+      "sku": "P10QMTX5B06",
+      "title": "תיק צד Mandarina Duck MD20 QMTX5 בצבע ענבר",
+      "model": "QMTX5",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtx5b06",
+      "variant": "67616607207674"
+    },
+    {
+      "sku": "P10QMTX5B09",
+      "title": "תיק צד Mandarina Duck MD20 QMTX5 בצבע Cocoon",
+      "model": "QMTX5",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtx5b09",
+      "variant": "67616607305978"
+    },
+    {
+      "sku": "P10QMTX6B03",
+      "title": "תיק צד Mandarina Duck MD20 QMTX6 בצבע בורדו",
+      "model": "QMTX6",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10qmtx6b03",
+      "variant": "67616609042682"
+    },
+    {
+      "sku": "P10QMTX6B09",
+      "title": "תיק צד Mandarina Duck MD20 QMTX6 בצבע Cocoon",
+      "model": "QMTX6",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtx6b09",
+      "variant": "67616609632506"
+    },
+    {
+      "sku": "P10QMTZ401V",
+      "title": "תיק גב Mandarina Duck MD20 QMTZ4 בצבע מנטה",
+      "model": "QMTZ4",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtz401v",
+      "variant": "67616610615546"
+    },
+    {
+      "sku": "P10QMTZ4B03",
+      "title": "תיק גב Mandarina Duck MD20 QMTZ4 בצבע בורדו",
+      "model": "QMTZ4",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10qmtz4b03",
+      "variant": "67616611238138"
+    },
+    {
+      "sku": "P10QMTZ4B06",
+      "title": "תיק גב Mandarina Duck MD20 QMTZ4 בצבע ענבר",
+      "model": "QMTZ4",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtz4b06",
+      "variant": "67616611893498"
+    },
+    {
+      "sku": "P10QMTZ4B09",
+      "title": "תיק גב Mandarina Duck MD20 QMTZ4 בצבע Cocoon",
+      "model": "QMTZ4",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10qmtz4b09",
+      "variant": "67616612155642"
+    },
+    {
+      "sku": "P10TKT34001",
+      "title": "תיק צד Mandarina Duck MD20 Leather TKT34 בצבע שחור",
+      "model": "TKT34",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10tkt34001",
+      "variant": "67616612614394"
+    },
+    {
+      "sku": "P10TKTV8A28",
+      "title": "תיק צד Mandarina Duck MD20 Leather TKTV8 בצבע טאופ חם",
+      "model": "TKTV8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10tktv8a28",
+      "variant": "67616612811002"
+    },
+    {
+      "sku": "P10TKTZ4001",
+      "title": "תיק גב Mandarina Duck MD20 Leather TKTZ4 בצבע שחור",
+      "model": "TKTZ4",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10tktz4001",
+      "variant": "67616613531898"
+    },
+    {
+      "sku": "P10TKTZ4A28",
+      "title": "תיק גב Mandarina Duck MD20 Leather TKTZ4 בצבע טאופ חם",
+      "model": "TKTZ4",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10tktz4a28",
+      "variant": "67616614514938"
+    },
+    {
+      "sku": "P10UYT32466",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYT32 בצבע כסוף",
+      "model": "UYT32",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uyt32466",
+      "variant": "67616615006458"
+    },
+    {
+      "sku": "P10UYT39466",
+      "title": "תיק גב Mandarina Duck MD20 Lux 2.0 UYT39 בצבע כסוף",
+      "model": "UYT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uyt39466",
+      "variant": "67616619135226"
+    },
+    {
+      "sku": "P10UYT39B04",
+      "title": "תיק גב Mandarina Duck MD20 Lux 2.0 UYT39 בצבע Rich Coco",
+      "model": "UYT39",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uyt39b04",
+      "variant": "67616625590522"
+    },
+    {
+      "sku": "P10UYTT1466",
+      "title": "תיק גב Mandarina Duck MD20 Lux 2.0 UYTT1 בצבע כסוף",
+      "model": "UYTT1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytt1466",
+      "variant": "67616631488762"
+    },
+    {
+      "sku": "P10UYTT1B04",
+      "title": "תיק גב Mandarina Duck MD20 Lux 2.0 UYTT1 בצבע Rich Coco",
+      "model": "UYTT1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytt1b04",
+      "variant": "67616631783674"
+    },
+    {
+      "sku": "P10UYTV1466",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYTV1 בצבע כסוף",
+      "model": "UYTV1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytv1466",
+      "variant": "67616631881978"
+    },
+    {
+      "sku": "P10UYTV1B04",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYTV1 בצבע Rich Coco",
+      "model": "UYTV1",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytv1b04",
+      "variant": "67616632307962"
+    },
+    {
+      "sku": "P10UYTV8466",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYTV8 בצבע כסוף",
+      "model": "UYTV8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytv8466",
+      "variant": "67616633323770"
+    },
+    {
+      "sku": "P10UYTX5466",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYTX5 בצבע כסוף",
+      "model": "UYTX5",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytx5466",
+      "variant": "67616633979130"
+    },
+    {
+      "sku": "P10UYTX5B04",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYTX5 בצבע Rich Coco",
+      "model": "UYTX5",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytx5b04",
+      "variant": "67616634110202"
+    },
+    {
+      "sku": "P10UYTZ4466",
+      "title": "תיק גב Mandarina Duck MD20 Lux 2.0 UYTZ4 בצבע כסוף",
+      "model": "UYTZ4",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10uytz4466",
+      "variant": "67616634470650"
+    },
+    {
+      "sku": "P10FZP61A28",
+      "title": "ארנק עור Mandarina Duck Mellow Leather FZP61 בצבע טאופ חם",
+      "model": "FZP61",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzp61a28",
+      "variant": "67616634798330"
+    },
+    {
+      "sku": "P10FZP61B01",
+      "title": "ארנק עור Mandarina Duck Mellow Leather FZP61 בצבע אספרסו",
+      "model": "FZP61",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzp61b01",
+      "variant": "67616634962170"
+    },
+    {
+      "sku": "P10FZP61B09",
+      "title": "ארנק עור Mandarina Duck Mellow Leather FZP61 בצבע Cocoon",
+      "model": "FZP61",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzp61b09",
+      "variant": "67616635027706"
+    },
+    {
+      "sku": "P10FZT12001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע שחור",
+      "model": "FZT12",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt12001",
+      "variant": "67616635060474"
+    },
+    {
+      "sku": "P10FZT13001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT13 בצבע שחור",
+      "model": "FZT13",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt13001",
+      "variant": "67616635158778"
+    },
+    {
+      "sku": "P10FZT46A28",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZT46 בצבע טאופ חם",
+      "model": "FZT46",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt46a28",
+      "variant": "67616635289850"
+    },
+    {
+      "sku": "P10FZT69001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT69 בצבע שחור",
+      "model": "FZT69",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt69001",
+      "variant": "67616635453690"
+    },
+    {
+      "sku": "P10FZT69A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT69 בצבע טאופ חם",
+      "model": "FZT69",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt69a28",
+      "variant": "67616635715834"
+    },
+    {
+      "sku": "P10FZT79001",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע שחור",
+      "model": "FZT79",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt79001",
+      "variant": "67616635748602"
+    },
+    {
+      "sku": "P10FZT79A28",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע טאופ חם",
+      "model": "FZT79",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt79a28",
+      "variant": "67616635781370"
+    },
+    {
+      "sku": "P10FZT79B01",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע אספרסו",
+      "model": "FZT79",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt79b01",
+      "variant": "67616635814138"
+    },
+    {
+      "sku": "P10FZT82001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע שחור",
+      "model": "FZT82",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt82001",
+      "variant": "67616635846906"
+    },
+    {
+      "sku": "P10FZT82B09",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע Cocoon",
+      "model": "FZT82",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzt82b09",
+      "variant": "67616635879674"
+    },
+    {
+      "sku": "P10FZTA7001",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZTA7 בצבע שחור",
+      "model": "FZTA7",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzta7001",
+      "variant": "67616635912442"
+    },
+    {
+      "sku": "P10FZTA8001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZTA8 בצבע שחור",
+      "model": "FZTA8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzta8001",
+      "variant": "67616635945210"
+    },
+    {
+      "sku": "P10FZTA8B01",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZTA8 בצבע אספרסו",
+      "model": "FZTA8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzta8b01",
+      "variant": "67616636010746"
+    },
+    {
+      "sku": "P10FZTA8B09",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZTA8 בצבע Cocoon",
+      "model": "FZTA8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzta8b09",
+      "variant": "67616636043514"
+    },
+    {
+      "sku": "P10FZTA9001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZTA9 בצבע שחור",
+      "model": "FZTA9",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzta9001",
+      "variant": "67616636076282"
+    },
+    {
+      "sku": "P10FZTA9B09",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZTA9 בצבע Cocoon",
+      "model": "FZTA9",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10fzta9b09",
+      "variant": "67616636207354"
+    },
+    {
+      "sku": "P10OXB01001",
+      "title": "תיק נסיעות Mandarina Duck Revival 2.0 OXB01 בצבע שחור",
+      "model": "OXB01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxb01001",
+      "variant": "67616636371194"
+    },
+    {
+      "sku": "P10OXB0129O",
+      "title": "תיק נסיעות Mandarina Duck Revival 2.0 OXB01 בצבע ירוק עלווה",
+      "model": "OXB01",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10oxb0129o",
+      "variant": "67616636567802"
+    },
+    {
+      "sku": "P10OXB01645",
+      "title": "תיק נסיעות Mandarina Duck Revival 2.0 OXB01 בצבע אדום",
+      "model": "OXB01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxb01645",
+      "variant": "67616636600570"
+    },
+    {
+      "sku": "P10OXB01A96",
+      "title": "תיק נסיעות Mandarina Duck Revival 2.0 OXB01 בצבע לילך",
+      "model": "OXB01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxb01a96",
+      "variant": "67616636731642"
+    },
+    {
+      "sku": "P10OXB01B11",
+      "title": "תיק נסיעות Mandarina Duck Revival 2.0 OXB01 בצבע כחול",
+      "model": "OXB01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxb01b11",
+      "variant": "67616636797178"
+    },
+    {
+      "sku": "P10OXM02001",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM02 בצבע שחור",
+      "model": "OXM02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm02001",
+      "variant": "67616636829946"
+    },
+    {
+      "sku": "P10OXM0229O",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM02 בצבע ירוק עלווה",
+      "model": "OXM02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm0229o",
+      "variant": "67616636993786"
+    },
+    {
+      "sku": "P10OXM02645",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM02 בצבע אדום",
+      "model": "OXM02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm02645",
+      "variant": "67616637059322"
+    },
+    {
+      "sku": "P10OXM02A96",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM02 בצבע לילך",
+      "model": "OXM02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm02a96",
+      "variant": "67616637092090"
+    },
+    {
+      "sku": "P10OXM02B11",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM02 בצבע כחול",
+      "model": "OXM02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm02b11",
+      "variant": "67616637124858"
+    },
+    {
+      "sku": "P10OXM04001",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM04 בצבע שחור",
+      "model": "OXM04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm04001",
+      "variant": "67616637190394"
+    },
+    {
+      "sku": "P10OXM0429O",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM04 בצבע ירוק עלווה",
+      "model": "OXM04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm0429o",
+      "variant": "67616638042362"
+    },
+    {
+      "sku": "P10OXM04645",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM04 בצבע אדום",
+      "model": "OXM04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm04645",
+      "variant": "67616638337274"
+    },
+    {
+      "sku": "P10OXM04A96",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM04 בצבע לילך",
+      "model": "OXM04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm04a96",
+      "variant": "67616638435578"
+    },
+    {
+      "sku": "P10OXM04B11",
+      "title": "נרתיק Mandarina Duck Revival 2.0 OXM04 בצבע כחול",
+      "model": "OXM04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxm04b11",
+      "variant": "67616638501114"
+    },
+    {
+      "sku": "P10OXT01001",
+      "title": "תיק צד Mandarina Duck Revival 2.0 OXT01 בצבע שחור",
+      "model": "OXT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt01001",
+      "variant": "67616638599418"
+    },
+    {
+      "sku": "P10OXT0129O",
+      "title": "תיק צד Mandarina Duck Revival 2.0 OXT01 בצבע ירוק עלווה",
+      "model": "OXT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt0129o",
+      "variant": "67616638730490"
+    },
+    {
+      "sku": "P10OXT01645",
+      "title": "תיק צד Mandarina Duck Revival 2.0 OXT01 בצבע אדום",
+      "model": "OXT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt01645",
+      "variant": "67616639058170"
+    },
+    {
+      "sku": "P10OXT01A96",
+      "title": "תיק צד Mandarina Duck Revival 2.0 OXT01 בצבע לילך",
+      "model": "OXT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt01a96",
+      "variant": "67616639156474"
+    },
+    {
+      "sku": "P10OXT01B11",
+      "title": "תיק צד Mandarina Duck Revival 2.0 OXT01 בצבע כחול",
+      "model": "OXT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt01b11",
+      "variant": "67616639287546"
+    },
+    {
+      "sku": "P10TKT34A28",
+      "title": "תיק צד Mandarina Duck MD20 Leather TKT34 בצבע טאופ חם",
+      "model": "TKT34",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10tkt34a28",
+      "variant": "67616639418618"
+    },
+    {
+      "sku": "P10OXT03001",
+      "title": "תיק כתף Mandarina Duck Revival 2.0 OXT03 בצבע שחור",
+      "model": "OXT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt03001",
+      "variant": "67616639484154"
+    },
+    {
+      "sku": "P10OXT0329O",
+      "title": "תיק כתף Mandarina Duck Revival 2.0 OXT03 בצבע ירוק עלווה",
+      "model": "OXT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt0329o",
+      "variant": "67616639516922"
+    },
+    {
+      "sku": "P10OXT03645",
+      "title": "תיק כתף Mandarina Duck Revival 2.0 OXT03 בצבע אדום",
+      "model": "OXT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt03645",
+      "variant": "67616639615226"
+    },
+    {
+      "sku": "P10OXT03A96",
+      "title": "תיק כתף Mandarina Duck Revival 2.0 OXT03 בצבע לילך",
+      "model": "OXT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt03a96",
+      "variant": "67616639975674"
+    },
+    {
+      "sku": "P10OXT03B11",
+      "title": "תיק כתף Mandarina Duck Revival 2.0 OXT03 בצבע כחול",
+      "model": "OXT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt03b11",
+      "variant": "67616640008442"
+    },
+    {
+      "sku": "P10QMMM1651",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM1",
+      "model": "QMMM1",
+      "issues": [
+        "repeat",
+        "short",
+        "duplicate"
+      ],
+      "handle": "md-20-תיק-פאוץ-מבית-מנדרינה-דאק",
+      "variant": "42307603103994"
+    },
+    {
+      "sku": "P10OXT04001",
+      "title": "תיק כתף Mandarina Duck Revival 2.0 OXT04 בצבע שחור",
+      "model": "OXT04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt04001",
+      "variant": "67616640073978"
+    },
+    {
+      "sku": "P10OXT04B11",
+      "title": "תיק כתף Mandarina Duck Revival 2.0 OXT04 בצבע כחול",
+      "model": "OXT04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt04b11",
+      "variant": "67616640106746"
+    },
+    {
+      "sku": "P10OXT05645",
+      "title": "תיק יד Mandarina Duck Revival 2.0 OXT05 בצבע אדום",
+      "model": "OXT05",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt05645",
+      "variant": "67616640139514"
+    },
+    {
+      "sku": "P10OXT05A96",
+      "title": "תיק יד Mandarina Duck Revival 2.0 OXT05 בצבע לילך",
+      "model": "OXT05",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt05a96",
+      "variant": "67616640172282"
+    },
+    {
+      "sku": "P10OXT05B11",
+      "title": "תיק יד Mandarina Duck Revival 2.0 OXT05 בצבע כחול",
+      "model": "OXT05",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt05b11",
+      "variant": "67616640434426"
+    },
+    {
+      "sku": "P10OXT08001",
+      "title": "תיק גב Mandarina Duck Revival 2.0 OXT08 בצבע שחור",
+      "model": "OXT08",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt08001",
+      "variant": "67616640532730"
+    },
+    {
+      "sku": "P10QMMM1465",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM1",
+      "model": "QMMM1",
+      "issues": [
+        "repeat",
+        "short",
+        "duplicate"
+      ],
+      "handle": "md-20-תיק-פאוץ-מבית-מנדרינה-דאק",
+      "variant": "42307603136762"
+    },
+    {
+      "sku": "P10QMMM109K",
+      "title": "פאוץ׳ Mandarina Duck MD20 QMMM1",
+      "model": "QMMM1",
+      "issues": [
+        "repeat",
+        "short",
+        "duplicate"
+      ],
+      "handle": "md-20-תיק-פאוץ-מבית-מנדרינה-דאק",
+      "variant": "42307603169530"
+    },
+    {
+      "sku": "P10OXT0829O",
+      "title": "תיק גב Mandarina Duck Revival 2.0 OXT08 בצבע ירוק עלווה",
+      "model": "OXT08",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt0829o",
+      "variant": "67616640565498"
+    },
+    {
+      "sku": "P10OXT08645",
+      "title": "תיק גב Mandarina Duck Revival 2.0 OXT08 בצבע אדום",
+      "model": "OXT08",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt08645",
+      "variant": "67616640729338"
+    },
+    {
+      "sku": "P10OXT08A96",
+      "title": "תיק גב Mandarina Duck Revival 2.0 OXT08 בצבע לילך",
+      "model": "OXT08",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt08a96",
+      "variant": "67616640762106"
+    },
+    {
+      "sku": "P10OXT08B11",
+      "title": "תיק גב Mandarina Duck Revival 2.0 OXT08 בצבע כחול",
+      "model": "OXT08",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10oxt08b11",
+      "variant": "67616640827642"
+    },
+    {
+      "sku": "P10OTN01651",
+      "title": "תיק רחצה Mandarina Duck Zephyr OTN01 בצבע שחור",
+      "model": "OTN01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10otn01651",
+      "variant": "67616640860410"
+    },
+    {
+      "sku": "P10OTN0208Q",
+      "title": "תיק רחצה Mandarina Duck Zephyr OTN02 בצבע כחול כהה",
+      "model": "OTN02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10otn0208q",
+      "variant": "67616640958714"
+    },
+    {
+      "sku": "P10OTN02651",
+      "title": "תיק רחצה Mandarina Duck Zephyr OTN02 בצבע שחור",
+      "model": "OTN02",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10otn02651",
+      "variant": "67616641024250"
+    },
+    {
+      "sku": "P10OTV0108Q",
+      "title": "טרולי Mandarina Duck Zephyr OTV01 בצבע כחול כהה",
+      "model": "OTV01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10otv0108q",
+      "variant": "67616641057018"
+    },
+    {
+      "sku": "P10OTV0129U",
+      "title": "טרולי Mandarina Duck Zephyr OTV01 בצבע גרפיט",
+      "model": "OTV01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10otv0129u",
+      "variant": "67616641188090"
+    },
+    {
+      "sku": "P10OTV01651",
+      "title": "טרולי Mandarina Duck Zephyr OTV01 בצבע שחור",
+      "model": "OTV01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10otv01651",
+      "variant": "67616641417466"
+    },
+    {
+      "sku": "P10OTV0408Q",
+      "title": "מזוודה גדולה מתרחבת Mandarina Duck Zephyr OTV04 בצבע כחול כהה",
+      "model": "OTV04",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10otv0408q",
+      "variant": "67616641810682"
+    },
+    {
+      "sku": "P10OTV0508Q",
+      "title": "מזוודה גדולה במיוחד מתרחבת Mandarina Duck Zephyr OTV05 בצבע כחול כהה",
+      "model": "OTV05",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10otv0508q",
+      "variant": "67616641908986"
+    },
+    {
+      "sku": "P10OTV0529U",
+      "title": "מזוודה גדולה במיוחד מתרחבת Mandarina Duck Zephyr OTV05 בצבע גרפיט",
+      "model": "OTV05",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10otv0529u",
+      "variant": "67616641941754"
+    },
+    {
+      "sku": "P10OTV05651",
+      "title": "מזוודה גדולה במיוחד מתרחבת Mandarina Duck Zephyr OTV05 בצבע שחור",
+      "model": "OTV05",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "p10otv05651",
+      "variant": "67616641974522"
+    },
+    {
+      "sku": "P10SZV24466",
+      "title": "טרולי מתרחב Mandarina Duck Logoduck+ SZV24 בצבע כסוף",
+      "model": "SZV24",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "טרולי-כחול-logoduck-m",
+      "variant": "42624917340410"
+    },
+    {
+      "sku": "P10SZV24651",
+      "title": "טרולי מתרחב Mandarina Duck Logoduck+ SZV24 בצבע שחור",
+      "model": "SZV24",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "טרולי-שחור-logoduck-m",
+      "variant": "42624919765242"
+    },
+    {
+      "sku": "P10UKT01001",
+      "title": "תיק צד Mandarina Duck Daisy UKT01 בצבע שחור",
+      "model": "UKT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt01001",
+      "variant": "67616642007290"
+    },
+    {
+      "sku": "P10UKT01A28",
+      "title": "תיק צד Mandarina Duck Daisy UKT01 בצבע טאופ חם",
+      "model": "UKT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt01a28",
+      "variant": "67616643121402"
+    },
+    {
+      "sku": "P10UKT03001",
+      "title": "תיק צד Mandarina Duck Daisy UKT03 בצבע שחור",
+      "model": "UKT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt03001",
+      "variant": "67616643219706"
+    },
+    {
+      "sku": "P10UKT03A28",
+      "title": "תיק צד Mandarina Duck Daisy UKT03 בצבע טאופ חם",
+      "model": "UKT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt03a28",
+      "variant": "67616643252474"
+    },
+    {
+      "sku": "P10UKT04001",
+      "title": "תיק צד Mandarina Duck Daisy UKT04 בצבע שחור",
+      "model": "UKT04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt04001",
+      "variant": "67616643285242"
+    },
+    {
+      "sku": "P10UKT04A28",
+      "title": "תיק צד Mandarina Duck Daisy UKT04 בצבע טאופ חם",
+      "model": "UKT04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt04a28",
+      "variant": "67616643449082"
+    },
+    {
+      "sku": "P10UKT07001",
+      "title": "תיק צד Mandarina Duck Daisy UKT07 בצבע שחור",
+      "model": "UKT07",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt07001",
+      "variant": "67616643481850"
+    },
+    {
+      "sku": "P10UKT07A28",
+      "title": "תיק צד Mandarina Duck Daisy UKT07 בצבע טאופ חם",
+      "model": "UKT07",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "p10ukt07a28",
+      "variant": "67616643580154"
+    },
+    {
+      "sku": "KM201008",
+      "title": "תיק גב מתרחב למחשב 15.6 אינץ׳ Samsonite PRO-DLX 6 בצבע כחול",
+      "model": "KM2008",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "km201008",
+      "variant": "67620374839546"
+    },
+    {
+      "sku": "KM209008",
+      "title": "תיק גב מתרחב למחשב 15.6 אינץ׳ Samsonite PRO-DLX 6 בצבע שחור",
+      "model": "KM2008",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "km209008",
+      "variant": "67620374872314"
+    },
+    {
+      "sku": "KM203009",
+      "title": "תיק גב מתרחב למחשב 17.3 אינץ׳ Samsonite PRO-DLX 6 בצבע הסוואה",
+      "model": "KM2009",
+      "issues": [],
+      "handle": "km203009",
+      "variant": "67620374937850"
+    },
+    {
+      "sku": "P10QMT17465",
+      "title": "תיק גב Mandarina Duck MD20 QMT17 בצבע אפור פלדה",
+      "model": "QMT17",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "p10qmt17465",
+      "variant": "67621581422842"
+    },
+    {
+      "sku": "P10QMT49B06",
+      "title": "תיק גב Mandarina Duck MD20 QMT49 בצבע ענבר",
+      "model": "QMT49",
+      "issues": [],
+      "handle": "p10qmt49b06",
+      "variant": "67621581652218"
+    },
+    {
+      "sku": "P10QMT17A46",
+      "title": "תיק גב Mandarina Duck MD20 QMT17 בצבע Scarab",
+      "model": "QMT17",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "p10qmt17a46",
+      "variant": "67621581455610"
+    },
+    {
+      "sku": "P10QMT58651",
+      "title": "תיק צד Mandarina Duck MD20 QMT58 בצבע שחור",
+      "model": "QMT58",
+      "issues": [],
+      "handle": "p10qmt58651",
+      "variant": "67621581717754"
+    },
+    {
+      "sku": "P10QMTX5A46",
+      "title": "תיק צד Mandarina Duck MD20 QMTX5 בצבע Scarab",
+      "model": "QMTX5",
+      "issues": [],
+      "handle": "p10qmtx5a46",
+      "variant": "67621582340346"
+    },
+    {
+      "sku": "P10FZT73209",
+      "title": "פאוץ׳ Mandarina Duck Mellow Leather FZT73 בצבע הוואנה",
+      "model": "FZT73",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "p10fzt73209",
+      "variant": "67621582536954"
+    },
+    {
+      "sku": "P10FZT73B01",
+      "title": "פאוץ׳ Mandarina Duck Mellow Leather FZT73 בצבע אספרסו",
+      "model": "FZT73",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "p10fzt73b01",
+      "variant": "67621582569722"
+    },
+    {
+      "sku": "P10FZT73B07",
+      "title": "פאוץ׳ Mandarina Duck Mellow Leather FZT73 בצבע קפוצ׳ינו",
+      "model": "FZT73",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "p10fzt73b07",
+      "variant": "67621582602490"
+    },
+    {
+      "sku": "BOO05956003",
+      "title": "תיק גב מעור Bric’s Volterra בצבע Tobacco",
+      "model": "BOO05956",
+      "issues": [],
+      "handle": "boo05956003",
+      "variant": "67628593643770"
+    },
+    {
+      "sku": "BAH08450001",
+      "title": "טרולי Bric’s Taormina 55 ס״מ מתרחב עם כיס קדמי בצבע שחור",
+      "model": "BAH08450",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bah08450001",
+      "variant": "67628770558202"
+    },
+    {
+      "sku": "BAH08450006",
+      "title": "טרולי Bric’s Taormina 55 ס״מ מתרחב עם כיס קדמי בצבע כחול",
+      "model": "BAH08450",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bah08450006",
+      "variant": "67628770590970"
+    },
+    {
+      "sku": "BAH08451006",
+      "title": "טרולי Bric’s Taormina 55 ס״מ מתרחב בצבע כחול",
+      "model": "BAH08451",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bah08451006",
+      "variant": "67628770656506"
+    },
+    {
+      "sku": "BAH08451078",
+      "title": "טרולי Bric’s Taormina 55 ס״מ מתרחב בצבע ירוק זית",
+      "model": "BAH08451",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bah08451078",
+      "variant": "67628770787578"
+    },
+    {
+      "sku": "BAH08454006",
+      "title": "מזוודה Bric’s Taormina 82 ס״מ מתרחב בצבע כחול",
+      "model": "BAH08454",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bah08454006",
+      "variant": "67628770820346"
+    },
+    {
+      "sku": "BAH08454078",
+      "title": "מזוודה Bric’s Taormina 82 ס״מ מתרחב בצבע ירוק זית",
+      "model": "BAH08454",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bah08454078",
+      "variant": "67628770853114"
+    },
+    {
+      "sku": "BXL43756101",
+      "title": "תיק גב Bric’s X-Collection Urban עם שתי ידיות בצבע שחור",
+      "model": "BXL43756",
+      "issues": [],
+      "handle": "bxl43756101",
+      "variant": "67628770885882"
+    },
+    {
+      "sku": "BXG45072078",
+      "title": "תיק יד Bric’s X-Collection Sportina Small 3-in-1 בצבע ירוק זית",
+      "model": "BXG45072",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45072078",
+      "variant": "67628771213562"
+    },
+    {
+      "sku": "BXG45072101",
+      "title": "תיק יד Bric’s X-Collection Sportina Small 3-in-1 בצבע שחור",
+      "model": "BXG45072",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45072101",
+      "variant": "67628771246330"
+    },
+    {
+      "sku": "BXL44649050",
+      "title": "תיק גב Bric’s X-Collection Metro בצבע Ocean Blue",
+      "model": "BXL44649",
+      "issues": [],
+      "handle": "bxl44649050",
+      "variant": "67628771803386"
+    },
+    {
+      "sku": "BXL44649001",
+      "title": "תיק גב Bric’s X-Collection Metro בצבע שחור",
+      "model": "BXL44649",
+      "issues": [],
+      "handle": "bxl44649001",
+      "variant": "67628773998842"
+    },
+    {
+      "sku": "P10FZT03001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT03 בצבע שחור",
+      "model": "FZT03",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt03001",
+      "variant": "67636163641594"
+    },
+    {
+      "sku": "P10FZT0308Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT03 בצבע כחול כהה",
+      "model": "FZT03",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt0308q",
+      "variant": "67636209713402"
+    },
+    {
+      "sku": "P10FZT03A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT03 בצבע טאופ חם",
+      "model": "FZT03",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt03a28",
+      "variant": "67636209746170"
+    },
+    {
+      "sku": "P10FZT05001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT05 בצבע שחור",
+      "model": "FZT05",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt05001",
+      "variant": "67636209778938"
+    },
+    {
+      "sku": "P10FZT05A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT05 בצבע טאופ חם",
+      "model": "FZT05",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt05a28",
+      "variant": "67636209811706"
+    },
+    {
+      "sku": "P10FZT10001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT10 בצבע שחור",
+      "model": "FZT10",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt10001",
+      "variant": "67636209844474"
+    },
+    {
+      "sku": "P10FZT1008Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT10 בצבע כחול כהה",
+      "model": "FZT10",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt1008q",
+      "variant": "67636209910010"
+    },
+    {
+      "sku": "P10FZT10A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT10 בצבע טאופ חם",
+      "model": "FZT10",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt10a28",
+      "variant": "67636209942778"
+    },
+    {
+      "sku": "P10FZT12A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע טאופ חם",
+      "model": "FZT12",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt12a28",
+      "variant": "67636210008314"
+    },
+    {
+      "sku": "P10FZT1327O",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT13 בצבע לבן",
+      "model": "FZT13",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt1327o",
+      "variant": "67636210335994"
+    },
+    {
+      "sku": "P10FZT13A82",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT13 בצבע חום פקאן",
+      "model": "FZT13",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt13a82",
+      "variant": "67636210368762"
+    },
+    {
+      "sku": "P10FZT4608Q",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZT46 בצבע כחול כהה",
+      "model": "FZT46",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt4608q",
+      "variant": "67636210434298"
+    },
+    {
+      "sku": "P10FZT6908Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT69 בצבע כחול כהה",
+      "model": "FZT69",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt6908q",
+      "variant": "67636210467066"
+    },
+    {
+      "sku": "P10FZT7208Q",
+      "title": "תיק כתף וגב Mandarina Duck Mellow Leather FZT72 בצבע כחול כהה",
+      "model": "FZT72",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt7208q",
+      "variant": "67636210499834"
+    },
+    {
+      "sku": "P10FZT72A28",
+      "title": "תיק כתף וגב Mandarina Duck Mellow Leather FZT72 בצבע טאופ חם",
+      "model": "FZT72",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt72a28",
+      "variant": "67636210532602"
+    },
+    {
+      "sku": "P10FZT7908Q",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע כחול כהה",
+      "model": "FZT79",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt7908q",
+      "variant": "67636210565370"
+    },
+    {
+      "sku": "P10FZT79A82",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע חום פקאן",
+      "model": "FZT79",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt79a82",
+      "variant": "67636210630906"
+    },
+    {
+      "sku": "P10FZT79A93",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע Diva",
+      "model": "FZT79",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt79a93",
+      "variant": "67636210663674"
+    },
+    {
+      "sku": "P10FZT8206M",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע חום שוקולד",
+      "model": "FZT82",
+      "issues": [
+        "short"
+      ],
+      "handle": "p10fzt8206m",
+      "variant": "67636210729210"
+    },
+    {
+      "sku": "P10FZT8208Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע כחול כהה",
+      "model": "FZT82",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "p10fzt8208q",
+      "variant": "67636210761978"
+    },
+    {
+      "sku": "2694-55NAVY BLUE",
+      "title": "טרולי 55 ס״מ American Tourister Deep Dive בצבע כחול נייבי/כחול",
+      "model": "2694-55NAVY BLUE",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-55-navy-blue-2694-55navy-blue",
+      "variant": "50148794892538"
+    },
+    {
+      "sku": "MK609005",
+      "title": "תיק גב למחשב 17.3 אינץ׳ American Tourister At Work NXT בצבע שחור",
+      "model": "MK6005",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-at-work-nxt-17-3-black-mk609005",
+      "variant": "50148793024762"
+    },
+    {
+      "sku": "1062-55BLACK",
+      "title": "טרולי 55 ס״מ American Tourister Deep Dive בצבע שחור/אפור",
+      "model": "1062-55BLACK",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-55-black-grey-1062-55black",
+      "variant": "50148794433786"
+    },
+    {
+      "sku": "4815-55TEAL LIME",
+      "title": "טרולי 55 ס״מ American Tourister Deep Dive בצבע טורקיז/ליים",
+      "model": "4815-55TEAL LIME",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-55-teal-lime-4815-55teal-lime",
+      "variant": "50148794990842"
+    },
+    {
+      "sku": "1062-77BLACK GRE",
+      "title": "מזוודה גדולה American Tourister Deep Dive בצבע שחור/אפור",
+      "model": "1062-77BLACK GRE",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-black-grey-1062-77black-gre",
+      "variant": "50148796170490"
+    },
+    {
+      "sku": "1062-66BLACK GRE",
+      "title": "מזוודה בינונית American Tourister Deep Dive בצבע שחור/אפור",
+      "model": "1062-66BLACK GRE",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-black-grey-1062-66black-gre",
+      "variant": "50148795678970"
+    },
+    {
+      "sku": "2694-66NAVY BLUE",
+      "title": "מזוודה בינונית American Tourister Deep Dive בצבע כחול נייבי/כחול",
+      "model": "2694-66NAVY BLUE",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-navy-blue-2694-66navy-blue",
+      "variant": "50148796465402"
+    },
+    {
+      "sku": "2694-77NAVY BLUE",
+      "title": "מזוודה גדולה American Tourister Deep Dive בצבע כחול נייבי/כחול",
+      "model": "2694-77NAVY BLUE",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-navy-blue-2694-77navy-blue",
+      "variant": "50148796498170"
+    },
+    {
+      "sku": "4815-66TEAL LIME",
+      "title": "מזוודה בינונית American Tourister Deep Dive בצבע טורקיז/ליים",
+      "model": "4815-66TEAL LIME",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-teal-lime-4815-66teal-lime",
+      "variant": "50148796530938"
+    },
+    {
+      "sku": "24G09064",
+      "title": "תיק גב למחשב 15.6 אינץ׳ American Tourister Urban Groove בצבע שחור",
+      "model": "24G09064",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-urban-groove-15-6-black-24g09064",
+      "variant": "50148797120762"
+    },
+    {
+      "sku": "MJ7014901S",
+      "title": "טרולי 55 ס״מ American Tourister Nitestream בצבע זית/כתום",
+      "model": "MJ7014901S",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-nitestream-55-olive-orange-mj7014901s",
+      "variant": "50148886184186"
+    },
+    {
+      "sku": "MJ7014902L",
+      "title": "מזוודה 66 ס״מ מתרחבת American Tourister Nitestream בצבע זית/כתום",
+      "model": "MJ7014902L",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-nitestream-66-olive-orange-mj7014902l",
+      "variant": "50148887298298"
+    },
+    {
+      "sku": "MJ7014903",
+      "title": "מזוודה 77 ס״מ מתרחבת American Tourister Nitestream בצבע זית/כתום",
+      "model": "MJ7014903",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-nitestream-77-olive-orange-mj7014903",
+      "variant": "50148887724282"
+    },
+    {
+      "sku": "4815-77TEAL LIME",
+      "title": "מזוודה גדולה American Tourister Deep Dive בצבע טורקיז/ליים",
+      "model": "4815-77TEAL LIME",
+      "issues": [
+        "generic"
+      ],
+      "handle": "american-tourister-deep-dive-teal-lime-4815-77teal-lime",
+      "variant": "50148796629242"
+    },
+    {
+      "sku": "P10FZT11001",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע שחור",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt11001",
+      "variant": "67637048115450"
+    },
+    {
+      "sku": "P10FZT82A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע Warm Taupe",
+      "model": "FZT82",
+      "issues": [],
+      "handle": "p10fzt82a28",
+      "variant": "67637252915450"
+    },
+    {
+      "sku": "P10FZT1127O",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע לבן",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt1127o",
+      "variant": "67637581578490"
+    },
+    {
+      "sku": "P10FZT1106M",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע חום שוקולד",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt1106m",
+      "variant": "67637616378106"
+    },
+    {
+      "sku": "P10FZT11A82",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע חום פקאן",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt11a82",
+      "variant": "67637618016506"
+    },
+    {
+      "sku": "P10MWT04001",
+      "title": "תיק מחשב Mandarina Duck Mellow Urban MWT04 בצבע שחור",
+      "model": "MWT04",
+      "issues": [],
+      "handle": "p10mwt04001",
+      "variant": "67637847916794"
+    },
+    {
+      "sku": "P10FZT11A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע טאופ חם",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt11a28",
+      "variant": "67637862924538"
+    },
+    {
+      "sku": "P10FZT1108Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע כחול כהה",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt1108q",
+      "variant": "67637864366330"
+    },
+    {
+      "sku": "P10FZT13A28",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT13 בצבע טאופ חם",
+      "model": "FZT13",
+      "issues": [],
+      "handle": "p10fzt13a28",
+      "variant": "67637864890618"
+    },
+    {
+      "sku": "P10FZT1308Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT13 בצבע כחול כהה",
+      "model": "FZT13",
+      "issues": [],
+      "handle": "p10fzt1308q",
+      "variant": "67637867675898"
+    },
+    {
+      "sku": "P10FZT7525G",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT75 בצבע Balsamic",
+      "model": "FZT75",
+      "issues": [],
+      "handle": "p10fzt7525g",
+      "variant": "67637913518330"
+    },
+    {
+      "sku": "P10FZT69A61",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT69 בצבע Iceberg Green",
+      "model": "FZT69",
+      "issues": [],
+      "handle": "p10fzt69a61",
+      "variant": "67638503997690"
+    },
+    {
+      "sku": "P10FZT82A93",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע Diva",
+      "model": "FZT82",
+      "issues": [],
+      "handle": "p10fzt82a93",
+      "variant": "67638515040506"
+    },
+    {
+      "sku": "P10FZT4628S",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZT46 בצבע Almond",
+      "model": "FZT46",
+      "issues": [],
+      "handle": "p10fzt4628s",
+      "variant": "67638515302650"
+    },
+    {
+      "sku": "P10FZT12A82",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע Pecan Nut",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "p10fzt12a82",
+      "variant": "67638524674298"
+    },
+    {
+      "sku": "P10FZT72A82",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZT72 בצבע Pecan Nut",
+      "model": "FZT72",
+      "issues": [],
+      "handle": "p10fzt72a82",
+      "variant": "67638524870906"
+    },
+    {
+      "sku": "P10FZT0508Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT05 בצבע Dress Blue",
+      "model": "FZT05",
+      "issues": [],
+      "handle": "p10fzt0508q",
+      "variant": "67638524936442"
+    },
+    {
+      "sku": "P10FZT12B09",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע Cocoon",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "p10fzt12b09",
+      "variant": "67638525133050"
+    },
+    {
+      "sku": "P10FZT13B09",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT13 בצבע Cocoon",
+      "model": "FZT13",
+      "issues": [],
+      "handle": "p10fzt13b09",
+      "variant": "67638525165818"
+    },
+    {
+      "sku": "P10FZTA7B01",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZTA7 בצבע Espresso",
+      "model": "FZTA7",
+      "issues": [],
+      "handle": "p10fzta7b01",
+      "variant": "67638526148858"
+    },
+    {
+      "sku": "P10FZT51B01",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZT51 בצבע Espresso",
+      "model": "FZT51",
+      "issues": [],
+      "handle": "p10fzt51b01",
+      "variant": "67638526214394"
+    },
+    {
+      "sku": "P10FZT51A28",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZT51 בצבע Warm Taupe",
+      "model": "FZT51",
+      "issues": [],
+      "handle": "p10fzt51a28",
+      "variant": "67638526476538"
+    },
+    {
+      "sku": "P10FZT1208Q",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע Dress Blue",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "p10fzt1208q",
+      "variant": "67638526738682"
+    },
+    {
+      "sku": "P10FZT12A38",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע Marmalade",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "p10fzt12a38",
+      "variant": "67638551544058"
+    },
+    {
+      "sku": "P10FZT0528S",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT05 בצבע Almond",
+      "model": "FZT05",
+      "issues": [],
+      "handle": "p10fzt0528s",
+      "variant": "67638557212922"
+    },
+    {
+      "sku": "P10FZT12A43",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע December Sky",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "p10fzt12a43",
+      "variant": "67638558654714"
+    },
+    {
+      "sku": "P10FZT0328S",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT03 בצבע Almond",
+      "model": "FZT03",
+      "issues": [],
+      "handle": "p10fzt0328s",
+      "variant": "67638812868858"
+    },
+    {
+      "sku": "P10FZT73A61",
+      "title": "תיק חגורה Mandarina Duck Mellow Leather FZT73 בצבע Iceberg Green",
+      "model": "FZT73",
+      "issues": [],
+      "handle": "p10fzt73a61",
+      "variant": "67638814572794"
+    },
+    {
+      "sku": "P10FZT82A82",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע Pecan Nut",
+      "model": "FZT82",
+      "issues": [],
+      "handle": "p10fzt82a82",
+      "variant": "67638853665018"
+    },
+    {
+      "sku": "P10FZT11B09",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע Cocoon",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt11b09",
+      "variant": "67638853796090"
+    },
+    {
+      "sku": "P10FZT11B01",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע Espresso",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt11b01",
+      "variant": "67638854811898"
+    },
+    {
+      "sku": "P10FZT1306M",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT13 בצבע Milk Chocolate",
+      "model": "FZT13",
+      "issues": [],
+      "handle": "p10fzt1306m",
+      "variant": "67638855074042"
+    },
+    {
+      "sku": "P10FZT05B09",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT05 בצבע Cocoon",
+      "model": "FZT05",
+      "issues": [],
+      "handle": "p10fzt05b09",
+      "variant": "67638855139578"
+    },
+    {
+      "sku": "P10FZT12B01",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע Espresso",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "p10fzt12b01",
+      "variant": "67638855172346"
+    },
+    {
+      "sku": "P10FZT05B01",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT05 בצבע Espresso",
+      "model": "FZT05",
+      "issues": [],
+      "handle": "p10fzt05b01",
+      "variant": "67638855205114"
+    },
+    {
+      "sku": "P10FZT46B01",
+      "title": "תיק גב Mandarina Duck Mellow Leather FZT46 בצבע Espresso",
+      "model": "FZT46",
+      "issues": [],
+      "handle": "p10fzt46b01",
+      "variant": "67638855663866"
+    },
+    {
+      "sku": "P10FZT7524X",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT75 בצבע Ochre",
+      "model": "FZT75",
+      "issues": [],
+      "handle": "p10fzt7524x",
+      "variant": "67638855860474"
+    },
+    {
+      "sku": "P10FZT0327O",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT03 בצבע Blanc",
+      "model": "FZT03",
+      "issues": [],
+      "handle": "p10fzt0327o",
+      "variant": "67638855991546"
+    },
+    {
+      "sku": "P10FZT69B01",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT69 בצבע Espresso",
+      "model": "FZT69",
+      "issues": [],
+      "handle": "p10fzt69b01",
+      "variant": "67638856024314"
+    },
+    {
+      "sku": "P10FZT7928S",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע Almond",
+      "model": "FZT79",
+      "issues": [],
+      "handle": "p10fzt7928s",
+      "variant": "67638856679674"
+    },
+    {
+      "sku": "P10FZT11A61",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT11 בצבע Iceberg Green",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "p10fzt11a61",
+      "variant": "67638856810746"
+    },
+    {
+      "sku": "P10FZT69A01",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT69 בצבע Nimbus Cloud",
+      "model": "FZT69",
+      "issues": [],
+      "handle": "p10fzt69a01",
+      "variant": "67638934143226"
+    },
+    {
+      "sku": "P10FZT1228S",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT12 בצבע Almond",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "p10fzt1228s",
+      "variant": "67639110861050"
+    },
+    {
+      "sku": "P10FZT8229J",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZT82 בצבע Mistral",
+      "model": "FZT82",
+      "issues": [],
+      "handle": "p10fzt8229j",
+      "variant": "67639426056442"
+    },
+    {
+      "sku": "P10FZT73A41",
+      "title": "תיק חגורה Mandarina Duck Mellow Leather FZT73 בצבע Red Violet",
+      "model": "FZT73",
+      "issues": [],
+      "handle": "p10fzt73a41",
+      "variant": "67639645667578"
+    },
+    {
+      "sku": "P10FZT79A61",
+      "title": "תיק כתף Mandarina Duck Mellow Leather FZT79 בצבע Iceberg Green",
+      "model": "FZT79",
+      "issues": [],
+      "handle": "p10fzt79a61",
+      "variant": "67639774085370"
+    },
+    {
+      "sku": "P10FZT7328M",
+      "title": "תיק חגורה Mandarina Duck Mellow Leather FZT73 בצבע צהוב",
+      "model": "FZT73",
+      "issues": [],
+      "handle": "p10fzt7328m",
+      "variant": "67641068978426"
+    },
+    {
+      "sku": "P10FZT7304O",
+      "title": "תיק חגורה Mandarina Duck Mellow Leather FZT73 בצבע בורדו",
+      "model": "FZT73",
+      "issues": [],
+      "handle": "p10fzt7304o",
+      "variant": "67641074254074"
+    },
+    {
+      "sku": "P10FZT7326R",
+      "title": "תיק חגורה Mandarina Duck Mellow Leather FZT73 בצבע אפור כהה",
+      "model": "FZT73",
+      "issues": [],
+      "handle": "p10fzt7326r",
+      "variant": "67641074385146"
+    },
+    {
+      "sku": "P10FZT7313U",
+      "title": "תיק חגורה Mandarina Duck Mellow Leather FZT73 בצבע חום כהה",
+      "model": "FZT73",
+      "issues": [],
+      "handle": "p10fzt7313u",
+      "variant": "67641158271226"
+    },
+    {
+      "sku": "P10FZT73A46",
+      "title": "תיק חגורה Mandarina Duck Mellow Leather FZT73 בצבע ירוק Scarab",
+      "model": "FZT73",
+      "issues": [],
+      "handle": "p10fzt73a46",
+      "variant": "67660151619834"
+    },
+    {
+      "sku": "P10FZT73001",
+      "title": "פאוץ׳ עור Mandarina Duck Mellow Leather FZT73 בצבע שחור",
+      "model": "FZT73",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "תיק-פאוץ-מעור-קלאסי-מבית-מנדרינה-דאק",
+      "variant": "42361904398586"
+    },
+    {
+      "sku": "P10FZT7308Q",
+      "title": "פאוץ׳ עור Mandarina Duck Mellow Leather FZT73 בצבע כחול",
+      "model": "FZT73",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "תיק-פאוץ-מעור-קלאסי-מבית-מנדרינה-דאק",
+      "variant": "42449044799738"
+    },
+    {
+      "sku": "P10FZT7324B",
+      "title": "פאוץ׳ עור Mandarina Duck Mellow Leather FZT73 בצבע תכלת",
+      "model": "FZT73",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "תיק-פאוץ-מעור-קלאסי-מבית-מנדרינה-דאק",
+      "variant": "42449044832506"
+    },
+    {
+      "sku": "P10FZT7327D",
+      "title": "פאוץ׳ עור Mandarina Duck Mellow Leather FZT73 בצבע צ'אי הודי (חום)",
+      "model": "FZT73",
+      "issues": [
+        "short",
+        "duplicate"
+      ],
+      "handle": "תיק-פאוץ-מעור-קלאסי-מבית-מנדרינה-דאק",
+      "variant": "42449044865274"
+    },
+    {
+      "sku": "KR209001",
+      "title": "תיק גב למחשב 14.1 אינץ׳ Samsonite Guardit 3.0 בצבע שחור",
+      "model": "KR2001",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-14-1-אינץ-samsonite-guardit-3-0-בצבע-שחור",
+      "variant": "67936404111610"
+    },
+    {
+      "sku": "KR209002",
+      "title": "תיק גב למחשב 15.6 אינץ׳ Samsonite Guardit 3.0 בצבע שחור",
+      "model": "KR2002",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-15-6-אינץ-samsonite-guardit-3-0-בצבע-שחור",
+      "variant": "67936405291258"
+    },
+    {
+      "sku": "KF909003",
+      "title": "תיק גב למחשב 14.1 אינץ׳ Samsonite Mysight בצבע שחור",
+      "model": "KF9003",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-14-1-אינץ-samsonite-mysight-בצבע-שחור",
+      "variant": "67936406110458"
+    },
+    {
+      "sku": "KF901003",
+      "title": "תיק גב למחשב 14.1 אינץ׳ Samsonite Mysight בצבע כחול",
+      "model": "KF9003",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-14-1-אינץ-samsonite-mysight-בצבע-כחול",
+      "variant": "67936407388410"
+    },
+    {
+      "sku": "24G54057",
+      "title": "תיק גב למחשב 15.6 אינץ׳ American Tourister Urban Groove UG25 Tote בצבע ירוק",
+      "model": "24G54057",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-15-6-אינץ-american-tourister-urban-groove-ug25-tote-בצבע-ירוק",
+      "variant": "67936408174842"
+    },
+    {
+      "sku": "24GA4057",
+      "title": "תיק גב למחשב 15.6 אינץ׳ American Tourister Urban Groove UG25 Tote בצבע כחול אבן",
+      "model": "24GA4057",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-15-6-אינץ-american-tourister-urban-groove-ug25-tote-בצבע-כחול-אבן",
+      "variant": "67936409387258"
+    },
+    {
+      "sku": "24G09048",
+      "title": "תיק גב American Tourister Urban Groove UG16 בצבע שחור",
+      "model": "24G09048",
+      "issues": [],
+      "handle": "תיק-גב-american-tourister-urban-groove-ug16-בצבע-שחור",
+      "variant": "67936409747706"
+    },
+    {
+      "sku": "24G09057",
+      "title": "תיק גב למחשב 15.6 אינץ׳ American Tourister Urban Groove UG25 Tote בצבע שחור",
+      "model": "24G09057",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-15-6-אינץ-american-tourister-urban-groove-ug25-tote-בצבע-שחור",
+      "variant": "67936410796282"
+    },
+    {
+      "sku": "24G77057",
+      "title": "תיק גב למחשב 15.6 אינץ׳ American Tourister Urban Groove UG25 Tote בצבע כחול כהה",
+      "model": "24G77057",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-15-6-אינץ-american-tourister-urban-groove-ug25-tote-בצבע-כחול-כהה",
+      "variant": "67936410894586"
+    },
+    {
+      "sku": "KR201001",
+      "title": "תיק גב למחשב 14.1 אינץ׳ Samsonite Guardit 3.0 בצבע כחול",
+      "model": "KR2001",
+      "issues": [],
+      "handle": "תיק-גב-למחשב-14-1-אינץ-samsonite-guardit-3-0-בצבע-כחול",
+      "variant": "67936411386106"
+    },
+    {
+      "sku": "BXL30599078",
+      "title": "תיק גב Bric’s בצבע זית",
+      "model": "BXL30599",
+      "issues": [
+        "short"
+      ],
+      "handle": "bxl30599078",
+      "variant": "67629067436282",
+      "unresolved": "אין מפרט חד־משמעי מספיק לפתיח"
+    },
+    {
+      "sku": "P10QMT49209",
+      "title": "תיק גב Mandarina Duck MD20 QMT49 בצבע חמרה Havana",
+      "model": "QMT49",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-גב-mandarina-duck-md20-qmt49-בצבע-חמרה-havana",
+      "variant": "68127716999418"
+    },
+    {
+      "sku": "P10QMT58209",
+      "title": "תיק צד Mandarina Duck MD20 QMT58 בצבע חמרה",
+      "model": "QMT58",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-mandarina-duck-md20-qmt58-בצבע-חמרה",
+      "variant": "68127717490938"
+    },
+    {
+      "sku": "P10QMT58B03",
+      "title": "תיק צד Mandarina Duck MD20 QMT58 בצבע בורדו Sin",
+      "model": "QMT58",
+      "issues": [
+        "short"
+      ],
+      "handle": "תיק-צד-mandarina-duck-md20-qmt58-בצבע-בורדו-sin",
+      "variant": "68127928156410"
+    },
+    {
+      "sku": "P10QMTX5B03",
+      "title": "תיק צד Mandarina Duck MD20 QMTX5 בצבע בורדו Sin",
+      "model": "QMTX5",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-mandarina-duck-md20-qmtx5-בצבע-בורדו-sin",
+      "variant": "68127943917818"
+    },
+    {
+      "sku": "P10QMN01B03",
+      "title": "תיק רחצה Mandarina Duck MD20 QMN01 בצבע בורדו Sin",
+      "model": "QMN01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-רחצה-mandarina-duck-md20-qmn01-בצבע-בורדו-sin",
+      "variant": "68127949914362"
+    },
+    {
+      "sku": "P10QMT39209",
+      "title": "תיק גב Mandarina Duck MD20 QMT39 בצבע חמרה Havana",
+      "model": "QMT39",
+      "issues": [
+        "short"
+      ],
+      "handle": "תיק-גב-mandarina-duck-md20-qmt39-בצבע-חמרה-havana",
+      "variant": "68127817859322"
+    },
+    {
+      "sku": "P10QMT71209",
+      "title": "תיק גב Mandarina Duck MD20 QMT71 בצבע חמרה Havana",
+      "model": "QMT71",
+      "issues": [
+        "short"
+      ],
+      "handle": "תיק-גב-mandarina-duck-md20-qmt71-בצבע-חמרה-havana",
+      "variant": "68127817892090"
+    },
+    {
+      "sku": "P10QMT58B09",
+      "title": "תיק צד Mandarina Duck MD20 QMT58 בצבע Cocoon",
+      "model": "QMT58",
+      "issues": [
+        "short"
+      ],
+      "handle": "תיק-צד-mandarina-duck-md20-qmt58-בצבע-cocoon",
+      "variant": "68127817924858"
+    },
+    {
+      "sku": "P10QMT32B06",
+      "title": "תיק צד Mandarina Duck MD20 QMT32 בצבע ענבר Amber",
+      "model": "QMT32",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-mandarina-duck-md20-qmt32-בצבע-ענבר-amber",
+      "variant": "68127978094842"
+    },
+    {
+      "sku": "P10FZP61209",
+      "title": "ארנק עור Mandarina Duck Mellow Leather FZP61 בצבע חמרה Havana",
+      "model": "FZP61",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "ארנק-עור-mandarina-duck-mellow-leather-fzp61-בצבע-חמרה-havana",
+      "variant": "68128017711354"
+    },
+    {
+      "sku": "P10FZP61B03",
+      "title": "ארנק עור Mandarina Duck Mellow Leather FZP61 בצבע בורדו Sin",
+      "model": "FZP61",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "ארנק-עור-mandarina-duck-mellow-leather-fzp61-בצבע-בורדו-sin",
+      "variant": "68128030785786"
+    },
+    {
+      "sku": "P10FZP61B07",
+      "title": "ארנק עור Mandarina Duck Mellow Leather FZP61 בצבע קפוצ׳ינו",
+      "model": "FZP61",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "ארנק-עור-mandarina-duck-mellow-leather-fzp61-בצבע-קפוצ-ינו",
+      "variant": "68128038322426"
+    },
+    {
+      "sku": "P10FZP61B08",
+      "title": "ארנק עור Mandarina Duck Mellow Leather FZP61 בצבע זית חורפי",
+      "model": "FZP61",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "ארנק-עור-mandarina-duck-mellow-leather-fzp61-בצבע-זית-חורפי",
+      "variant": "68128046252282"
+    },
+    {
+      "sku": "P10FZTA9209",
+      "title": "תיק צד Mandarina Duck Mellow Leather FZTA9 בצבע חמרה Havana",
+      "model": "FZTA9",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "תיק-צד-mandarina-duck-mellow-leather-fzta9-בצבע-חמרה-havana",
+      "variant": "68128085016826"
+    },
+    {
+      "sku": "P10UKT0127D",
+      "title": "תיק צד מעור Mandarina Duck Daisy UKT01 בצבע חום Indian Tan",
+      "model": "UKT01",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-מעור-mandarina-duck-daisy-ukt01-בצבע-חום-indian-tan",
+      "variant": "68128211632378"
+    },
+    {
+      "sku": "P10UKT0327D",
+      "title": "תיק צד מעור Mandarina Duck Daisy UKT03 בצבע חום Indian Tan",
+      "model": "UKT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-מעור-mandarina-duck-daisy-ukt03-בצבע-חום-indian-tan",
+      "variant": "68128211861754"
+    },
+    {
+      "sku": "P10UKT03B03",
+      "title": "תיק צד מעור Mandarina Duck Daisy UKT03 בצבע בורדו Sin",
+      "model": "UKT03",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-מעור-mandarina-duck-daisy-ukt03-בצבע-בורדו-sin",
+      "variant": "68128211960058"
+    },
+    {
+      "sku": "P10UKT0427D",
+      "title": "תיק צד מעור Mandarina Duck Daisy UKT04 בצבע חום Indian Tan",
+      "model": "UKT04",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-מעור-mandarina-duck-daisy-ukt04-בצבע-חום-indian-tan",
+      "variant": "68128212680954"
+    },
+    {
+      "sku": "P10UYT32B04",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYT32 בצבע Rich Coco",
+      "model": "UYT32",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-mandarina-duck-md20-lux-2-0-uyt32-בצבע-rich-coco",
+      "variant": "68132296196346"
+    },
+    {
+      "sku": "P10UYTV8B04",
+      "title": "תיק צד Mandarina Duck MD20 Lux 2.0 UYTV8 בצבע Rich Coco",
+      "model": "UYTV8",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-צד-mandarina-duck-md20-lux-2-0-uytv8-בצבע-rich-coco",
+      "variant": "68132347740410"
+    },
+    {
+      "sku": "P10UYTZ4B04",
+      "title": "תיק גב Mandarina Duck MD20 Lux 2.0 UYTZ4 בצבע Rich Coco",
+      "model": "UYTZ4",
+      "issues": [
+        "repeat",
+        "short"
+      ],
+      "handle": "תיק-גב-mandarina-duck-md20-lux-2-0-uytz4-בצבע-rich-coco",
+      "variant": "68132370678010"
+    },
+    {
+      "sku": "P10TKTZ427D",
+      "title": "תיק גב מעור Mandarina Duck MD20 Leather TKTZ4 בצבע חום Indian Tan",
+      "model": "TKTZ4",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "תיק-גב-מעור-mandarina-duck-md20-leather-tktz4-בצבע-חום-indian-tan",
+      "variant": "68132658315514"
+    },
+    {
+      "sku": "P10TKTZ4B03",
+      "title": "תיק גב מעור Mandarina Duck MD20 Leather TKTZ4 בצבע בורדו Sin",
+      "model": "TKTZ4",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "תיק-גב-מעור-mandarina-duck-md20-leather-tktz4-בצבע-בורדו-sin",
+      "variant": "68132660576506"
+    },
+    {
+      "sku": "P10FZTA8B03",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZTA8 בצבע בורדו Sin",
+      "model": "FZTA8",
+      "issues": [
+        "repeat"
+      ],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzta8-בצבע-בורדו-sin",
+      "variant": "68132762452218"
+    },
+    {
+      "sku": "P10QMTZ409K",
+      "title": "תיק גב Mandarina Duck MD20 QMTZ4 בצבע טאופה Taupe",
+      "model": "QMTZ4",
+      "issues": [],
+      "handle": "תיק-גב-mandarina-duck-md20-qmtz4-בצבע-טאופה-taupe",
+      "variant": "68132793483514"
+    },
+    {
+      "sku": "P10FZT12209",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT12 בצבע חמרה Havana",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt12-בצבע-חמרה-havana",
+      "variant": "68132814192890"
+    },
+    {
+      "sku": "P10OSV0105J",
+      "title": "מזוודת טרולי רכה Mandarina Duck Eco Coated OSV01 בצבע צהוב",
+      "model": "OSV01",
+      "issues": [],
+      "handle": "מזוודת-טרולי-רכה-mandarina-duck-eco-coated-osv01-בצבע-צהוב",
+      "variant": "68137847390458"
+    },
+    {
+      "sku": "P10QMT49465",
+      "title": "תיק גב Mandarina Duck MD20 QMT49 בצבע סטיל",
+      "model": "QMT49",
+      "issues": [
+        "short"
+      ],
+      "handle": "תיק-גב-mandarina-duck-md20-qmt49-בצבע-סטיל",
+      "variant": "68138286776570"
+    },
+    {
+      "sku": "P10QMT4909K",
+      "title": "תיק גב Mandarina Duck MD20 QMT49 בצבע טאופה",
+      "model": "QMT49",
+      "issues": [
+        "short"
+      ],
+      "handle": "תיק-גב-mandarina-duck-md20-qmt49-בצבע-טאופה",
+      "variant": "68138289266938"
+    },
+    {
+      "sku": "P10SJT0306I",
+      "title": "תיק סלינג Mandarina Duck MD Urban SJT03 בצבע ירוק זית Soldier",
+      "model": "SJT03",
+      "issues": [],
+      "handle": "תיק-סלינג-mandarina-duck-md-urban-sjt03-בצבע-ירוק-זית-soldier",
+      "variant": "68138330161402"
+    },
+    {
+      "sku": "P10SJT0318O",
+      "title": "תיק סלינג Mandarina Duck MD Urban SJT03 בצבע כחול אינדיגו",
+      "model": "SJT03",
+      "issues": [],
+      "handle": "תיק-סלינג-mandarina-duck-md-urban-sjt03-בצבע-כחול-אינדיגו",
+      "variant": "68138331177210"
+    },
+    {
+      "sku": "P10SJT03651",
+      "title": "תיק סלינג Mandarina Duck MD Urban SJT03 בצבע שחור",
+      "model": "SJT03",
+      "issues": [],
+      "handle": "תיק-סלינג-mandarina-duck-md-urban-sjt03-בצבע-שחור",
+      "variant": "68138332225786"
+    },
+    {
+      "sku": "P10QMN01209",
+      "title": "תיק רחצה Mandarina Duck MD20 QMN01 בצבע חמרה Havana",
+      "model": "QMN01",
+      "issues": [],
+      "handle": "תיק-רחצה-mandarina-duck-md20-qmn01-בצבע-חמרה-havana",
+      "variant": "68138360766714"
+    },
+    {
+      "sku": "P10QMN01B06",
+      "title": "תיק רחצה Mandarina Duck MD20 QMN01 בצבע ענבר Amber",
+      "model": "QMN01",
+      "issues": [],
+      "handle": "תיק-רחצה-mandarina-duck-md20-qmn01-בצבע-ענבר-amber",
+      "variant": "68138361979130"
+    },
+    {
+      "sku": "P10QMT32209",
+      "title": "תיק צד Mandarina Duck MD20 QMT32 בצבע חמרה Havana",
+      "model": "QMT32",
+      "issues": [],
+      "handle": "תיק-צד-mandarina-duck-md20-qmt32-בצבע-חמרה-havana",
+      "variant": "68138362732794"
+    },
+    {
+      "sku": "P10UYT65466",
+      "title": "נרתיק Mandarina Duck MD20 Lux 2.0 UYT65 בצבע כסוף",
+      "model": "UYT65",
+      "issues": [],
+      "handle": "נרתיק-mandarina-duck-md20-lux-2-0-uyt65-בצבע-כסוף",
+      "variant": "68138347102458"
+    },
+    {
+      "sku": "P10UYT65B04",
+      "title": "נרתיק Mandarina Duck MD20 Lux 2.0 UYT65 בצבע Rich Coco",
+      "model": "UYT65",
+      "issues": [],
+      "handle": "נרתיק-mandarina-duck-md20-lux-2-0-uyt65-בצבע-rich-coco",
+      "variant": "68138349560058"
+    },
+    {
+      "sku": "P10FZT05209",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT05 בצבע חמרה Havana",
+      "model": "FZT05",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt05-בצבע-חמרה-havana",
+      "variant": "68138503078138"
+    },
+    {
+      "sku": "P10FZT05B03",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT05 בצבע בורדו Sin",
+      "model": "FZT05",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt05-בצבע-בורדו-sin",
+      "variant": "68138506125562"
+    },
+    {
+      "sku": "P10FZT11B03",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT11 בצבע בורדו Sin",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt11-בצבע-בורדו-sin",
+      "variant": "68138507370746"
+    },
+    {
+      "sku": "P10FZT12B03",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT12 בצבע בורדו Sin",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt12-בצבע-בורדו-sin",
+      "variant": "68138509533434"
+    },
+    {
+      "sku": "P10FZT69209",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT69 בצבע חמרה Havana",
+      "model": "FZT69",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt69-בצבע-חמרה-havana",
+      "variant": "68138513236218"
+    },
+    {
+      "sku": "P10FZT82209",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT82 בצבע חמרה Havana",
+      "model": "FZT82",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt82-בצבע-חמרה-havana",
+      "variant": "68138519068922"
+    },
+    {
+      "sku": "P10TKTV827D",
+      "title": "תיק צד מעור Mandarina Duck MD20 Leather TKTV8 בצבע חום Indian Tan",
+      "model": "TKTV8",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-md20-leather-tktv8-בצבע-חום-indian-tan",
+      "variant": "68138525163770"
+    },
+    {
+      "sku": "P10TKTV8B03",
+      "title": "תיק צד מעור Mandarina Duck MD20 Leather TKTV8 בצבע בורדו Sin",
+      "model": "TKTV8",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-md20-leather-tktv8-בצבע-בורדו-sin",
+      "variant": "68138526867706"
+    },
+    {
+      "sku": "P10TKT3427D",
+      "title": "תיק צד מעור Mandarina Duck MD20 Leather TKT34 בצבע חום Indian Tan",
+      "model": "TKT34",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-md20-leather-tkt34-בצבע-חום-indian-tan",
+      "variant": "68138529587450"
+    },
+    {
+      "sku": "P10FZT82B03",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT82 בצבע בורדו Sin",
+      "model": "FZT82",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt82-בצבע-בורדו-sin",
+      "variant": "68138575167738"
+    },
+    {
+      "sku": "P10FZTA7209",
+      "title": "תיק גב מעור Mandarina Duck Mellow Leather FZTA7 בצבע חמרה Havana",
+      "model": "FZTA7",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "תיק-גב-מעור-mandarina-duck-mellow-leather-fzta7-בצבע-חמרה-havana",
+      "variant": "68138575724794"
+    },
+    {
+      "sku": "P10FZTA7B03",
+      "title": "תיק גב מעור Mandarina Duck Mellow Leather FZTA7 בצבע בורדו Sin",
+      "model": "FZTA7",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "תיק-גב-מעור-mandarina-duck-mellow-leather-fzta7-בצבע-בורדו-sin",
+      "variant": "68138576183546"
+    },
+    {
+      "sku": "P10FZT11209",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT11 בצבע חמרה Havana",
+      "model": "FZT11",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt11-בצבע-חמרה-havana",
+      "variant": "68139009016058"
+    },
+    {
+      "sku": "P10FZT11B08",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT11 בצבע זית חורפי Winter Olive",
+      "model": "FZT11",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt11-בצבע-זית-חורפי-winter-olive",
+      "variant": "68139011932410"
+    },
+    {
+      "sku": "P10FZT12B08",
+      "title": "תיק צד מעור Mandarina Duck Mellow Leather FZT12 בצבע זית חורפי Winter Olive",
+      "model": "FZT12",
+      "issues": [],
+      "handle": "תיק-צד-מעור-mandarina-duck-mellow-leather-fzt12-בצבע-זית-חורפי-winter-olive",
+      "variant": "68139013767418"
+    },
+    {
+      "sku": "SHP15525863751930",
+      "title": "חגורת כסף לנסיעות מתחת לבגדים",
+      "model": null,
+      "issues": [],
+      "handle": "travel-money-belt",
+      "variant": "68226986180858",
+      "unresolved": "מק״ט או וריאנט לא תואם לדף החנות"
+    },
+    {
+      "sku": "SHP15525863817466",
+      "title": "תג שם למזוודה Not Your Bag",
+      "model": null,
+      "issues": [],
+      "handle": "luggage-name-tag",
+      "variant": "68226986475770",
+      "unresolved": "מק״ט או וריאנט לא תואם לדף החנות"
+    },
+    {
+      "sku": "SHP15525863850234",
+      "title": "רצועה צבעונית למזוודה עם אבזם",
+      "model": null,
+      "issues": [],
+      "handle": "rainbow-luggage-strap",
+      "variant": "68226986508538",
+      "unresolved": "מק״ט או וריאנט לא תואם לדף החנות"
+    },
+    {
+      "sku": "P10SJT04651",
+      "title": "תיק צד Mandarina Duck MD Urban SJT04 בצבע שחור",
+      "model": "SJT04",
+      "issues": [],
+      "handle": "mandarina-duck-sjt04-black",
+      "variant": "68490964599034"
+    },
+    {
+      "sku": "P10SJT0406I",
+      "title": "תיק צד Mandarina Duck MD Urban SJT04 בצבע ירוק זית Soldier",
+      "model": "SJT04",
+      "issues": [],
+      "handle": "mandarina-duck-sjt04-soldier",
+      "variant": "68490964566266"
+    },
+    {
+      "sku": "P10QHT08A92",
+      "title": "תיק גב מנדרינה דאק Hunter Moire QHT08 בהדפס מוארה",
+      "model": "QHT08",
+      "issues": [],
+      "handle": "תיק-גב-מנדרינה-דאק-hunter-moire-qht08-בהדפס-מוארה",
+      "variant": "68513014743290"
+    },
+    {
+      "sku": "P10QHT25A92",
+      "title": "תיק צד מנדרינה דאק Hunter Moire QHT25 בהדפס מוארה",
+      "model": "QHT25",
+      "issues": [],
+      "handle": "תיק-צד-מנדרינה-דאק-hunter-moire-qht25-בהדפס-מוארה",
+      "variant": "68513014808826"
+    },
+    {
+      "sku": "P10QHT02A92",
+      "title": "תיק צד קטן מנדרינה דאק Hunter Moire QHT02 בהדפס מוארה",
+      "model": "QHT02",
+      "issues": [],
+      "handle": "תיק-צד-קטן-מנדרינה-דאק-hunter-moire-qht02-בהדפס-מוארה",
+      "variant": "68513999880442"
+    },
+    {
+      "sku": "P10UXT08A92",
+      "title": "תיק גב מתקפל מנדרינה דאק Revival Moire UXT08 בהדפס מוארה",
+      "model": "UXT08",
+      "issues": [],
+      "handle": "תיק-גב-מתקפל-מנדרינה-דאק-revival-moire-uxt08-בהדפס-מוארה",
+      "variant": "68514579513594"
+    },
+    {
+      "sku": "BXL42192050",
+      "title": "תיק נסיעה Bric’s X-Collection עם כיסים, כחול אוקיינוס",
+      "model": "BXL42192",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxl42192050",
+      "variant": "68637344301306"
+    },
+    {
+      "sku": "BXL42192101",
+      "title": "תיק נסיעה Bric’s X-Collection עם כיסים, שחור",
+      "model": "BXL42192",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxl42192101",
+      "variant": "68637344399610"
+    },
+    {
+      "sku": "BXL42192078",
+      "title": "תיק נסיעה Bric’s X-Collection עם כיסים, ירוק זית",
+      "model": "BXL42192",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxl42192078",
+      "variant": "68637344366842"
+    },
+    {
+      "sku": "BXG45052050",
+      "title": "תיק חצי ירח בינוני Bric’s X-Collection, כחול אוקיינוס",
+      "model": "BXG45052",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45052050",
+      "variant": "68637344432378"
+    },
+    {
+      "sku": "BXG45052101",
+      "title": "תיק חצי ירח בינוני Bric’s X-Collection, שחור",
+      "model": "BXG45052",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45052101",
+      "variant": "68637344530682"
+    },
+    {
+      "sku": "BXG45781050",
+      "title": "תיק חצי ירח קטן Bric’s X-Collection, כחול אוקיינוס",
+      "model": "BXG45781",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45781050",
+      "variant": "68637344563450"
+    },
+    {
+      "sku": "BXG45052078",
+      "title": "תיק חצי ירח בינוני Bric’s X-Collection, ירוק זית",
+      "model": "BXG45052",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45052078",
+      "variant": "68637344465146"
+    },
+    {
+      "sku": "BXG45781078",
+      "title": "תיק חצי ירח קטן Bric’s X-Collection, ירוק זית",
+      "model": "BXG45781",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45781078",
+      "variant": "68637344596218"
+    },
+    {
+      "sku": "BXG45781101",
+      "title": "תיק חצי ירח קטן Bric’s X-Collection, שחור",
+      "model": "BXG45781",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45781101",
+      "variant": "68637344628986"
+    },
+    {
+      "sku": "BXG45281050",
+      "title": "תיק יד גדול Bric’s X-Collection, כחול אוקיינוס",
+      "model": "BXG45281",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45281050",
+      "variant": "68637344661754"
+    },
+    {
+      "sku": "BXG45081078",
+      "title": "תיק כתף מתרחב Bric’s X-Collection, ירוק זית",
+      "model": "BXG45081",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45081078",
+      "variant": "68637344792826"
+    },
+    {
+      "sku": "BXG45281101",
+      "title": "תיק יד גדול Bric’s X-Collection, שחור",
+      "model": "BXG45281",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45281101",
+      "variant": "68637344760058"
+    },
+    {
+      "sku": "BXG45281078",
+      "title": "תיק יד גדול Bric’s X-Collection, ירוק זית",
+      "model": "BXG45281",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45281078",
+      "variant": "68637344694522"
+    },
+    {
+      "sku": "BXG45081101",
+      "title": "תיק כתף מתרחב Bric’s X-Collection, שחור",
+      "model": "BXG45081",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxg45081101",
+      "variant": "68637344891130"
+    },
+    {
+      "sku": "BXL58117050",
+      "title": "טרולי Bric’s X-Collection בגודל 55 ס״מ, כחול אוקיינוס",
+      "model": "BXL58117",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxl58117050",
+      "variant": "68637345022202"
+    },
+    {
+      "sku": "BXG45085050",
+      "title": "תיק צד קטן לנסיעות Bric’s X-Collection, כחול אוקיינוס",
+      "model": "BXG45085",
+      "issues": [],
+      "handle": "bxg45085050",
+      "variant": "68637345087738"
+    },
+    {
+      "sku": "BXL58117078",
+      "title": "טרולי Bric’s X-Collection בגודל 55 ס״מ, ירוק זית",
+      "model": "BXL58117",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxl58117078",
+      "variant": "68637345054970"
+    },
+    {
+      "sku": "BXL43756078",
+      "title": "תיק גב Bric’s X-Collection Urban עם שתי ידיות, ירוק זית",
+      "model": "BXL43756",
+      "issues": [],
+      "handle": "bxl43756078",
+      "variant": "68637345120506"
+    },
+    {
+      "sku": "BBG38301014",
+      "title": "טרולי Bric’s Bellagio בגודל 55 ס״מ, קרם",
+      "model": "BBG38301",
+      "issues": [],
+      "handle": "bbg38301014",
+      "variant": "68637345153274"
+    },
+    {
+      "sku": "BBG38303014",
+      "title": "מזוודה Bric’s Bellagio בגודל 70.5 ס״מ, קרם",
+      "model": "BBG38303",
+      "issues": [],
+      "handle": "bbg38303014",
+      "variant": "68637345186042"
+    },
+    {
+      "sku": "BXL44649078",
+      "title": "תיק גב Bric’s X-Collection Metro, ירוק זית",
+      "model": "BXL44649",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxl44649078",
+      "variant": "68637354524922"
+    },
+    {
+      "sku": "BXL44649101",
+      "title": "תיק גב Bric’s X-Collection Metro, שחור עם גימורי עור חומים",
+      "model": "BXL44649",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "bxl44649101",
+      "variant": "68637354557690"
+    },
+    {
+      "sku": "BB608370.014",
+      "title": "תיק צד Bric’s Bellagio Legacy בצבע קרם",
+      "model": "BB608370.014",
+      "issues": [
+        "short"
+      ],
+      "handle": "bb608370014",
+      "variant": "68667032633594"
+    },
+    {
+      "sku": "KJ186001",
+      "title": "טרולי Samsonite Upscape מתרחב 55 ס״מ בצבע כתום מנדרינה",
+      "model": "KJ1001",
+      "issues": [],
+      "handle": "samsonite-upscape-55-tangerine-kj186001",
+      "variant": "68829181509882"
+    },
+    {
+      "sku": "P10KPT0116Z",
+      "title": "תיק גב למחשב Mandarina Duck District בצבע שחור דיו",
+      "model": "KPT01",
+      "issues": [],
+      "handle": "mandarina-duck-district-kpt01-16z",
+      "variant": "68829181542650"
+    },
+    {
+      "sku": "P10KPT01465",
+      "title": "תיק גב למחשב Mandarina Duck District בצבע פלדה",
+      "model": "KPT01",
+      "issues": [
+        "short",
+        "duplicate",
+        "empty"
+      ],
+      "handle": "תיק-גב-אורבני-עגול-מבית-מנדרינה-דאק",
+      "variant": "42361680920826"
+    },
+    {
+      "sku": null,
+      "title": "תיק עסקים מאלומיניום RIMOWA בצבע ברונזה",
+      "model": null,
+      "issues": [
+        "short",
+        "duplicate",
+        "empty"
+      ],
+      "handle": "rimowa-aluminum-business-case-bronze",
+      "variant": "68681439478010",
+      "unresolved": "אין מק״ט בגלריה"
+    },
+    {
+      "sku": null,
+      "title": "תיק עסקים מאלומיניום RIMOWA בצבע כסוף",
+      "model": null,
+      "issues": [
+        "short",
+        "duplicate",
+        "empty"
+      ],
+      "handle": "rimowa-aluminum-business-case-silver",
+      "variant": "68681676226810",
+      "unresolved": "אין מק״ט בגלריה"
+    },
+    {
+      "sku": "V21998",
+      "title": "טרולי מתחת למושב VERAGE Visionary V בצבע כחול נייבי",
+      "model": "V21998",
+      "issues": [
+        "short",
+        "duplicate",
+        "empty"
+      ],
+      "handle": "verage-visionary-v-underseat-gm17016-10dw-navy",
+      "variant": "68976421273850"
+    },
+    {
+      "sku": "00501001",
+      "title": "מטרייה מתקפלת Knirps US.050 בצבע שחור",
+      "model": "00501001",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-00501001",
+      "variant": "68366386299130"
+    },
+    {
+      "sku": "00501201",
+      "title": "מטרייה מתקפלת Knirps US.050 בצבע כחול נייבי",
+      "model": "00501201",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-00501201",
+      "variant": "68366386594042"
+    },
+    {
+      "sku": "00501501",
+      "title": "מטרייה מתקפלת Knirps US.050 בצבע אדום",
+      "model": "00501501",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-00501501",
+      "variant": "68366386692346"
+    },
+    {
+      "sku": "22001001",
+      "title": "מטרייה מתקפלת Knirps U.200 בצבע שחור",
+      "model": "22001001",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-22001001",
+      "variant": "68366387118330"
+    },
+    {
+      "sku": "22001201",
+      "title": "מטרייה מתקפלת Knirps U.200 בצבע כחול נייבי",
+      "model": "22001201",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-22001201",
+      "variant": "68366387609850"
+    },
+    {
+      "sku": "90511000",
+      "title": "מטרייה מתקפלת Knirps AS.050 בצבע שחור",
+      "model": "90511000",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-90511000",
+      "variant": "68366393573626"
+    },
+    {
+      "sku": "72011000",
+      "title": "מטרייה מתקפלת Knirps A.200 בצבע שחור",
+      "model": "72011000",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-72011000",
+      "variant": "68366393934074"
+    },
+    {
+      "sku": "72011201",
+      "title": "מטרייה מתקפלת Knirps A.200 בצבע כחול נייבי",
+      "model": "72011201",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-72011201",
+      "variant": "68366394196218"
+    },
+    {
+      "sku": "72011351",
+      "title": "מטרייה מתקפלת Knirps A.200 בצבע צהוב Sun",
+      "model": "72011351",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-72011351",
+      "variant": "68366394654970"
+    },
+    {
+      "sku": "72011502",
+      "title": "מטרייה מתקפלת Knirps A.200 בצבע אדום Salsa",
+      "model": "72011502",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-72011502",
+      "variant": "68366394949882"
+    },
+    {
+      "sku": "74001000",
+      "title": "מטרייה מתקפלת Knirps A.400 בצבע שחור",
+      "model": "74001000",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-74001000",
+      "variant": "68366395244794"
+    },
+    {
+      "sku": "9532011000",
+      "title": "מטרייה מתקפלת אוטומטית Knirps T.200 בצבע שחור",
+      "model": "9532011000",
+      "issues": [
+        "duplicate"
+      ],
+      "handle": "knirps-9532011000",
+      "variant": "68681296937210"
+    },
+    {
+      "sku": null,
+      "title": "משקל דיגיטלי למזוודות עד 40 ק״ג",
+      "model": null,
+      "issues": [],
+      "handle": "משקל-דיגיטלי-למזוודות-עד-40-ק-ג",
+      "variant": "68652510281978",
+      "unresolved": "אין מק״ט בגלריה"
+    }
+  ]
+}

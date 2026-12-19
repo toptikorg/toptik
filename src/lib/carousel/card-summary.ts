@@ -7,3 +7,13 @@ export function productCardSummary(description: string, limit = 180): string {
   const word = bounded.lastIndexOf(" ");
   return `${(word > limit / 2 ? bounded.slice(0, word) : bounded).trimEnd()}…`;
 }
+
+/** Only an explicit, exact catalog number can opt a card into reviewed copy. */
+export function reviewedProductCardSummary(
+  catalogNumber: string | null | undefined,
+  copy: Readonly<Record<string, { readonly text: string }>>,
+): string {
+  return catalogNumber && Object.hasOwn(copy, catalogNumber)
+    ? copy[catalogNumber].text
+    : "";
+}

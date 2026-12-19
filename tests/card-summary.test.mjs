@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 const source = await readFile(new URL('../src/lib/carousel/card-summary.ts', import.meta.url), 'utf8');
-const { productCardSummary } = await import(`data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(source)).toString('base64')}`);
+const { productCardSummary, reviewedProductCardSummary } = await import(`data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(source)).toString('base64')}`);
 
 test('short product copy is unchanged and long specifications stay available to the caller', () => {
   const intro = 'תיק נסיעות קל עם רצועת כתף.';
@@ -28,7 +28,18 @@ test('handles empty and nonbreaking single-word Unicode safely', () => {
 test('every screen size starts with the short intro and keeps the full description one click away', async () => {
   const grid = await readFile(new URL('../src/components/carousel/CarouselGrid.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/app/globals.css', import.meta.url), 'utf8');
-  assert.match(grid, /<p className="catalog-card-description">\{productCardSummary\(description\)\}<\/p>/);
+  assert.match(grid, /<p className="catalog-card-description">\{shortDescription\}<\/p>/);
   assert.match(grid, /<summary>לתיאור המלא<\/summary>\s*<div className="catalog-card-description">\{description\}<\/div>/);
   assert.doesNotMatch(`${grid}\n${css}`, /catalog-card-description--desktop|catalog-card-mobile-description/);
+});
+
+test('reviewed copy uses an own, exact SKU, and never fabricates a full description', async () => {
+  const reviewed = { 'SKU-001': { text: 'נוסח שנבדק לכרטיס' } };
+  assert.equal(reviewedProductCardSummary('SKU-001', reviewed), reviewed['SKU-001'].text);
+  for (const code of ['sku-001', 'SKU-00', 'constructor', '__proto__', '', null]) {
+    assert.equal(reviewedProductCardSummary(code, reviewed), '');
+  }
+  const grid = await readFile(new URL('../src/components/carousel/CarouselGrid.tsx', import.meta.url), 'utf8');
+  assert.match(grid, /reviewedProductCardSummary\(item\.catalogNumber, buyerCardCopy\) \|\| productCardSummary\(description\)/);
+  assert.match(grid, /\{description && <details className="catalog-card-full-description">/);
 });
