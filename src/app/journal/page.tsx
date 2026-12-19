@@ -92,6 +92,9 @@ export default async function JournalArchivePage() {
         <nav className={styles.storeGuides} aria-labelledby="needs-heading" dir="rtl" style={{ textAlign: "right" }}>
           <h2 id="needs-heading">מה תרצו לקחת איתכם?</h2>
           <ul>
+            <li><Link href="/journal/suitcase-types-compared">ההבדלים בין סוגי המזוודות</Link></li>
+            <li><Link href="/journal/how-to-spot-a-good-suitcase">8 בדיקות לזיהוי מזוודה טובה</Link></li>
+            <li><Link href="/journal/lightweight-suitcases-brand-comparison">מזוודות קלות לפי משקל ונפח</Link></li>
             <li><Link href="/journal/samsonite-intuo-vs-upscape-hard-suitcases">מזוודה קשיחה של סמסונייט לפי משקל ונפח</Link></li>
             <li><Link href="/journal/american-tourister-deep-dive-vs-nitestream-soft-luggage">מזוודת בד קלה או יותר מקום לאריזה?</Link></li>
             <li><Link href="/journal/choosing-suitcase-for-home-space">בחירת מזוודה לפי המקום בארון</Link></li>
