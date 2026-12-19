@@ -21,6 +21,7 @@ export const fieldGuides: readonly GalleryArticle[] = topics.flatMap((topic) =>
         </video><figcaption>{topic.filmTitle}</figcaption>
       </figure> : undefined}>
         {gallery && topic.key === "cabin" && <p><Link href="/journal/samsonite-carry-on-55-sku-dimensions">כל דגמי הטרולי של סמסונייט בעומק 20 ס״מ, לפי צבע</Link></p>}
+        {gallery && topic.key === "extras" && <p>בחנות: <a href="https://www.toptik.co.il/products/rainbow-luggage-strap">רצועה צבעונית למזוודה</a> · <a href="https://www.toptik.co.il/products/luggage-name-tag">תג שם למזוודה</a></p>}
         <p><Link href={`/journal/${gallery ? "pack-" : "view-"}${topic.key}`}>{other.title}</Link></p>
       </GuideBody>,
     };
