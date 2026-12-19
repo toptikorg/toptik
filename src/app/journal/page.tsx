@@ -93,6 +93,7 @@ export default async function JournalArchivePage() {
           <h2 id="needs-heading">מה תרצו לקחת איתכם?</h2>
           <ul>
             <li><Link href="/journal/suitcase-types-compared">ההבדלים בין סוגי המזוודות</Link></li>
+            <li><Link href="/journal/luxury-suitcases-compared">מזוודות יוקרה: Porsche Design, Bric’s או RIMOWA</Link></li>
             <li><Link href="/journal/how-to-spot-a-good-suitcase">8 בדיקות לזיהוי מזוודה טובה</Link></li>
             <li><Link href="/journal/lightweight-suitcases-brand-comparison">מזוודות קלות לפי משקל ונפח</Link></li>
             <li><Link href="/journal/samsonite-intuo-vs-upscape-hard-suitcases">מזוודה קשיחה של סמסונייט לפי משקל ונפח</Link></li>

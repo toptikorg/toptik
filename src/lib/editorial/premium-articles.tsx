@@ -1,8 +1,46 @@
+import Link from "next/link";
 import type { GalleryArticle } from "./gallery-articles";
 import stories from "./premium-stories.json";
+import readerGuideData from "./reader-guides.json";
+import { GuideBody, guideReadingMinutes, storeGuideUrl } from "./guide-body";
+import { premiumNeeds, type PremiumGuide } from "./premium-needs";
 import { EditorialProductLink } from '@/components/editorial/EditorialProductReference';
 
-export const premiumArticles: readonly GalleryArticle[] = stories.map((story) => ({
+const storeUrl = (path: string) => `https://www.toptik.co.il/${path}`;
+
+/** Each link answers one need of this reader and opens the exact store product. */
+function PremiumPicks({ guide }: { guide: PremiumGuide }) {
+  return <section>
+    <h2>{guide.picksHeading}</h2>
+    <ul>{guide.picks.map((item) => <li key={item.handle}>
+      {item.need}: <EditorialProductLink href={storeUrl(`products/${item.handle}`)}>{item.label}</EditorialProductLink>
+    </li>)}</ul>
+  </section>;
+}
+
+function PremiumStore() {
+  return <section>
+    <h2>לראות, להרים ולפתוח לפני שקונים</h2>
+    <p>טופ תיק פועלת מאז 1984, עם שלושה סניפים בתל אביב ומשלוחים לכל הארץ. בסניף אפשר לבדוק את הגלגלים, הידית והחלוקה הפנימית ביד. <a href={storeUrl("pages/contact")}>שאלו אותנו באיזה סניף הדגם נמצא</a> לפני שמגיעים.</p>
+    <p><a href={storeUrl("collections/brics")}>כל דגמי Bric’s</a> · <a href={storeUrl("collections/mandarina-duck")}>כל דגמי Mandarina Duck</a></p>
+  </section>;
+}
+
+const luxury = premiumNeeds["luxury-suitcases-compared"];
+const luxuryHero = readerGuideData.products["8"];
+
+const luxuryArticle: GalleryArticle = {
+  slug: "luxury-suitcases-compared", category: "נסיעות פרימיום ולייף־סטייל",
+  title: luxury.title, description: luxury.description, standfirst: luxury.intro,
+  publishedAt: "2026-12-19", updatedAt: "2026-12-19", readingMinutes: guideReadingMinutes(luxury),
+  byline: "מערכת מגזין טופ תיק", sourceUrls: [storeGuideUrl(luxury.guide)],
+  hero: { ...luxuryHero, caption: luxuryHero.alt },
+  content: <GuideBody guide={luxury} media={<PremiumPicks guide={luxury} />}>
+    <PremiumStore />
+  </GuideBody>,
+};
+
+const storyArticles: readonly GalleryArticle[] = stories.map((story) => ({
   slug: story.slug,
   category: "נסיעות פרימיום ולייף־סטייל",
   title: story.title,
@@ -34,3 +72,16 @@ export const premiumArticles: readonly GalleryArticle[] = stories.map((story) =>
     <p><a href={story.related.url}>{story.related.title}</a> במרכז המידע של החנות.</p>
   </>,
 }));
+
+export const premiumArticles: readonly GalleryArticle[] = [luxuryArticle, ...storyArticles.map((article) => {
+  const guide = premiumNeeds[article.slug];
+  return guide ? {
+    ...article, title: guide.title, description: guide.description, standfirst: guide.intro,
+    updatedAt: "2026-12-19", readingMinutes: guideReadingMinutes(guide), sourceUrls: guide.sources ?? article.sourceUrls,
+    content: <GuideBody guide={guide} media={<PremiumPicks guide={guide} />}>
+      <PremiumStore />
+      <p>תנאי כרטיסים, תעריפים והטבות משתנים. בדקו אותם מול הספק לפני ההזמנה.</p>
+      <p><Link href="/journal/luxury-suitcases-compared">{luxury.title}</Link></p>
+    </GuideBody>,
+  } : article;
+})];

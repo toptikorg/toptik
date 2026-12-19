@@ -644,6 +644,12 @@ const latinWords = (title: string) => new Set(title.toLowerCase().match(/[a-z][a
 
 // Reviewed relationships complement the lexical scorer.
 const REVIEWED_RELATED: Record<string, string[]> = {
+  "luxury-suitcases-compared": ["business-first-class-choose", "brics-bellagio-legacy-cream-inside", "travel-concierge-how-to"],
+  "business-first-class-choose": ["luxury-suitcases-compared", "lounge-access-couples-family"],
+  "lounge-access-couples-family": ["luxury-suitcases-compared", "business-first-class-choose"],
+  "travel-concierge-how-to": ["luxury-suitcases-compared", "premium-hotels-benefits"],
+  "premium-hotels-benefits": ["luxury-suitcases-compared"],
+  "italian-travel-style": ["luxury-suitcases-compared"],
   "suitcase-types-compared": ["how-to-spot-a-good-suitcase", "lightweight-suitcases-brand-comparison", "samsonite-hard-vs-soft-intuo-vs-urbify"],
   "how-to-spot-a-good-suitcase": ["suitcase-types-compared", "lightweight-suitcases-brand-comparison"],
   "lightweight-suitcases-brand-comparison": ["suitcase-types-compared", "how-to-spot-a-good-suitcase", "samsonite-c-lite-curv-vs-intuo-large-suitcases"],
