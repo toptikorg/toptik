@@ -54,18 +54,18 @@ export default async function CarouselPage() {
     redirect("/");
   }
 
-  const [firstImage, payload] = await Promise.all([
-    getFirstGalleryImageHint(),
-    getPublicCarouselPayload().catch((error) => {
-      console.error("Carousel public catalog failed", error);
-      return null;
-    }),
-  ]);
-  const catalog = payload && !isUnavailableCarouselPayload(payload) ? payload : null;
+  const catalogRequest = getPublicCarouselPayload().catch((error) => {
+    console.error("Carousel public catalog failed", error);
+    return null;
+  });
+  const firstImage = await getFirstGalleryImageHint();
   if (firstImage) {
     preload(firstImage.regular, { as: "image", fetchPriority: "high", media: firstImage.compact ? `not all and ${COMPACT_CARD_MEDIA}` : undefined });
     if (firstImage.compact) preload(firstImage.compact, { as: "image", fetchPriority: "high", media: COMPACT_CARD_MEDIA });
   }
+
+  const payload = await catalogRequest;
+  const catalog = payload && !isUnavailableCarouselPayload(payload) ? payload : null;
 
   return (
     <>
@@ -75,8 +75,8 @@ export default async function CarouselPage() {
         dangerouslySetInnerHTML={{ __html: jsonLdString(carouselStructuredData()) }}
       />
       <CarouselPageClient />
-      <CarouselBuyerNeeds payload={catalog} />
       <GalleryContentSections />
+      <CarouselBuyerNeeds payload={catalog} />
       <SamsoniteFilms />
       <ReaderGuideIndex section="gallery" />
       <nav dir="rtl" aria-labelledby="choose-by-use" style={{ textAlign: "right", background: "#f5f2ed", color: "#252220", padding: "24px max(5%, 18px)", lineHeight: 1.9 }}>
