@@ -15,6 +15,7 @@ export type GalleryVideo = {
   durationSeconds?: number;
   firstPublishedOn: string;
   collection?: { name: string; url: string };
+  listingCta?: "collection";
   products: readonly VideoProduct[];
 };
 
@@ -59,6 +60,7 @@ export const galleryVideos: readonly GalleryVideo[] = [
   "description": "תיקים בגוונים בהירים וכהים, תיקי גב ומזוודות מסודרים זה לצד זה בסיור המצולם בחנות מנדרינה דאק בפירנצה. הסרטון מאפשר להתרשם מהצבעוניות ומהתצוגה לפני המעבר למבחר המותג בחנות טופ תיק. הדגמים שבסרטון אינם מעידים על המלאי בישראל.",
   "transcript": "סיור בחנות מנדרינה דאק בפירנצה. על המדפים תיקים בצבעים שונים, תיקי גב ומזוודות. המצלמה עוברת בין אזורי התצוגה ומראה את חלל החנות.",
   "transcriptLabel": "תיאור חזותי של הסרטון",
+  "listingCta": "collection",
   "collection": {
     "name": "למבחר מנדרינה דאק בטופ תיק בישראל",
     "url": "https://www.toptik.co.il/collections/mandarina-duck"

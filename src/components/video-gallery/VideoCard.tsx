@@ -4,6 +4,8 @@ import { VideoPlayer } from "./VideoPlayer";
 import styles from "./VideoGallery.module.css";
 
 export function VideoCard({ video, detail = false }: { video: GalleryVideo; detail?: boolean }) {
+  const listingCollection = !detail && video.listingCta === "collection" ? video.collection : undefined;
+
   return (
     <article className={`${styles.card} ${detail ? styles.detailCard : ""}`}>
       <div className={styles.player}>
@@ -20,7 +22,9 @@ export function VideoCard({ video, detail = false }: { video: GalleryVideo; deta
           <p><a href={video.collection.url}>{video.collection.name}</a></p>
         )}
         <div className={styles.actions} aria-label="קישורי רכישה">
-          {video.products.map((product) => (
+          {listingCollection ? (
+            <a href={listingCollection.url} className={styles.buy}>{listingCollection.name}</a>
+          ) : video.products.map((product) => (
             <a key={product.url} href={product.url} data-product-name={product.name} data-video-id={video.slug} className={styles.buy}>
               לרכישת {product.name}
             </a>
