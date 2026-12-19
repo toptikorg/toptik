@@ -1,0 +1,158 @@
+[
+  {
+    "title": "תיק צד לטלפון וארנק",
+    "guide": "/journal/shoulder-crossbody-or-backpack",
+    "products": [
+      {
+        "sku": "P10QMTV1651",
+        "handle": "p10qmtv1651",
+        "variantId": "67616600621306"
+      },
+      {
+        "sku": "P10OXT01001",
+        "handle": "p10oxt01001",
+        "variantId": "67616638599418"
+      },
+      {
+        "sku": "P10QMT28651",
+        "handle": "p10qmt28651",
+        "variantId": "67616513261818"
+      },
+      {
+        "sku": "P10QMT58651",
+        "handle": "p10qmt58651",
+        "variantId": "67621581717754"
+      }
+    ]
+  },
+  {
+    "title": "תיק שנכנס בו דף A4",
+    "guide": "/journal/pack-work",
+    "products": [
+      {
+        "sku": "P10FZT7208Q",
+        "handle": "p10fzt7208q",
+        "variantId": "67636210499834"
+      },
+      {
+        "sku": "P10QMT17A46",
+        "handle": "p10qmt17a46",
+        "variantId": "67621581455610"
+      },
+      {
+        "sku": "P10TKTZ427D",
+        "handle": "תיק-גב-מעור-mandarina-duck-md20-leather-tktz4-בצבע-חום-indian-tan",
+        "variantId": "68132658315514"
+      },
+      {
+        "sku": "KT009004",
+        "handle": "samsonite-guardit-classy-2-0-15-6-black-kt009004",
+        "variantId": "50149301584122"
+      }
+    ]
+  },
+  {
+    "title": "תיק גב למחשב",
+    "guide": "/journal/samsonite-laptop-backpacks-pro-dlx-6-vs-biz2go-vs-guardit",
+    "products": [
+      {
+        "sku": "KI109005",
+        "handle": "samsonite-biz2go-15-6-black-ki109005",
+        "variantId": "50148797251834"
+      },
+      {
+        "sku": "KM209008",
+        "handle": "km209008",
+        "variantId": "67620374872314"
+      },
+      {
+        "sku": "MK609005",
+        "handle": "american-tourister-at-work-nxt-17-3-black-mk609005",
+        "variantId": "50148793024762"
+      },
+      {
+        "sku": "KR209001",
+        "handle": "תיק-גב-למחשב-14-1-אינץ-samsonite-guardit-3-0-בצבע-שחור",
+        "variantId": "67936404111610"
+      }
+    ]
+  },
+  {
+    "title": "טרולי בעומק 20 ס״מ",
+    "guide": "/journal/samsonite-carry-on-55-sku-dimensions",
+    "products": [
+      {
+        "sku": "KL909001",
+        "handle": "samsonite-intuo-55-black-kl909001",
+        "variantId": "50148815044858"
+      },
+      {
+        "sku": "KJ109001",
+        "handle": "samsonite-upscape-55-black-kj109001",
+        "variantId": "50223209677050"
+      },
+      {
+        "sku": "P10OSV0116Q",
+        "handle": "p10osv0116q",
+        "variantId": "67616503824634"
+      },
+      {
+        "sku": "P10OTV0108Q",
+        "handle": "p10otv0108q",
+        "variantId": "67616641057018"
+      }
+    ]
+  },
+  {
+    "title": "מזוודה גדולה",
+    "guide": "/journal/samsonite-c-lite-curv-vs-intuo-large-suitcases",
+    "products": [
+      {
+        "sku": "BAH08454.001",
+        "handle": "bah08454-001",
+        "variantId": "50083959177466"
+      },
+      {
+        "sku": "BXL58145.101",
+        "handle": "bxl58145-101",
+        "variantId": "50083959668986"
+      },
+      {
+        "sku": "KO709007",
+        "handle": "samsonite-urbify-78-black-ko709007",
+        "variantId": "50148831789306"
+      },
+      {
+        "sku": "P10OTV0408Q",
+        "handle": "p10otv0408q",
+        "variantId": "67616641810682"
+      }
+    ]
+  },
+  {
+    "title": "תיק רחצה ואיפור",
+    "guide": "/journal/mandarina-duck-pouches-toiletry-compared",
+    "products": [
+      {
+        "sku": "P10OUN01-A89-TU",
+        "handle": "p10oun01-a89-tu",
+        "variantId": "50083959963898"
+      },
+      {
+        "sku": "P10OTN01651",
+        "handle": "p10otn01651",
+        "variantId": "67616640860410"
+      },
+      {
+        "sku": "P10OSN0205J",
+        "handle": "p10osn0205j",
+        "variantId": "67616503759098"
+      },
+      {
+        "sku": "P10QMN01B09",
+        "handle": "p10qmn01b09",
+        "variantId": "67616511459578"
+      }
+    ]
+  }
+]
