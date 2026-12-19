@@ -1,3 +1,4 @@
+import { buildRelatedIndex } from "./related-articles";
 import { fieldGuides } from "./field-guides";
 import { readerGuides } from "./reader-guides";
 import { knirpsArticles } from "./knirps-articles";
@@ -634,33 +635,24 @@ export function getGalleryArticle(slug: string): GalleryArticle | undefined {
   return publishableGalleryArticles.find((article) => article.slug === slug);
 }
 
-// Up to `limit` other publishable articles, ranked by relevance: shared brand or
+// Up to three other publishable articles, ranked by relevance: shared brand or
 // model words in the title (Latin words, e.g. "Samsonite", "Intuo") weigh most,
-// then a shared category; ties keep catalogue order, so the result is stable.
+// then a shared category. Ties go to the article with the fewest incoming links.
 const latinWords = (title: string) => new Set(title.toLowerCase().match(/[a-z][a-z'’-]{3,}/g) ?? []);
 
-export function getRelatedGalleryArticles(slug: string, limit = 3): GalleryArticle[] {
-  const current = getGalleryArticle(slug);
-  if (!current) return [];
-  const words = latinWords(current.title);
-  const scored = publishableGalleryArticles
-    .filter((article) => article.slug !== slug)
-    .map((article, index) => {
-      const shared = [...latinWords(article.title)].filter((word) => words.has(word)).length;
-      return { article, index, score: shared * 2 + (article.category === current.category ? 1 : 0) };
-    });
-  scored.sort((a, b) => b.score - a.score || a.index - b.index);
-  // Reviewed relationships complement the lexical scorer. Distinct slugs keep
-  // the existing related-article list free of duplicate links.
-  const reviewed: Record<string, string[]> = {
-    "samsonite-intuo-sizes-55-69-81": ["samsonite-intuo-55-vs-easy-access"],
-    "samsonite-intuo-55-vs-easy-access": ["samsonite-intuo-sizes-55-69-81", "samsonite-carry-on-55-sku-dimensions"],
-    "samsonite-intuo-vs-upscape-hard-suitcases": ["samsonite-intuo-sizes-55-69-81"],
-    "carryon-packing-rehearsal": ["samsonite-carry-on-55-sku-dimensions"],
-  };
-  const candidates = [...(reviewed[slug] ?? []).flatMap(key => {
-    const article = getGalleryArticle(key);
-    return article && article.slug !== slug ? [article] : [];
-  }), ...scored.map(({ article }) => article)];
-  return [...new Map(candidates.map(article => [article.slug, article])).values()].slice(0, limit);
+// Reviewed relationships complement the lexical scorer.
+const REVIEWED_RELATED: Record<string, string[]> = {
+  "samsonite-intuo-sizes-55-69-81": ["samsonite-intuo-55-vs-easy-access"],
+  "samsonite-intuo-55-vs-easy-access": ["samsonite-intuo-sizes-55-69-81", "samsonite-carry-on-55-sku-dimensions"],
+  "samsonite-intuo-vs-upscape-hard-suitcases": ["samsonite-intuo-sizes-55-69-81"],
+  "carryon-packing-rehearsal": ["samsonite-carry-on-55-sku-dimensions"],
+};
+
+const relatedReader = buildRelatedIndex(publishableGalleryArticles, {
+  words: (article) => latinWords(article.title),
+  reviewed: REVIEWED_RELATED,
+});
+
+export function getRelatedGalleryArticles(slug: string): GalleryArticle[] {
+  return relatedReader(slug);
 }
