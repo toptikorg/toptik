@@ -1,6 +1,5 @@
 import { shopperCardTitle, sharedStoreTitle } from "@/lib/carousel/shopper-card-title";
-import { getPublicCarouselPayload } from "@/lib/carousel/public-payload";
-import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
+import type { CarouselPayload } from "@/lib/carousel/types";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
 import { STORE_BRANDS, STORE_MAIN_CATEGORIES } from "@/lib/editorial/store-categories";
 
@@ -11,10 +10,9 @@ import { STORE_BRANDS, STORE_MAIN_CATEGORIES } from "@/lib/editorial/store-categ
 // a verified store link is listed without a purchase link, never with a guess.
 type IndexEntry = { readonly key: string; readonly title: string; readonly href: string | null };
 
-async function loadEntries(): Promise<readonly IndexEntry[]> {
+function loadEntries(payload: CarouselPayload | null): readonly IndexEntry[] {
   try {
-    const payload = await getPublicCarouselPayload();
-    if (isUnavailableCarouselPayload(payload)) return [];
+    if (!payload) return [];
     const seenHrefs = new Map<string, number>();
     const seenTitles = new Set<string>();
     const entries: IndexEntry[] = [];
@@ -45,8 +43,8 @@ async function loadEntries(): Promise<readonly IndexEntry[]> {
   }
 }
 
-export async function CarouselStoreIndex() {
-  const entries = await loadEntries();
+export function CarouselStoreIndex({ payload }: { payload: CarouselPayload | null }) {
+  const entries = loadEntries(payload);
   return (
     <section className="carousel-store-index" aria-labelledby="carousel-store-index-heading" dir="rtl" data-carousel-store-index="">
       <details>

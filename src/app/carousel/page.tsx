@@ -10,7 +10,9 @@ import { getFirstGalleryImageHint } from "@/lib/carousel/first-image-hint";
 import { COMPACT_CARD_MEDIA } from "@/lib/carousel/trim-src";
 import { GalleryContentSections } from "@/components/carousel/GalleryContentSections";
 import { CarouselStoreIndex } from "@/components/carousel/CarouselStoreIndex";
-import { Suspense } from "react";
+import { CarouselBuyerNeeds } from "@/components/carousel/CarouselBuyerNeeds";
+import { getPublicCarouselPayload } from "@/lib/carousel/public-payload";
+import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
 import { isCarouselEnabled } from "@/lib/carousel/feature-flag";
 import {
   CAROUSEL_DESCRIPTION,
@@ -52,11 +54,18 @@ export default async function CarouselPage() {
     redirect("/");
   }
 
+  const catalogRequest = getPublicCarouselPayload().catch((error) => {
+    console.error("Carousel public catalog failed", error);
+    return null;
+  });
   const firstImage = await getFirstGalleryImageHint();
   if (firstImage) {
     preload(firstImage.regular, { as: "image", fetchPriority: "high", media: firstImage.compact ? `not all and ${COMPACT_CARD_MEDIA}` : undefined });
     if (firstImage.compact) preload(firstImage.compact, { as: "image", fetchPriority: "high", media: COMPACT_CARD_MEDIA });
   }
+
+  const payload = await catalogRequest;
+  const catalog = payload && !isUnavailableCarouselPayload(payload) ? payload : null;
 
   return (
     <>
@@ -67,6 +76,7 @@ export default async function CarouselPage() {
       />
       <CarouselPageClient />
       <GalleryContentSections />
+      <CarouselBuyerNeeds payload={catalog} />
       <SamsoniteFilms />
       <ReaderGuideIndex section="gallery" />
       <nav dir="rtl" aria-labelledby="choose-by-use" style={{ textAlign: "right", background: "#f5f2ed", color: "#252220", padding: "24px max(5%, 18px)", lineHeight: 1.9 }}>
@@ -86,9 +96,7 @@ export default async function CarouselPage() {
         <p style={{ marginBottom: 12 }}>צפו בפתיחת התאים ובהרחבת המזוודות לפני שתבחרו דגם.</p>
         <Link href="/videos" style={{ display: "inline-block", padding: "12px 20px", background: "#1d2626", color: "#fff", fontWeight: 700 }}>לגלריית הסרטונים</Link>
       </section>
-      <Suspense fallback={null}>
-        <CarouselStoreIndex />
-      </Suspense>
+      <CarouselStoreIndex payload={catalog} />
       <footer className="carousel-footer-links" aria-label="קישורי שירות בגלריה" dir="rtl">
         <Link href="/accessibility">הצהרת נגישות</Link>
         <Link className="carousel-footer-home" href="https://www.toptik.co.il/">חזרה לחנות</Link>
