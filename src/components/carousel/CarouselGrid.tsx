@@ -126,7 +126,7 @@ export function CatalogCard({
   const purchaseUrl = purchaseUrlFor(item.catalogNumber, item.shopifyLink);
   const description = descriptionWithoutCatalogNumber(item.description, catalog);
 
-  const shortDescription = reviewedProductCardSummary(item.catalogNumber, buyerCardCopy) || productCardSummary(description);
+  const shortDescription = reviewedProductCardSummary(item.catalogNumber, buyerCardCopy, item.shopifyLink) || productCardSummary(description);
 
   const namedSwatches = swatches.some(swatch => !swatch.hex);
   const colorChooser = interactive && swatches.length > 0 && (

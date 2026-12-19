@@ -40,6 +40,17 @@ test('reviewed copy uses an own, exact SKU, and never fabricates a full descript
     assert.equal(reviewedProductCardSummary(code, reviewed), '');
   }
   const grid = await readFile(new URL('../src/components/carousel/CarouselGrid.tsx', import.meta.url), 'utf8');
-  assert.match(grid, /reviewedProductCardSummary\(item\.catalogNumber, buyerCardCopy\) \|\| productCardSummary\(description\)/);
+  assert.match(grid, /reviewedProductCardSummary\(item\.catalogNumber, buyerCardCopy, item\.shopifyLink\) \|\| productCardSummary\(description\)/);
   assert.match(grid, /\{description && <details className="catalog-card-full-description">/);
+});
+
+test('only the two verified RIMOWA variants resolve a serial when a gallery SKU is absent', () => {
+  const bronze = {handle:'rimowa-aluminum-business-case-bronze', variantId:'68681439478010'};
+  const silver = {handle:'rimowa-aluminum-business-case-silver', variantId:'68681676226810'};
+  const copy = {'910.07':{text:'ברונזה'}, '900.12.00.0':{text:'כסוף'}};
+  assert.equal(reviewedProductCardSummary(null, copy, bronze), 'ברונזה');
+  assert.equal(reviewedProductCardSummary(null, copy, silver), 'כסוף');
+  assert.equal(reviewedProductCardSummary(null, copy, {...bronze, variantId:silver.variantId}), '');
+  assert.equal(reviewedProductCardSummary(null, copy, {handle:bronze.handle}), '');
+  assert.equal(reviewedProductCardSummary('UNKNOWN', copy, bronze), '');
 });

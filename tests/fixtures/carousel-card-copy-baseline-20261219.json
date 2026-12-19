@@ -4444,7 +4444,7 @@
     {
       "sku": null,
       "title": "תיק עסקים מאלומיניום RIMOWA בצבע ברונזה",
-      "model": null,
+      "model": "910.07",
       "issues": [
         "short",
         "duplicate",
@@ -4452,12 +4452,12 @@
       ],
       "handle": "rimowa-aluminum-business-case-bronze",
       "variant": "68681439478010",
-      "unresolved": "אין מק״ט בגלריה"
+      "reviewedSku": "910.07"
     },
     {
       "sku": null,
       "title": "תיק עסקים מאלומיניום RIMOWA בצבע כסוף",
-      "model": null,
+      "model": "900.12.00.0",
       "issues": [
         "short",
         "duplicate",
@@ -4465,7 +4465,7 @@
       ],
       "handle": "rimowa-aluminum-business-case-silver",
       "variant": "68681676226810",
-      "unresolved": "אין מק״ט בגלריה"
+      "reviewedSku": "900.12.00.0"
     },
     {
       "sku": "V21998",

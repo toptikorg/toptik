@@ -6,11 +6,11 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), '
 const baseline = read('./fixtures/carousel-card-copy-baseline-20261219.json');
 const copy = read('../src/lib/carousel/buyer-card-copy.json');
 const normalize = (s) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
-const bySku = new Map(baseline.items.filter((entry) => entry.sku).map((entry) => [entry.sku, entry]));
+const bySku = new Map(baseline.items.filter((entry) => entry.sku || entry.reviewedSku).map((entry) => [entry.sku || entry.reviewedSku, entry]));
 
 test('baseline preserves overlapping counts and one distinct active product per present SKU', () => {
   assert.equal(baseline.items.length, baseline.active);
-  assert.equal(bySku.size, baseline.items.filter((entry) => entry.sku).length);
+  assert.equal(bySku.size, baseline.items.filter((entry) => entry.sku || entry.reviewedSku).length);
   for (const [issue, count] of Object.entries(baseline.counts)) {
     assert.equal(baseline.items.filter((entry) => entry.issues.includes(issue)).length, count, issue);
   }
