@@ -73,6 +73,8 @@ export default async function CarouselPage() {
         <h2 id="choose-by-use">איך בוחרים מזוודה או תיק לנסיעה?</h2>
         <p>לעלייה למטוס, השוו את המידות החיצוניות של הטרולי למידות שמותרות בכרטיס הטיסה שלכם. נוסעים עם מחשב? בדקו אם יש לו תא נפרד שאפשר לפתוח בלי לפתוח את כל התיק.</p>
         <ul style={{ listStyle: "disc", paddingInlineStart: 20, textDecoration: "underline" }}>
+          <li><Link href="/journal/suitcase-types-compared">מה ההבדלים בין סוגי המזוודות?</Link></li>
+          <li><Link href="/journal/lightweight-suitcases-brand-comparison">איזו מזוודה גדולה היא הקלה ביותר?</Link></li>
           <li><Link href="/journal/brics-bellagio-legacy-cream-inside">איך נראית החלוקה הפנימית במזוודת בריקס בלג׳יו?</Link></li>
           <li><Link href="/journal/samsonite-hard-vs-soft-intuo-vs-urbify">מזוודה קשיחה או רכה של סמסונייט?</Link></li>
           <li><Link href="/journal/mandarina-duck-suitcases-comparison">השוואת מזוודות מנדרינה דאק לפי סוג הנסיעה</Link></li>

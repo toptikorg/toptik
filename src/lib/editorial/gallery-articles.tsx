@@ -17,6 +17,7 @@ import { practicalArticles } from "./practical-articles";
 import { collectionArticles } from "./collection-articles";
 import { comparisonArticles } from "./comparison-articles";
 import { suitcaseArticles } from "./suitcase-articles";
+import { searchGuides } from "./search-guides";
 import { ArticleProductCards } from "@/components/editorial/ArticleProductCards";
 import type { StoreCategoryLink } from "./store-categories";
 
@@ -313,6 +314,7 @@ export const galleryArticles: readonly GalleryArticle[] = [
   ...revivalMoireArticles,
   ...hunterMoireArticles,
   ...comparisonArticles,
+  ...searchGuides,
   ...suitcaseArticles,
   ...productGuideArticles,
   ...knirpsArticles,
@@ -642,6 +644,11 @@ const latinWords = (title: string) => new Set(title.toLowerCase().match(/[a-z][a
 
 // Reviewed relationships complement the lexical scorer.
 const REVIEWED_RELATED: Record<string, string[]> = {
+  "suitcase-types-compared": ["how-to-spot-a-good-suitcase", "lightweight-suitcases-brand-comparison", "samsonite-hard-vs-soft-intuo-vs-urbify"],
+  "how-to-spot-a-good-suitcase": ["suitcase-types-compared", "lightweight-suitcases-brand-comparison"],
+  "lightweight-suitcases-brand-comparison": ["suitcase-types-compared", "how-to-spot-a-good-suitcase", "samsonite-c-lite-curv-vs-intuo-large-suitcases"],
+  "samsonite-hard-vs-soft-intuo-vs-urbify": ["suitcase-types-compared"],
+  "samsonite-c-lite-curv-vs-intuo-large-suitcases": ["lightweight-suitcases-brand-comparison"],
   "samsonite-intuo-sizes-55-69-81": ["samsonite-intuo-55-vs-easy-access"],
   "samsonite-intuo-55-vs-easy-access": ["samsonite-intuo-sizes-55-69-81", "samsonite-carry-on-55-sku-dimensions"],
   "samsonite-intuo-vs-upscape-hard-suitcases": ["samsonite-intuo-sizes-55-69-81"],
