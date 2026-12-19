@@ -24,3 +24,11 @@ test('handles empty and nonbreaking single-word Unicode safely', () => {
   assert.equal(Array.from(summary).length, 181);
   assert.ok(!summary.includes('\uFFFD'));
 });
+
+test('every screen size starts with the short intro and keeps the full description one click away', async () => {
+  const grid = await readFile(new URL('../src/components/carousel/CarouselGrid.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/app/globals.css', import.meta.url), 'utf8');
+  assert.match(grid, /<p className="catalog-card-description">\{productCardSummary\(description\)\}<\/p>/);
+  assert.match(grid, /<summary>לתיאור המלא<\/summary>\s*<div className="catalog-card-description">\{description\}<\/div>/);
+  assert.doesNotMatch(`${grid}\n${css}`, /catalog-card-description--desktop|catalog-card-mobile-description/);
+});
