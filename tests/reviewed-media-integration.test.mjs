@@ -45,7 +45,7 @@ test('actual catalog route applies review guard before atomic save or scheduling
  const before={items:[{id:id.itemId,catalogNumber:id.exactGallerySku,shopifyLink:{variantId:id.variantId.split('/').at(-1)},coverImagePath:url,angles:[]}],settings:{}};
  const next=structuredClone(before);next.items[0].angles.push({id:'new',imagePath:url+'?wrong=1'});const calls=[];
  const route=routeFactory.make({NextResponse:{json:(body,{status=200}={})=>({body,status})},authorizeGalleryAdmin:async()=>({ok:true,actorId:owner,authMethod:'session'}),getCarouselPayload:async()=>before,prepareExistingCatalogSave:async b=>b,saveCarouselPayload:async()=>calls.push('write'),scheduleShopifySync:()=>calls.push('copy'),scheduleMediaSyncWakeup:()=>calls.push('media')});
- const response=await route({json:async()=>next});assert.equal(response.status,400);assert.match(response.body.error,/MEDIA_REVIEW_REQUIRED/);assert.deepEqual(calls,[]);assert.equal(before.items[0].angles.length,0);
+ const response=await route({headers:new Headers(),json:async()=>next});assert.equal(response.status,400);assert.match(response.body.error,/MEDIA_REVIEW_REQUIRED/);assert.deepEqual(calls,[]);assert.equal(before.items[0].angles.length,0);
 });
 
 
