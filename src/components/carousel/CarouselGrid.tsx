@@ -11,7 +11,8 @@ import { buildModelSiblingSwatches, colorSwatchStyle, resolveItemSwatches, type 
 import { trimmedProductSrc, CARD_IMG_WIDTH, COMPACT_CARD_IMG_WIDTH, COMPACT_CARD_MEDIA, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
 import { descriptionWithoutCatalogNumber } from "@/lib/carousel/description";
-import { productCardSummary } from "@/lib/carousel/card-summary";
+import { productCardSummary, reviewedProductCardSummary } from "@/lib/carousel/card-summary";
+import buyerCardCopy from "@/lib/carousel/buyer-card-copy.json";
 import { productImageIdentity } from "@/lib/carousel/product-image";
 import { statusLine } from "@/lib/carousel/selection-summary";
 import { carouselRenderKey } from "@/lib/carousel/render-key";
@@ -125,6 +126,8 @@ export function CatalogCard({
   const purchaseUrl = purchaseUrlFor(item.catalogNumber, item.shopifyLink);
   const description = descriptionWithoutCatalogNumber(item.description, catalog);
 
+  const shortDescription = reviewedProductCardSummary(item.catalogNumber, buyerCardCopy, item.shopifyLink) || productCardSummary(description);
+
   const namedSwatches = swatches.some(swatch => !swatch.hex);
   const colorChooser = interactive && swatches.length > 0 && (
     <div className="catalog-card-colors" dir="rtl">
@@ -174,15 +177,15 @@ export function CatalogCard({
         {catalog && <div className="catalog-card-catalog">מספר קטלוגי: {catalog}</div>}
         <div className="catalog-card-main">
           <div className="catalog-card-title">{label}</div>
-          {description && <>
+          {shortDescription && (
             <div className="catalog-card-short-description">
-              <p className="catalog-card-description">{productCardSummary(description)}</p>
-              <details className="catalog-card-full-description">
+              <p className="catalog-card-description">{shortDescription}</p>
+              {description && <details className="catalog-card-full-description">
                 <summary>לתיאור המלא</summary>
                 <div className="catalog-card-description">{description}</div>
-              </details>
+              </details>}
             </div>
-          </>}
+          )}
         </div>
         <div className="catalog-card-actions">
           {purchaseUrl && (
