@@ -21,6 +21,34 @@ export type GalleryVideo = {
 
 export const galleryVideos: readonly GalleryVideo[] = [
   {
+    slug: "brics-bellagio-suitcase-close-up",
+    file: "07-bellagio-suitcase",
+    firstPublishedOn: "2026-12-20",
+    durationSeconds: 28.3,
+    title: "מזוודת יוקרה מקרוב: Bric’s Bellagio בצבע קרם",
+    seoTitle: "מזוודת יוקרה Bric’s Bellagio מקרוב, סרטון",
+    seoDescription: "איך נראית מזוודת יוקרה איטלקית מקרוב? צפו ב־Bric’s Bellagio קרם: פינות עור, תפרים, ידית צד, מנעול TSA, גלגלים והחלוקה מבפנים. 70.5 ס״מ.",
+    liveCopy: ["פינות עור, תפרים, מנעול TSA ומבט פנימה, ב־28 שניות.", "מזוודה בינונית באורך 70.5 ס״מ, עם אפשרות הרחבה."],
+    eyebrow: "מזוודות יוקרה",
+    description: "הסרטון מתקרב לפרטים של מזוודת Bric’s Bellagio בצבע קרם: פינות ורצועות עור חומות, ידית צד, מנעול TSA וארבעה גלגלים. אחר כך המזוודה נפתחת ורואים את הבטנה ואת הכיסים עם הרוכסן. הסרטון ערוך מתמונות היצרן של הדגם.",
+    transcript: "מה רואים, כשמסתכלים על מזוודה מקרוב? פינות ורצועות עור. תפר, אחרי תפר. ידית עור בצד, ומנעול TSA. ארבעה גלגלים. ומבפנים? בטנה, וכיסים עם רוכסן. Bellagio של Bric’s, בצבע קרם. יש מזוודות שצריך לגעת בהן. כתבו לנו, ונגיד באיזה סניף היא נמצאת.",
+    products: [
+      { name: "Bric’s Bellagio 70.5 ס״מ קרם", url: "https://www.toptik.co.il/products/bbg38303014" },
+      { name: "טרולי Bric’s Bellagio 55 ס״מ קרם", url: "https://www.toptik.co.il/products/bbg38301014" },
+    ],
+    editorial: [
+      { heading: "מה המידות של Bellagio 70.5?", text: "המזוודה מודדת 70.5 × 48 × 27 ס״מ. כשפותחים את ההרחבה, העומק גדל ל־31 ס״מ. סכום הצלעות הוא 145.5 ס״מ במצב רגיל ו־149.5 ס״מ בהרחבה. רוב חברות התעופה מגבילות מזוודה לבטן המטוס ל־158 ס״מ, אבל בדקו את הכרטיס שלכם." },
+      { heading: "70.5 או 55: איזו מתאימה לכם?", text: "ה־70.5 נשלחת לבטן המטוס ומתאימה לשבוע של חופשה. הטרולי של 55 ס״מ מודד 55 × 38 × 23 ס״מ ומתאים לסוף שבוע. אם הכרטיס מגביל את העומק ל־20 ס״מ, הוא עמוק מדי לעלייה למטוס." },
+      { heading: "איך שומרים על גימורי העור?", text: "מנגבים במטלית רכה ויבשה, ומייבשים מיד אחרי גשם. צבע קרם מראה סימנים ממסוע המזוודות מהר יותר מצבע כהה. כיסוי למזוודה עוזר למי שטס הרבה." },
+    ],
+    relatedLinks: [
+      { name: "השוואת מזוודות יוקרה: Porsche Design, Bric’s ו־RIMOWA", url: "/journal/luxury-suitcases-compared" },
+      { name: "כמה Bellagio 70.5 מתרחבת, ולמי היא מתאימה?", url: "/journal/brics-bbg38303-details" },
+      { name: "כל דגמי Bric’s בחנות טופ תיק", url: "https://www.toptik.co.il/collections/brics" },
+      { name: "באיזה סניף היא נמצאת? שאלו אותנו", url: "https://www.toptik.co.il/pages/contact" },
+    ],
+  },
+  {
     slug: "brics-bellagio-legacy-cream-inside",
     file: "06-bellagio-legacy",
     firstPublishedOn: "2026-12-07",

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { GalleryArticle } from "./gallery-articles";
 import stories from "./brics-buying-stories.json";
+import { BellagioFilm } from "./BellagioFilm";
 import { EditorialProductLink } from "@/components/editorial/EditorialProductReference";
 
 // Each model guide covers its exact colour SKUs. This keeps colour variants
@@ -13,7 +14,7 @@ export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story
   description: story.description,
   standfirst: story.description,
   publishedAt: "2026-12-06",
-  updatedAt: "2026-12-19",
+  updatedAt: story.family === "BBG38303" ? "2026-12-20" : "2026-12-19",
   readingMinutes: 3,
   byline: "מערכת מגזין טופ תיק",
   sourceUrls: story.sourceUrls,
@@ -23,6 +24,7 @@ export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story
       <h2>{heading}</h2>
       {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
     </section>)}
+    {story.family === "BBG38303" && <BellagioFilm heading="המזוודה מקרוב, בסרטון" text="ב־28 שניות רואים את גימורי העור, את המנעול ואת הגלגלים, ואת שני הצדדים מבפנים." />}
     <section>
       <h2>{story.detailsHeading}</h2>
       <ul>{story.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>

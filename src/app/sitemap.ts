@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/knirps"), lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/"), lastModified: "2026-12-14", changeFrequency: "monthly", priority: 1 },
     { url: absoluteUrl("/carousel"), lastModified: "2026-12-14", changeFrequency: "weekly", priority: 0.9 },
-    { url: absoluteUrl("/videos"), lastModified: "2026-12-14", changeFrequency: "weekly", priority: 0.7 },
+    { url: absoluteUrl("/videos"), lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/journal"), lastModified: latestArticleUpdate, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/accessibility"), lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.3 },
   ];
