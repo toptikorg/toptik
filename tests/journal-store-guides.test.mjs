@@ -11,6 +11,8 @@ async function gallerySlugs() {
   handwritten.push(...[...hubSource.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1]));
   const comparisonSource = await readFile(new URL("../src/lib/editorial/comparison-articles.tsx", import.meta.url), "utf8");
   handwritten.push(...[...comparisonSource.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1]));
+  const secridSource = await readFile(new URL("../src/lib/editorial/secrid-articles.tsx", import.meta.url), "utf8");
+  handwritten.push(...[...secridSource.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1]));
   const fromStories = [];
   for (const file of ["collection-stories.json", "lifestyle-stories.json", "practical-stories.json", "premium-stories.json", "product-guide-stories.json"]) {
     for (const story of await read(file)) fromStories.push(story.slug);

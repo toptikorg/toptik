@@ -11,6 +11,7 @@ import { COMPACT_CARD_MEDIA } from "@/lib/carousel/trim-src";
 import { GalleryContentSections } from "@/components/carousel/GalleryContentSections";
 import { CarouselStoreIndex } from "@/components/carousel/CarouselStoreIndex";
 import { CarouselBuyerNeeds } from "@/components/carousel/CarouselBuyerNeeds";
+import { SecridFinishComparison } from "@/components/carousel/SecridFinishComparison";
 import { getPublicCarouselPayload } from "@/lib/carousel/public-payload";
 import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
 import { isCarouselEnabled } from "@/lib/carousel/feature-flag";
@@ -77,6 +78,7 @@ export default async function CarouselPage() {
       <CarouselPageClient />
       <GalleryContentSections />
       <CarouselBuyerNeeds payload={catalog} />
+      <SecridFinishComparison />
       <SamsoniteFilms />
       <ReaderGuideIndex section="gallery" />
       <nav dir="rtl" aria-labelledby="choose-by-use" style={{ textAlign: "right", background: "#f5f2ed", color: "#252220", padding: "24px max(5%, 18px)", lineHeight: 1.9 }}>

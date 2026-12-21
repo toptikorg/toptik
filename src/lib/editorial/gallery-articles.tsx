@@ -11,6 +11,7 @@ import { suitcaseHomeArticles } from "./suitcase-home-articles";
 import { mandarinaHubArticles } from "./mandarina-hub-articles";
 import type { ReactNode } from "react";
 import { selectionNotes } from "./selection-notes";
+import { secridArticles } from "./secrid-articles";
 import { premiumArticles } from "./premium-articles";
 import { lifestyleArticles } from "./lifestyle-articles";
 import { practicalArticles } from "./practical-articles";
@@ -306,6 +307,7 @@ const samsoniteRespark79MaterialsContent: ReactNode = <>
 </>;
 
 export const galleryArticles: readonly GalleryArticle[] = [
+  ...secridArticles,
   ...readerGuides,
   ...fieldGuides,
   ...bellagioLegacyArticles,
