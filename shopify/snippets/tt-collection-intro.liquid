@@ -1,0 +1,159 @@
+{%- comment -%} שתי שורות פתיחה מתחת לכותרת הקטגוריה. הטקסט המלא נמצא בתחתית העמוד. {%- endcomment -%}
+{%- assign tt_intro = '' -%}
+{%- case handle -%}
+  {%- when 'מזוודות-וטרולי' -%}
+    {%- capture tt_intro -%}בין אם אתם טסים לסוף שבוע עם טרולי לתא הנוסעים ובין אם לחופשה ארוכה עם מזוודה גדולה, כאן תמצאו את המידה שמתאימה לכם. טרולי עלייה למטוס 55 ס״מ, מזוודות בינוניות 65 עד 69 ס״מ ומזוודות גדולות 75 עד 86 ס״מ של סמסונייט, אמריקן טוריסטר, בריקס, מנדרינה דאק ופורשה דיזיין, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'מזוודות-קשיחות' -%}
+    {%- capture tt_intro -%}מזוודה קשיחה שומרת על הבגדים ועל המזכרות גם כשהיא נזרקת על המסוע. אצלנו תמצאו מזוודות קשיחות של סמסונייט, בריקס ומנדרינה דאק וטרולי פורשה דיזיין, מפוליקרבונט, מפוליפרופילן ומ־Curv, בגדלים מ־55 ועד 86 ס״מ, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'מזוודות-רכות' -%}
+    {%- capture tt_intro -%}מזוודה רכה נותנת כיסים חיצוניים וגמישות, ומתאימה למי שאוהב לדחוס עוד משהו ברגע האחרון. אצלנו תמצאו מזוודות רכות וטרולי בד של סמסונייט Urbify ו־Respark, אמריקן טוריסטר Deep Dive ו־Nitestream, מנדרינה דאק Zephyr ו־Eco Coated ובריקס X-Collection, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'מזוודות-גדולות' -%}
+    {%- capture tt_intro -%}מזוודה גדולה מתאימה לחופשה של שבוע ומעלה או לשני אנשים שאורזים יחד, וכדאי לוודא שהיא עומדת ב־23 ק״ג של חברת התעופה. אצלנו תמצאו מזוודות גדולות של סמסונייט, אמריקן טוריסטר, בריקס ומנדרינה דאק בגדלים 75 עד 86 ס״מ, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'מזוודות-בינוניות' -%}
+    {%- capture tt_intro -%}מזוודה בינונית מתאימה לנסיעה של כמה ימים עד שבוע, וקל יותר לסחוב אותה ולאחסן אותה בבית. אצלנו תמצאו מזוודות בינוניות של סמסונייט, אמריקן טוריסטר ומנדרינה דאק בגדלים 65 עד 69 ס״מ, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'מזוודות' -%}
+    {%- capture tt_intro -%}מזוודה לבטן המטוס צריכה להכיל את כל מה שלוקחים לחופשה ולעמוד במגבלת המשקל של חברת התעופה. אצלנו תמצאו מזוודות סמסונייט, אמריקן טוריסטר, בריקס ומנדרינה דאק בגדלים בינוניים 65 עד 69 ס״מ וגדולים 75 עד 86 ס״מ, רבות מהן מתרחבות, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'טרולי-carry-on' -%}
+    {%- capture tt_intro -%}טרולי שעולה איתכם למטוס נשאר צמוד אליכם כל הדרך וחוסך את ההמתנה ליד המסוע בנחיתה. אצלנו תמצאו טרולי עלייה למטוס 55 ס״מ של סמסונייט, מנדרינה דאק, בריקס, אמריקן טוריסטר ופורשה דיזיין, חלקם מתרחבים וחלקם עם פתח קדמי, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'מזוודות-מנדרינה-דאק' -%}
+  {%- capture tt_intro -%}
+    <p>מזוודות וטרולי Mandarina Duck מסדרות Logoduck+, Zephyr, Eco Coated ו־Smile &amp; Go. כאן תמצאו דגמים פעילים עם מידות, משקל ונפח לפי מפרט היצרן, ומשלוח חינם לכל הארץ.</p>
+  {%- endcapture -%}
+{%- when 'samsonite' -%}
+    {%- capture tt_intro -%}מחפשים סמסונייט ישראל? כאן תמצאו מזוודות סמסונייט קשיחות ורכות, טרולי סמסונייט לעלייה למטוס בגודל 55 ס״מ ותיקי סמסונייט למחשב ולנסיעות מהסדרות Intuo, Upscape, Urbify, C-Lite, Respark, Biz2Go, Guardit ו־PRO-DLX 6, עם אחריות לפי תעודת הדגם, משלוח חינם לכל הארץ ואיסוף מ־3 סניפים בתל אביב.{%- endcapture -%}
+  {%- when 'מזוודות-סמסונייט' -%}
+    {%- capture tt_intro -%}מזוודות סמסונייט (Samsonite) וטרולי לעלייה למטוס כוללים דגמים קשיחים ורכים במגוון גדלים. כאן מרוכזים דגמי המזוודות הפעילים של סמסונייט מהסדרות Intuo, Upscape, C-Lite, Urbify ו־Respark, עם מפרטי יצרן ומשלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'תיקי-סמסונייט' -%}
+    {%- capture tt_intro -%}תיקי סמסונייט (Samsonite) מתאימים ליום עבודה, לנסיעות עסקים ולטיסות עם מחשב נייד. כאן מרוכזים התיקים הפעילים מסדרות PRO-DLX 6, Biz2Go, Guardit ו־Mysight, עם מפרטי יצרן ומשלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck' -%}
+    {%- capture tt_intro -%}מנדרינה דאק הוא מותג איטלקי שנוסד בבולוניה ב־1977 ומוכר בזכות העיצוב הנקי שלו. אצלנו תמצאו תיקי מנדרינה דאק לנשים, תיקי גב, ארנקים, תיקי רחצה ומזוודות מהסדרות Mellow Leather, MD20, Revival 2.0, Daisy ו־Zephyr, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'brics' -%}
+    {%- capture tt_intro -%}בריקס הוא בית מזוודות איטלקי שנוסד ב־1952 ומוכר בעיצוב ובעבודת הגימור שלו. אצלנו תמצאו מזוודות בריקס, טרולי בריקס לעלייה למטוס ותיקי גב מהסדרות Taormina, X-Collection ו־Volterra, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'american-tourister' -%}
+    {%- capture tt_intro -%}אמריקן טוריסטר, מקבוצת סמסונייט, מתמחה במזוודות צבעוניות לחופשות ולנסיעות משפחתיות. אצלנו תמצאו מזוודות אמריקן טוריסטר, טרולי עלייה למטוס 55 ס״מ ותיקי גב למחשב מהסדרות Deep Dive, Nitestream, Urban Groove ו־At Work NXT, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'all' -%}
+    {%- capture tt_intro -%}כאן מרוכזים כל המוצרים שלנו במקום אחד, ואפשר לסנן לפי מותג ולפי סוג מוצר. מזוודות וטרולי, תיקי גב, תיקי צד וארנקים של סמסונייט, מנדרינה דאק, בריקס, אמריקן טוריסטר ופורשה דיזיין, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'fashion-bags' -%}
+    {%- capture tt_intro -%}תיק צד או תיק כתף טוב מלווה אתכם כל היום, מהעבודה ועד הערב. אצלנו תמצאו תיקי צד, תיקי כתף ותיקי יד של מנדרינה דאק מהסדרות Mellow Leather, MD20, Revival 2.0 ו־Daisy, וגם תיקי יד של בריקס, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'backpacks' -%}
+    {%- capture tt_intro -%}תיק גב מחלק את המשקל על שתי הכתפיים ומתאים לעבודה, ללימודים ולטיסות. אצלנו תמצאו תיקי גב של מנדרינה דאק, סמסונייט, בריקס ואמריקן טוריסטר, כולל תיקי גב למחשב 15.6 ו־17.3 אינץ׳, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'תיקי-גב-למחשב' -%}
+    {%- capture tt_intro -%}תיק גב למחשב צריך להגן על המחשב ולהשאיר מקום גם למטען, למסמכים ולציוד של יום עבודה. אצלנו תמצאו תיקי גב למחשב של סמסונייט ואמריקן טוריסטר למחשבים 15.6 ו־17.3 אינץ׳, מהסדרות Biz2Go, PRO-DLX 6, Guardit Classy 2.0, Urban Groove ו־At Work NXT, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'wallets' -%}
+    {%- capture tt_intro -%}ארנק הוא מהפריטים שמשתמשים בהם הכי הרבה ביום, ולכן כדאי לבחור אותו מעור טוב. אצלנו תמצאו ארנקי עור של מנדרינה דאק מסדרת Mellow Leather בגוונים Cocoon, אספרסו וטאופ חם, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'toiletry-pouches' -%}
+    {%- capture tt_intro -%}תיק רחצה מסודר שומר על הקרמים, המברשות והאביזרים במקום אחד בתוך המזוודה. אצלנו תמצאו תיקי רחצה ונרתיקים של מנדרינה דאק מהסדרות Zephyr, Revival 2.0, MD20 ו־Eco Coated, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'תיקי-נסיעות' -%}
+    {%- capture tt_intro -%}תיק נסיעות מתאים לסוף שבוע או לטיסה קצרה, ונשאר צמוד אליכם כל הדרך. אצלנו תמצאו את תיק הנסיעות Revival 2.0 OXB01 של מנדרינה דאק בחמישה צבעים, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'toptik-promotions' -%}
+    {%- capture tt_intro -%}ריכזנו כאן את המוצרים שנמצאים כרגע במבצע, והרשימה מתעדכנת מעת לעת. כל המחירים כוללים מע״מ, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-intuo' -%}
+    {%- capture tt_intro -%}בסדרת Intuo של סמסונייט כל המידות מגיעות באותו עיצוב, כך שאפשר להרכיב סט שלם לכל המשפחה. אצלנו תמצאו מזוודות סמסונייט Intuo בגדלים 69, 75 ו־81 ס״מ וטרולי עלייה למטוס 55 ס״מ בגרסה מתרחבת ובגרסת Easy Access, בחמישה צבעים, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-upscape' -%}
+    {%- capture tt_intro -%}מי שמחפש מזוודה קשיחה ומתרחבת של סמסונייט יכול להתחיל מסדרת Upscape. אצלנו תמצאו טרולי סמסונייט Upscape לעלייה למטוס 55 ס״מ, בגרסה מתרחבת ובגרסת Easy Access, ומזוודה גדולה 81 ס״מ, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-urbify' -%}
+    {%- capture tt_intro -%}Urbify היא סדרת המזוודות מבד של סמסונייט, למי שמעדיף מזוודה רכה וגמישה. אצלנו תמצאו מזוודות סמסונייט Urbify בגדלים 68 ו־78 ס״מ, טרולי עלייה למטוס 55 ס״מ, בארבעה צבעים, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-c-lite' -%}
+    {%- capture tt_intro -%}C-Lite היא מהסדרות הקלות של סמסונייט, עשויה מחומר Curv. אצלנו תמצאו מזוודות סמסונייט C-Lite בגדלים 75 ו־86 ס״מ, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-respark' -%}
+    {%- capture tt_intro -%}Respark היא סדרת מזוודות רכות של סמסונייט. אצלנו תמצאו מזוודת סמסונייט Respark בגודל 79 ס״מ בגוון מרווה בהירה, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-biz2go' -%}
+    {%- capture tt_intro -%}Biz2Go היא סדרת תיקי העבודה של סמסונייט, למי שנוסע כל יום עם מחשב נייד. אצלנו תמצאו תיקי גב למחשב 15.6 אינץ׳ של סמסונייט Biz2Go במגוון צבעים, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-pro-dlx-6' -%}
+    {%- capture tt_intro -%}PRO-DLX 6 היא סדרת התיקים העסקיים של סמסונייט. אצלנו תמצאו תיקי גב מתרחבים למחשב 15.6 ו־17.3 אינץ׳ של סמסונייט PRO-DLX 6 בשחור, בכחול ובהסוואה, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'samsonite-guardit-classy-2-0' -%}
+    {%- capture tt_intro -%}Guardit Classy 2.0 היא סדרת תיקי גב למחשב של סמסונייט בעיצוב נקי לעבודה. אצלנו תמצאו תיק גב למחשב 15.6 אינץ׳ של סמסונייט Guardit Classy 2.0 בשחור, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'american-tourister-deep-dive' -%}
+    {%- capture tt_intro -%}Deep Dive של אמריקן טוריסטר מגיעה בשילובי צבעים בולטים שקל לזהות על המסוע. אצלנו תמצאו מזוודות אמריקן טוריסטר Deep Dive בגודל בינוני וגדול וטרולי עלייה למטוס 55 ס״מ, בטורקיז/ליים, כחול נייבי/כחול ושחור/אפור, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'american-tourister-nitestream' -%}
+    {%- capture tt_intro -%}Nitestream של אמריקן טוריסטר מגיעה בשילוב הצבעים זית וכתום. אצלנו תמצאו מזוודות אמריקן טוריסטר Nitestream בגדלים 66 ו־77 ס״מ וטרולי עלייה למטוס 55 ס״מ, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'american-tourister-urban-groove' -%}
+    {%- capture tt_intro -%}Urban Groove היא סדרת תיקי הגב של אמריקן טוריסטר ליום יום. אצלנו תמצאו תיק גב למחשב 15.6 אינץ׳ של אמריקן טוריסטר Urban Groove בשחור, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'american-tourister-at-work-nxt' -%}
+    {%- capture tt_intro -%}At Work NXT היא סדרת תיקי העבודה של אמריקן טוריסטר. אצלנו תמצאו תיק גב למחשב 17.3 אינץ׳ של אמריקן טוריסטר At Work NXT בשחור, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'brics-taormina' -%}
+    {%- capture tt_intro -%}Taormina של בריקס נקראת על שם העיירה בסיציליה, ומגיעה בגוונים ירוק זית, כחול ושחור. אצלנו תמצאו מזוודות בריקס Taormina מתרחבות בגדלים 75 ו־82 ס״מ וטרולי עלייה למטוס 55 ס״מ, חלקם עם כיס קדמי, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'brics-x-collection' -%}
+    {%- capture tt_intro -%}X-Collection של בריקס כוללת מזוודות ותיקים באותו קו עיצוב, לנסיעות ולעבודה. אצלנו תמצאו מזוודת בריקס 77 ס״מ, טרולי עלייה למטוס 55 ס״מ, תיק פיילוט, תיקי גב ותיק יד Sportina, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'brics-volterra' -%}
+    {%- capture tt_intro -%}Volterra היא סדרת תיקי העור של בריקס. אצלנו תמצאו תיק גב מעור של בריקס Volterra בגוון Tobacco, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-mellow-leather' -%}
+    {%- capture tt_intro -%}Mellow Leather היא סדרת העור הרך של מנדרינה דאק, עם מבחר גדול של דגמים וצבעים. אצלנו תמצאו תיקי צד, תיקי כתף, תיקי גב, תיקי חגורה, פאוצ׳ים וארנקים של מנדרינה דאק Mellow Leather, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-md20' -%}
+    {%- capture tt_intro -%}MD20 היא אחת הסדרות המוכרות של מנדרינה דאק, בתיקים קלים לשימוש יומיומי. אצלנו תמצאו תיקי צד, תיקי גב, פאוצ׳ים ותיקי רחצה של מנדרינה דאק MD20 במגוון צבעים, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-md20-leather' -%}
+    {%- capture tt_intro -%}MD20 Leather מביאה את הקו של MD20 בגרסת עור. אצלנו תמצאו תיקי צד ותיקי גב של מנדרינה דאק MD20 Leather בשחור ובטאופ חם, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-md20-lux-2-0' -%}
+    {%- capture tt_intro -%}MD20 Lux 2.0 היא גרסה נוספת בקו MD20 של מנדרינה דאק. אצלנו תמצאו תיקי צד ותיקי גב של מנדרינה דאק MD20 Lux 2.0, בהם גוונים כסוף ו־Rich Coco, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-revival-2-0' -%}
+    {%- capture tt_intro -%}Revival 2.0 של מנדרינה דאק עשויה מבד ממוחזר מבקבוקי פלסטיק: התיקים קלים מאוד, ללא בטנה, עמידים במים ומתקפלים כך שאינם תופסים מקום. אצלנו תמצאו תיקי צד, תיקי גב, תיקי יד, נרתיקים ותיקי נסיעות של מנדרינה דאק Revival 2.0 בכמה צבעים, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-daisy' -%}
+    {%- capture tt_intro -%}Daisy היא סדרת תיקי הצד של מנדרינה דאק. אצלנו תמצאו תיקי צד של מנדרינה דאק Daisy בשחור ובטאופ חם, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-eco-coated' -%}
+    {%- capture tt_intro -%}Eco Coated של מנדרינה דאק כוללת מזוודות ותיקים לנסיעה באותו קו עיצוב. אצלנו תמצאו מזוודות בינוניות וגדולות, טרולי, תיק גב על גלגלים, תיק מנשא ותיקי רחצה של מנדרינה דאק Eco Coated, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-zephyr' -%}
+    {%- capture tt_intro -%}Zephyr היא סדרת המזוודות של מנדרינה דאק בשחור, גרפיט וכחול כהה. אצלנו תמצאו מזוודות גדולות מתרחבות, טרולי ותיקי רחצה של מנדרינה דאק Zephyr, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-logoduck' -%}
+    {%- capture tt_intro -%}Logoduck+ של מנדרינה דאק מזוהה עם הלוגו של המותג על כל המזוודה. אצלנו תמצאו מזוודות גדולות מתרחבות וטרולי עלייה למטוס של מנדרינה דאק Logoduck+, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-logoduck-glitter' -%}
+    {%- capture tt_intro -%}Logoduck+ Glitter היא גרסת הנצנצים של סדרת Logoduck+ של מנדרינה דאק. אצלנו תמצאו טרולי עלייה למטוס של מנדרינה דאק Logoduck+ Glitter בטורקיז נצנצים, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-logoduck-metal' -%}
+    {%- capture tt_intro -%}Logoduck+ Metal היא גרסה מתכתית של סדרת Logoduck+ של מנדרינה דאק. אצלנו תמצאו טרולי עלייה למטוס וביוטי קייס של מנדרינה דאק Logoduck+ Metal בגוון לונר, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-logoduck-moir' -%}
+    {%- capture tt_intro -%}Logoduck+ Moiré היא גרסה בדוגמת מוארה של סדרת Logoduck+ של מנדרינה דאק. אצלנו תמצאו טרולי עלייה למטוס וביוטי קייס של מנדרינה דאק Logoduck+ Moiré, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-smile-go' -%}
+    {%- capture tt_intro -%}Smile & Go של מנדרינה דאק משלבת טרולי ותרמיל באותו תיק. אצלנו תמצאו את מנדרינה דאק Smile & Go בכחול ובפלדה, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-mellow-urban' -%}
+    {%- capture tt_intro -%}Mellow Urban היא סדרת תיקי העבודה של מנדרינה דאק. אצלנו תמצאו תיק מחשב של מנדרינה דאק Mellow Urban בשחור, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+  {%- when 'mandarina-duck-weekend' -%}
+    {%- capture tt_intro -%}WEEK-END של מנדרינה דאק מתאימה לנסיעות של כמה ימים. אצלנו תמצאו מזוודה בינונית 65 ס״מ של מנדרינה דאק WEEK-END בשחור, עם משלוח חינם לכל הארץ.{%- endcapture -%}
+{%- endcase -%}
+{%- if tt_intro != blank -%}<p class="tt-head__copy tt-collection-intro">{{ tt_intro | strip }}</p>{%- endif -%}
+{%- if handle == 'samsonite' -%}
+<nav class="tt-subcats" aria-label="קטגוריות וסדרות סמסונייט"><a href="/collections/מזוודות-סמסונייט">מזוודות סמסונייט</a><a href="/collections/תיקי-סמסונייט">תיקי סמסונייט</a><a href="/collections/samsonite-intuo">סמסונייט Intuo</a><a href="/collections/samsonite-upscape">סמסונייט Upscape</a><a href="/collections/samsonite-urbify">סמסונייט Urbify</a><a href="/collections/samsonite-c-lite">סמסונייט C-Lite</a><a href="/collections/samsonite-pro-dlx-6">תיקי PRO-DLX 6</a><a href="/collections/samsonite-biz2go">תיקי Biz2Go</a></nav>
+<style>.tt-subcats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.tt-subcats a{display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:999px;font-size:14px;line-height:1.2;text-decoration:none;color:inherit}.tt-subcats a:hover{background:#F5EFE3;color:#2A2118;border-color:#C9A063}.tt-subcats a:focus-visible{outline:2px solid #7A5C2F;outline-offset:2px}</style>
+{%- endif -%}
+{%- if handle == 'מזוודות' or handle == 'מזוודות-וטרולי' or handle == 'טרולי-carry-on' or handle == 'מזוודות-קשיחות' or handle == 'מזוודות-רכות' or handle == 'מזוודות-גדולות' or handle == 'מזוודות-בינוניות' or handle == 'מזוודות-מנדרינה-דאק' -%}
+<nav class="tt-subcats" aria-label="סוגי מזוודות"><a href="/collections/מזוודות-קשיחות">מזוודות קשיחות</a><a href="/collections/מזוודות-רכות">מזוודות רכות</a><a href="/collections/מזוודות-גדולות">מזוודות גדולות</a><a href="/collections/מזוודות-בינוניות">מזוודות בינוניות</a><a href="/collections/טרולי-carry-on">טרולי עלייה למטוס</a></nav>
+<style>.tt-subcats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.tt-subcats a{display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:999px;font-size:14px;line-height:1.2;text-decoration:none;color:inherit}.tt-subcats a:hover{background:#F5EFE3;color:#2A2118;border-color:#C9A063}.tt-subcats a:focus-visible{outline:2px solid #7A5C2F;outline-offset:2px}</style>
+{%- endif -%}
+{%- capture tt_journal_links -%}
+  {%- case handle -%}
+    {%- when 'samsonite', 'מזוודות-סמסונייט' -%}
+      <li><a href="https://landing.toptik.co.il/journal/samsonite-intuo-vs-upscape-hard-suitcases">סמסונייט Intuo מול Upscape</a></li>
+      <li><a href="https://landing.toptik.co.il/journal/samsonite-hard-vs-soft-intuo-vs-urbify">מזוודת סמסונייט קשיחה מול רכה</a></li>
+    {%- when 'samsonite-intuo', 'samsonite-upscape' -%}
+      <li><a href="https://landing.toptik.co.il/journal/samsonite-intuo-vs-upscape-hard-suitcases">השוואת סמסונייט Intuo מול Upscape</a></li>
+    {%- when 'samsonite-c-lite' -%}
+      <li><a href="https://landing.toptik.co.il/journal/samsonite-c-lite-curv-vs-intuo-large-suitcases">השוואת סמסונייט C-Lite מול Intuo</a></li>
+    {%- when 'samsonite-urbify' -%}
+      <li><a href="https://landing.toptik.co.il/journal/samsonite-hard-vs-soft-intuo-vs-urbify">השוואת סמסונייט Intuo מול Urbify</a></li>
+      <li><a href="https://landing.toptik.co.il/journal/underseat-and-wheeled-business-bags-urbify-vs-brics-vs-eco-coated">תיקי נסיעות ועבודה על גלגלים</a></li>
+    {%- when 'תיקי-סמסונייט', 'samsonite-pro-dlx-6', 'samsonite-biz2go', 'samsonite-guardit-classy-2-0' -%}
+      <li><a href="https://landing.toptik.co.il/journal/samsonite-laptop-backpacks-pro-dlx-6-vs-biz2go-vs-guardit">השוואת תיקי גב למחשב של סמסונייט</a></li>
+    {%- when 'american-tourister', 'american-tourister-deep-dive', 'american-tourister-nitestream' -%}
+      <li><a href="https://landing.toptik.co.il/journal/american-tourister-deep-dive-vs-nitestream-soft-luggage">אמריקן טוריסטר Deep Dive מול Nitestream</a></li>
+    {%- when 'brics', 'brics-taormina' -%}
+      <li><a href="https://landing.toptik.co.il/journal/brics-taormina-vs-x-collection-hard-and-soft-luggage">בריקס Taormina מול X-Collection</a></li>
+    {%- when 'brics-x-collection' -%}
+      <li><a href="https://landing.toptik.co.il/journal/brics-taormina-vs-x-collection-hard-and-soft-luggage">בריקס Taormina מול X-Collection</a></li>
+      <li><a href="https://landing.toptik.co.il/journal/underseat-and-wheeled-business-bags-urbify-vs-brics-vs-eco-coated">תיקי נסיעות ועבודה על גלגלים</a></li>
+    {%- when 'mandarina-duck', 'mandarina-duck-md20', 'mandarina-duck-md20-leather', 'mandarina-duck-md20-lux-2-0' -%}
+      <li><a href="https://landing.toptik.co.il/journal/mandarina-duck-md20-vs-md20-leather-vs-md20-lux-bags">השוואת סדרות Mandarina Duck MD20</a></li>
+    {%- when 'mandarina-duck-mellow-leather', 'mandarina-duck-revival-2-0', 'mandarina-duck-daisy' -%}
+      <li><a href="https://landing.toptik.co.il/journal/mandarina-duck-mellow-leather-vs-revival-vs-daisy-bags">Mellow Leather מול Revival 2.0 ו-Daisy</a></li>
+    {%- when 'mandarina-duck-logoduck', 'mandarina-duck-zephyr', 'mandarina-duck-eco-coated' -%}
+      <li><a href="https://landing.toptik.co.il/journal/mandarina-duck-trolleys-logoduck-vs-zephyr-vs-eco-coated">השוואת טרולי Mandarina Duck</a></li>
+    {%- when 'תיקי-נסיעות' -%}
+      <li><a href="https://landing.toptik.co.il/journal/underseat-and-wheeled-business-bags-urbify-vs-brics-vs-eco-coated">השוואת תיקי נסיעות ועבודה</a></li>
+  {%- endcase -%}
+{%- endcapture -%}
+{%- assign tt_journal_links = tt_journal_links | strip -%}
+{%- if tt_journal_links != blank -%}
+<aside class="tt-journal-links" aria-labelledby="tt-journal-links-title">
+  <h2 id="tt-journal-links-title">מדריכים והשוואות לפני הקנייה</h2>
+  <ul>{{ tt_journal_links }}</ul>
+</aside>
+<style>.tt-journal-links{margin:18px 0 6px;padding:16px 18px;border:1px solid #e4e0d8;border-radius:10px;background:#faf9f6}.tt-journal-links h2{margin:0 0 10px;font-size:20px;line-height:1.35}.tt-journal-links ul{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none}.tt-journal-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+{%- endif -%}
+
