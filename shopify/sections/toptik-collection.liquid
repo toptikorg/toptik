@@ -64,7 +64,11 @@
       assign tt_all_products_url = '/collections/american-tourister'
     endif
 
-    if collection.handle == 'all'
+    if collection.handle == 'side-bags' and current_tags == blank
+    assign tt_collection_heading = 'תיק צד לגבר ותיק צד לנשים'
+  endif
+
+  if collection.handle == 'all'
       assign tt_form_action = '/collections/all/' | append: tt_brand_tag
     elsif collection.handle contains 'carry'
       assign tt_form_action = '/collections/טרולי-carry-on/' | append: tt_brand_tag

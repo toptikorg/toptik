@@ -7,6 +7,8 @@ import { colorSwatchStyle, type ResolvedSwatch } from "@/lib/carousel/colors";
 import { trimmedProductSrc, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
 import { descriptionWithoutCatalogNumber } from "@/lib/carousel/description";
+import { reviewedProductCardSummary } from "@/lib/carousel/card-summary";
+import buyerCardCopy from "@/lib/carousel/buyer-card-copy.json";
 import { ReliableProductImage, type ProductImageState } from "./ReliableProductImage";
 
 type ProductModalProps = {
@@ -140,7 +142,8 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
   const resolvedAngle = resolvedPath ? gallery.indexOf(resolvedPath) : -1;
   const catalogLabel = item.catalogNumber ? `דגם ${item.catalogNumber}` : "דגם";
   const purchaseUrl = purchaseUrlFor(item.catalogNumber, item.shopifyLink);
-  const description = descriptionWithoutCatalogNumber(item.description, item.catalogNumber);
+  const description = descriptionWithoutCatalogNumber(item.description, item.catalogNumber)
+    || reviewedProductCardSummary(item.catalogNumber, buyerCardCopy, item.shopifyLink);
 
   const next = () => setAngleIdx((i) => (count ? (i + 1) % count : 0));
   const prev = () => setAngleIdx((i) => (count ? (i - 1 + count) % count : 0));
