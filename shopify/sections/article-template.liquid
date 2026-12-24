@@ -103,7 +103,7 @@
         </header>
         <div class="rte">
           {% render 'tt-article-products', content: article.content %}
-          {% render 'tt-seo-page-one-faq', handle: article.handle %}
+          {% render 'tt-seo-page-one-faq', article_id: article.id %}
         </div>
 
         {% render 'toptik-article-collection-cta' %}

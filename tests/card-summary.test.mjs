@@ -54,3 +54,23 @@ test('only the two verified RIMOWA variants resolve a serial when a gallery SKU 
   assert.equal(reviewedProductCardSummary(null, copy, {handle:bronze.handle}), '');
   assert.equal(reviewedProductCardSummary('UNKNOWN', copy, bronze), '');
 });
+
+test('four travel accessories get exact-variant buyer copy without losing the purchase condition', () => {
+  const entries = [
+    ['travel-money-belt','68226986180858','חגורת כסף'],
+    ['luggage-name-tag','68226986475770','תג שם'],
+    ['rainbow-luggage-strap','68226986508538','רצועה צבעונית'],
+    ['משקל-דיגיטלי-למזוודות-עד-40-ק-ג','68652510281978','משקל דיגיטלי'],
+  ];
+  for (const [handle, variantId, start] of entries) {
+    const text=reviewedProductCardSummary(null, {}, {handle, variantId});
+    assert.ok(text.startsWith(start));
+    assert.match(text, /500 ₪/u);
+    assert.equal(reviewedProductCardSummary(null, {}, {handle, variantId:'wrong'}), '');
+  }
+});
+
+test('the product modal preserves full copy and uses reviewed copy only when missing', async () => {
+  const modal=await readFile(new URL('../src/components/carousel/ProductModal.tsx', import.meta.url), 'utf8');
+  assert.match(modal, /descriptionWithoutCatalogNumber\(item.description, item.catalogNumber\)\s*\|\| reviewedProductCardSummary\(item.catalogNumber, buyerCardCopy, item.shopifyLink\)/u);
+});
