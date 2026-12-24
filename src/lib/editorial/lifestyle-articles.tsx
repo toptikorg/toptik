@@ -32,7 +32,7 @@ export const lifestyleArticles: readonly GalleryArticle[] = stories.map((story) 
         {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </section>)}
       <aside aria-label="ציוד לנסיעה">
-        <h2>מה כדאי לקחת לנסיעה?</h2>
+        <h2>תיקים ומזוודות שכדאי לבדוק לפני הנסיעה</h2>
         <p>{story.productIntro}</p>
         <ArticleProductCards skus={[story.productSku]} descriptionOverrides={{ [story.productSku.replace(/[^A-Z0-9]/g, "").replace(/TU$/, "")]: story.productIntro }} />
       </aside>
