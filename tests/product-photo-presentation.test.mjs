@@ -64,3 +64,15 @@ test("light product with unclear silhouette is not made transparent or cropped i
   const meta=await sharp(Buffer.from(await response.arrayBuffer())).metadata();
   assert.equal(meta.width,100); assert.equal(meta.height,100);
 });
+
+test("a labeled on-body photo and lifestyle path bypass cropping, even on the exact store CDN", async () => {
+  const src = "https://cdn.shopify.com/s/files/1/0622/8082/7130/files/example.jpg?v=1";
+  assert.equal(trim.trimmedProductSrc(src,720,"תיק בצבע קרם על הגוף"),src);
+  assert.equal(trim.trimmedProductSrc(src,720,"On-body lifestyle photo"),src);
+  const named = "https://cdn.shopify.com/s/files/1/0622/8082/7130/files/example-lifestyle.jpg";
+  assert.equal(trim.trimmedProductSrc(named,720),named);
+  const trimUrl=asModule(await readFile("src/lib/carousel/trim-src.ts","utf8"));
+  const owners=await import(asModule((await readFile("src/lib/carousel/product-image.ts","utf8")).replace('"./trim-src"',JSON.stringify(trimUrl))));
+  const item={id:"o",coverImagePath:src,coverImageAlt:"תמונת אווירה",angles:[]};
+  assert.deepEqual(owners.productImageCandidates(item,src,720),[{src,originalSrc:src}]);
+});

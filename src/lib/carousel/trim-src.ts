@@ -43,11 +43,20 @@ export function isProductPresentationSource(src: string): boolean {
   } catch { return false; }
 }
 
+// An on-body or lifestyle photograph is a scene, not a cutout. Preserve it.
+export function isLifestylePhoto(src: string, alt?: string | null): boolean {
+  let pathname = src;
+  try { pathname = new URL(src, "https://landing.toptik.co.il").pathname; } catch { /* original label */ }
+  return /(?:\blifestyle\b|\bon[-_ ]?body\b|\bworn\b|\bmodel[-_ ](?:wearing|shot)\b|תמונת אווירה|צילום אווירה|על הגוף|דוגמנית|דוגמן|על דוגמנית|על דוגמן)/iu.test((alt ?? "") + " " + pathname.replace(/_/g, " "));
+}
+
 export function trimmedProductSrc(
   src: string | null | undefined,
   width?: number,
+  alt?: string | null,
 ): string {
   if (!src) return "";
+  if (isLifestylePhoto(src, alt)) return src;
   if (isProductPresentationSource(src)) {
     let effective = width;
     if (width && /^https:\/\//i.test(src)) {

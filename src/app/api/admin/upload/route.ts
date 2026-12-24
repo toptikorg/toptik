@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "File exceeds 8MB limit" }, { status: 400 });
     }
 
-    const ext = file.name.split(".").pop() || "png";
+    const ext = file.type === "image/jpeg" ? "jpg" : file.type === "image/webp" ? "webp" : "png";
     const safeFolder = folder.replace(/[^a-zA-Z0-9/_-]/g, "");
     const filePath = `${safeFolder}/${crypto.randomUUID()}.${ext}`;
 

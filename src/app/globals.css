@@ -3825,3 +3825,6 @@ html.a11y-big-cursor * {
   mix-blend-mode: multiply;
   border-radius: 0;
 }
+
+/* Preserve context photos exactly, including their original background. */
+.catalog-card-image.is-lifestyle-photo, .product-modal-image.is-lifestyle-photo { mix-blend-mode: normal; }
