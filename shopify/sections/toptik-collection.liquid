@@ -101,6 +101,11 @@
   endif
   assign tt_collection_heading = collection.title
   assign tt_collection_description = collection.description
+  if current_tags == blank and collection.handle == 'american-tourister'
+    assign tt_collection_heading = 'American Tourister בישראל: מזוודות ותיקי גב'
+  elsif current_tags == blank and collection.handle == 'samsonite-c-lite'
+    assign tt_collection_heading = 'מזוודות קלות משקל Samsonite C-Lite'
+  endif
   if collection.handle == 'מזוודות' and current_tags == blank
     assign tt_collection_heading = 'מזוודות וטרולי: סמסונייט, בריקס ומנדרינה דאק'
   endif
@@ -146,6 +151,9 @@
       assign tt_collection_heading = 'תיקי גב למחשב של ' | append: tt_brand_name
       assign tt_collection_description = 'תיקי גב למחשב של ' | append: tt_brand_name | append: ' הזמינים ב־TopTik. השוו מידות, חלוקה פנימית והתאמה לנסיעות ולעבודה.'
     endif
+  endif
+  if current_tags == blank and collection.handle == 'american-tourister'
+    assign tt_collection_heading = 'American Tourister בישראל: מזוודות ותיקי גב'
   endif
 -%}
 

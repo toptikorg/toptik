@@ -122,7 +122,7 @@
 {% endcase %}
 {% assign duplicate_resource_title = resource_page_title | append: resource_page_title %}
 {% if resource_page_title != blank and seo_page_title contains duplicate_resource_title %}{% assign seo_page_title = seo_page_title | remove_first: resource_page_title %}{% endif %}
-{% if request.page_type == 'index' %}{% assign seo_page_title = 'טופ תיק TopTik | מזוודות וטרולי סמסונייט, בריקס ומנדרינה דאק' %}{% endif %}
+{% if request.page_type == 'index' %}{% assign seo_page_title = 'טופ תיק TopTik | חנות מזוודות ותיקים בתל אביב' %}{% endif %}
 {%- if request.page_type == 'product' -%}
   {%- assign tt_pt = seo_page_title -%}
   {%- if product.metafields.global.title_tag == blank or tt_pt.size < 20 -%}{%- assign tt_pt = product.title -%}{%- endif -%}
@@ -174,7 +174,7 @@
   {% elsif request.page_type == 'list-collections' %}
   <meta name="description" content="כל המזוודות, הטרולי, תיקי הנסיעות ותיקי הגב הפעילים של TopTik במקום אחד, עם סינון לפי מותג וסוג מוצר.">
   {% elsif request.page_type == 'index' %}
-  <meta name="description" content="מזוודות, טרולי ותיקים של סמסונייט, אמריקן טוריסטר, בריקס ומנדרינה דאק. משלוח חינם לכל הארץ ואיסוף עצמי מ־3 סניפי טופ תיק.">
+  <meta name="description" content="חנות מזוודות ותיקים בתל אביב מאז 1984: סמסונייט, בריקס, מנדרינה דאק ואמריקן טוריסטר. שלושה סניפים ומשלוח חינם לכל הארץ.">
   {% elsif request.page_type == 'blog' and tt_internal_blog_tag_archive %}
   <meta name="description" content="מדריכי הנסיעות של TopTik — מידע מקצועי על מזוודות, טרולי, תיקי נסיעה ותכנון הנסיעה.">
   {% elsif request.page_type == 'blog' and current_tags %}

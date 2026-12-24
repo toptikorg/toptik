@@ -12,7 +12,11 @@
     <div class="form-wrapper">
       <div class="form-wrapper-inner"> 
        {% include 'breadcrumb' %}
-       <h1 class="page-title text-center">צור קשר</h1>
+       <h1 class="page-title text-center">חנויות מזוודות בתל אביב – טופ תיק</h1>
+       <p class="tt-contact-intro" dir="rtl">שלוש חנויות מזוודות ותיקים בתל אביב: גן העיר, רמת אביב ומרכז ויצמן ליד איכילוב. מצאו את הסניף הקרוב, שעות הפעילות, הטלפונים ומפות ההגעה בהמשך העמוד. ניתן גם <a href="/collections/all-bags">לבחור תיקים</a> או <a href="/collections/מזוודות">מזוודות</a> באתר עם משלוח חינם לכל הארץ.</p>
+       {% section 'toptik-branch-links' %}
+       {% section 'contact_time_duration' %}
+       <h2>צריכים עזרה בבחירת מזוודה או תיק? כתבו לנו</h2>
      
        {% form 'contact' %}
 
@@ -44,9 +48,9 @@
       </div>
     </div>
     {% render 'toptik-contact-community-links' %}
-    {% section 'contact_time_duration' %}
-    {% section 'toptik-branch-links' %}
     {% section 'map_contact' %}
   </div>
 
 
+
+<style>.form-wrapper-inner{box-sizing:border-box;max-width:1120px;margin-inline:auto;padding:16px;}.tt-contact-intro{font-size:17px;line-height:1.6;text-align:right;}.form-wrapper-inner .page-title{font-size:clamp(26px,4vw,38px);line-height:1.25;text-align:right;}#contactFormWrapper{max-width:640px;margin:16px auto;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}#contactFormWrapper input:not([type=submit]),#contactFormWrapper textarea{width:100%;box-sizing:border-box;min-height:44px;padding:8px;}#contactFormWrapper input[type=submit]{min-height:44px;padding:8px 18px;justify-self:start;}</style>
