@@ -21,7 +21,7 @@ function PremiumPicks({ guide }: { guide: PremiumGuide }) {
 
 function PremiumStore() {
   return <section>
-    <h2>לראות, להרים ולפתוח לפני שקונים</h2>
+    <h2>איך בודקים מזוודה לפני רכישה בחנות?</h2>
     <p>טופ תיק פועלת מאז 1984, עם שלושה סניפים בתל אביב ומשלוחים לכל הארץ. בסניף אפשר לבדוק את הגלגלים, הידית והחלוקה הפנימית ביד. <a href={storeUrl("pages/contact")}>שאלו אותנו באיזה סניף הדגם נמצא</a> לפני שמגיעים.</p>
     <p><a href={storeUrl("collections/brics")}>כל דגמי Bric’s</a> · <a href={storeUrl("collections/mandarina-duck")}>כל דגמי Mandarina Duck</a></p>
   </section>;

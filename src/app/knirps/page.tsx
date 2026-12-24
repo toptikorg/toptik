@@ -4,12 +4,13 @@ import Link from "next/link";
 import { KnirpsFit } from "@/lib/editorial/KnirpsFit";
 import products from "@/lib/editorial/knirps-products.json";
 import stories from "@/lib/editorial/knirps-stories.json";
+import { isKnirpsT200Published } from "@/lib/editorial/knirps-availability";
 import styles from "@/components/editorial/Journal.module.css";
 import local from "./page.module.css";
 
 const copy = {
   title: "מטרייה מתקפלת לתיק קטן או לרוח? השוואת Knirps | טופ תיק",
-  description: "השוו בין מטרייה מתקפלת קלה ושטוחה לתיק קטן לבין דגם אוטומטי עם חופה רחבה יותר: Knirps US.050 מול T.200, עם מידות, מבחני רוח וקישורים לדגמים בחנות.",
+  description: "השוו בין מטרייה מתקפלת קלה ושטוחה לתיק קטן לבין דגם אוטומטי עם חופה רחבה יותר: Knirps US.050 מול דגמים אוטומטיים, עם מידות, מבחני רוח וקישורים לדגמים בחנות.",
 };
 
 export const metadata: Metadata = {
@@ -20,7 +21,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function KnirpsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function KnirpsPage() {
+  const t200Published = await isKnirpsT200Published();
+  const displayProducts = products.filter(product => product.sku !== "9532011000" || t200Published);
   return <main className={styles.archive} dir="rtl"><div className={styles.archiveInner}>
     <nav className={styles.topline} aria-label="ניווט ראשי">
       <Link href="/carousel">גלריית TopTik</Link>
@@ -30,10 +35,10 @@ export default function KnirpsPage() {
     <header className={styles.archiveHero}>
       <p className={styles.eyebrow}>KNIRPS</p>
       <h1>מטרייה מתקפלת לתיק קטן או ליום עם רוחות?</h1>
-      <p>אם חשוב לכם שהמטרייה תישאר בתיק בלי לתפוס הרבה מקום, התחילו מ־US.050. אם יש לכם מקום לעוד 7 ס״מ בתיק ואתם מעדיפים חופה רחבה יותר ופתיחה בלחיצה, השוו אותה ל־T.200.</p>
+      <p>אם חשוב לכם שהמטרייה תישאר בתיק בלי לתפוס הרבה מקום, התחילו מ־US.050. אם יש לכם מקום לעוד 7 ס״מ בתיק ואתם מעדיפים חופה רחבה יותר ופתיחה בלחיצה, השוו אותה ל־{t200Published ? "T.200" : "A.200"}.</p>
     </header>
     <section aria-labelledby="knirps-quick-compare">
-      <h2 id="knirps-quick-compare" className={local.heading}>US.050 מול T.200: מה מקבלים בכל דגם?</h2>
+      <h2 id="knirps-quick-compare" className={local.heading}>US.050 מול {t200Published ? "T.200" : "A.200"}: מה מקבלים בכל דגם?</h2>
       <div className={styles.archiveGrid}>
         <article className={styles.archiveCard}>
           <h3>Knirps US.050: דגם ידני לתיק קטן</h3>
@@ -41,12 +46,12 @@ export default function KnirpsPage() {
           <a href="https://www.toptik.co.il/products/knirps-00501001" className={styles.cardLink}>למחיר ולמלאי של US.050 השחורה</a>
         </article>
         <article className={styles.archiveCard}>
-          <h3>Knirps T.200: חופה רחבה יותר ופתיחה בלחיצה</h3>
-          <p>28 ס״מ כשהיא סגורה וקוטר חופה של 97 ס״מ. החופה נפתחת ונסגרת בלחיצה.</p>
-          <a href="https://www.toptik.co.il/products/knirps-9532011000" className={styles.cardLink}>למחיר ולמלאי של T.200 השחורה</a>
+          <h3>Knirps {t200Published ? "T.200" : "A.200"}: חופה רחבה יותר ופתיחה בלחיצה</h3>
+          <p>28 ס״מ כשהיא סגורה וקוטר חופה של {t200Published ? "97" : "98"} ס״מ. החופה נפתחת ונסגרת בלחיצה.</p>
+          <a href={t200Published ? "https://www.toptik.co.il/products/knirps-9532011000" : "https://www.toptik.co.il/products/knirps-72011000"} className={styles.cardLink}>למחיר ולמלאי של {t200Published ? "T.200" : "A.200"} השחורה</a>
         </article>
       </div>
-      <p>לפי Knirps, <a href="https://knirps.com/ultra-light-umbrellas/">US.050 נבדקה עד 100 קמ״ש</a> ו־<a href="https://knirps.com/953201-t-200-medium-duomatic-new.html">T.200 עד 150 קמ״ש</a> במנהרת רוח. אלו בדיקות מעבדה, לא הבטחה לעמידות במשבי רוח ברחוב.</p>
+      <p>לפי Knirps, <a href="https://knirps.com/ultra-light-umbrellas/">US.050 נבדקה עד 100 קמ״ש</a>{t200Published && <> ו־<a href="https://knirps.com/953201-t-200-medium-duomatic-new.html">T.200 עד 150 קמ״ש</a></>} במנהרת רוח. אלו בדיקות מעבדה, לא הבטחה לעמידות במשבי רוח ברחוב.</p>
     </section>
     <KnirpsFit gallery />
     <Link href="/videos/knirps-umbrella-in-the-city" className={styles.cardLink}>לצפייה בעמוד הסרטון</Link>
@@ -59,7 +64,7 @@ export default function KnirpsPage() {
       </article>)}</div>
     </section>
     <section aria-labelledby="knirps-products"><h2 id="knirps-products" className={local.heading}>דגמים וצבעים בחנות טופ תיק</h2>
-      <div className={styles.archiveGrid}>{products.map(product => <article className={styles.archiveCard} key={product.sku}>
+      <div className={styles.archiveGrid}>{displayProducts.map(product => <article className={styles.archiveCard} key={product.sku}>
         <div className={local.images}>{product.images.map(image => <a href={product.purchaseUrl} key={image.src}><Image src={image.src} alt={image.alt} width={750} height={750} sizes="(max-width: 767px) 40vw, 230px" className={local.productImage} /></a>)}</div>
         <h2><a href={product.purchaseUrl}>{product.title}</a></h2>
         <p>למפרט, למחיר העדכני ולרכישה בחנות:</p>
