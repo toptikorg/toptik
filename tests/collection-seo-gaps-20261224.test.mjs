@@ -10,6 +10,7 @@ test('nine previously missing published collection intros are included before th
   assert.match(section, /<h1>{{ tt_collection_heading }}<\/h1>.*render 'tt-collection-intro'/);
 });
 test('existing side-bags page targets both searches without changing the handle', () => {
+  assert.ok(section.indexOf("collection.handle == 'side-bags'") > section.indexOf('assign tt_collection_heading = collection.title'));
   assert.match(section, /collection.handle == 'side-bags' and current_tags == blank[\s\S]{0,100}תיק צד לגבר ותיק צד לנשים/u);
   assert.ok(intro.includes('תיק צד לגבר או תיק צד לנשים'));
   assert.ok(!intro.includes("when 'תיק-צד-לגבר'"));
