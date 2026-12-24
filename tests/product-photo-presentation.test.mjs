@@ -86,3 +86,21 @@ test("product cutouts sit directly on page background with no light frame and no
   assert.match(liquid,/\.tt-photo-stage \{ background-color: transparent !important;/);
   assert.match(liquid,/img\.tt-photo-display\s*\{[^}]*mix-blend-mode: normal;/);
 });
+
+test("bounded fringe cleanup leaves the coloured item and its enclosed white detail", async () => {
+  const photo=await sharp({create:{width:100,height:100,channels:3,background:"white"}})
+    .composite([
+      {input:{create:{width:66,height:66,channels:3,background:"#dddddd"}},top:17,left:17},
+      {input:{create:{width:64,height:64,channels:3,background:"#a22c30"}},top:18,left:18},
+      {input:{create:{width:8,height:8,channels:3,background:"white"}},top:46,left:46}
+    ]).png().toBuffer();
+  const route = new Function("sharp","NextResponse","fetch","readFile","join",routeSource+"\nreturn GET;")(sharp,Response,async()=>new Response(photo),readFile,join);
+  const response=await route(req("https://cdn.shopify.com/s/files/1/0622/8082/7130/files/red.png"));
+  assert.equal(response.status,200);
+  const {data,info}=await sharp(Buffer.from(await response.arrayBuffer())).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+  assert.equal(info.width,68); assert.equal(info.height,68);
+  const p=(x,y)=>Array.from(data.subarray((y*info.width+x)*4,(y*info.width+x)*4+4));
+  assert.equal(p(1,30)[3],0); // one-pixel studio halo gone
+  assert.ok(p(5,30)[0]>p(5,30)[1]*2 && p(5,30)[3]===255);
+  assert.ok(p(34,34).every(v=>v>235)); // enclosed product detail remains white
+});

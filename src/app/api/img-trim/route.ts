@@ -63,6 +63,46 @@ async function productDisplay(bytes: Buffer, width: number | null): Promise<Uint
     }
     // Near-empty or near-full masks cannot establish a reliable cutout.
     if (tail < n * 0.02 || n - tail < n * 0.025) return base.webp({ quality: 82 }).toBuffer();
+    // High-contrast product photos can show a pale fringe or studio shadow
+    // against a dark page. Extend the edge-connected mask only a small, fixed
+    // distance and only through near-neutral light pixels. Do not use this
+    // on pale/white or highly patterned products; enclosed details stay intact.
+    let strongColor = 0, lightNeutral = 0;
+    const remaining = n - tail;
+    for (let p = 0; p < n; p++) {
+      if (matte[p]) continue;
+      const i = p * 4, lo = Math.min(data[i], data[i + 1], data[i + 2]), hi = Math.max(data[i], data[i + 1], data[i + 2]);
+      if (lo < 180 || hi - lo > 35) strongColor++;
+      if (lo >= 190 && hi - lo <= 30) lightNeutral++;
+    }
+    if (strongColor / remaining >= 0.82 && lightNeutral / remaining <= 0.15) {
+      const strictCount = tail;
+      let from = 0, to = tail;
+      const maxLayers = Math.max(3, Math.min(16, Math.round(Math.max(w, h) * 0.014)));
+      const soft = (p: number) => {
+        if (matte[p]) return;
+        const i = p * 4, lo = Math.min(data[i], data[i + 1], data[i + 2]), hi = Math.max(data[i], data[i + 1], data[i + 2]);
+        if (data[i + 3] < 250 || lo < 185 || hi - lo > 28 ||
+            Math.abs(data[i] - ref[0]) > 55 || Math.abs(data[i + 1] - ref[1]) > 55 || Math.abs(data[i + 2] - ref[2]) > 55) return;
+        matte[p] = 2; queue[tail++] = p;
+      };
+      for (let layer = 0; layer < maxLayers && from < to; layer++) {
+        for (let j = from; j < to; j++) {
+          const p = queue[j], x = p % w, y = Math.floor(p / w);
+          if (x > 0) soft(p - 1);
+          if (x + 1 < w) soft(p + 1);
+          if (y > 0) soft(p - w);
+          if (y + 1 < h) soft(p + w);
+        }
+        from = to; to = tail;
+      }
+      // Guard against ambiguous silhouettes: never materially reduce foreground
+      // in the second pass. Only mask exterior halo pixels, not the product.
+      if (tail - strictCount > remaining * 0.10) {
+        for (let j = strictCount; j < tail; j++) matte[queue[j]] = 0;
+      }
+    }
+
   }
   let x0 = w, y0 = h, x1 = -1, y1 = -1, strong = 0;
   for (let p = 0; p < n; p++) {

@@ -11,7 +11,7 @@
 // v2 = threshold 12 + area-ratio fallback; v3 = keep tight crop (degenerate-only
 // fallback) so small-in-canvas colours fill the frame; v4 = resize-before-trim +
 // single pipeline (served directly, no next/image optimizer pass).
-const TRIM_VERSION = 5;
+const TRIM_VERSION = 6;
 
 // Width tiers. CARD = catalog grid thumbnail (small slot); MODAL = product modal
 // gallery (the large zoomed view + every angle/colour we preload for it).
