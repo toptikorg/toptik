@@ -1362,15 +1362,16 @@ body:has(.carousel-page) {
   border-radius: 12px;
   overflow: hidden;
   position: relative;
-  background-image: none;
-  background-color: transparent;
-  background-size: 300px auto;
+  background-image: radial-gradient(ellipse at center, #fff 0%, #fbfaf8 70%, #f7f6f4 100%);
+  background-color: #fbfaf8;
+  background-size: cover;
   background-repeat: repeat;
   padding: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid transparent;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   touch-action: pan-y;
 }
@@ -3785,13 +3786,16 @@ html.a11y-big-cursor * {
   aspect-ratio: 3 / 2;
   overflow: hidden;
   box-sizing: border-box;
-  border-radius: 0;
-  background: transparent;
-  padding: clamp(10px, 3vw, 26px);
+  border-radius: 14px;
+  background: #fbfaf8;
+  background-image: radial-gradient(ellipse at center, #fff 0%, #fbfaf8 70%, #f7f6f4 100%);
+  border: 1px solid #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  padding: clamp(12px, 3vw, 26px);
   isolation: isolate;
 }
 .product-photo-stage--hero { max-height: 460px; }
-.product-photo-stage--inline { max-width: 560px; margin-inline: auto; }
+.product-photo-stage--inline { max-width: 480px; margin-inline: auto; }
 .product-photo-stage--archive { max-height: 340px; }
 .product-photo-stage .product-photo-stage__image {
   display: block;
@@ -3804,6 +3808,13 @@ html.a11y-big-cursor * {
   object-position: center;
   mix-blend-mode: normal;
   border-radius: 0;
+}
+
+/* Apply the same quiet neutral frame to product cards, preserving existing control geometry. */
+.catalog-card-image-wrap:has(.catalog-card-image:not(.is-lifestyle-photo)) {
+  background: radial-gradient(ellipse at center, #fff 0%, #fbfaf8 70%, #f7f6f4 100%);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px #fff, 0 2px 8px rgba(0, 0, 0, 0.09);
 }
 
 /* Preserve context photos exactly, including their original background. */

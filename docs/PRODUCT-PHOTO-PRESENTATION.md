@@ -16,3 +16,5 @@ The same presentation service is intended for Shopify storefront product-linked 
 Owner clarification 24.12: product cutout sits directly on the page background, without an artificial light/cream card or border. Use transparent stage, normal color blending (important against the dark journal background), preserve the original design and mobile controls. Shopify product stage is transparent as well.
 
 Refinement v6: remove a bounded edge-connected neutral fringe only for high-contrast products. Skip pale and ambiguous products; enclosed details and original files remain unchanged. Reviewed actual red OXM04, navy QMMO1 and yellow OSN02 against the dark journal background; no artificial frame.
+
+Owner visual revision 24.12 09:57: direct-on-dark cutout looked artificial. Use a delicate thin white edge, rounded corners and a neutral near-white photo surface across journal/gallery/store; maintain controls, original photos, exact links and color fidelity. No hard sticker edges or oversized source whitespace. Keep release in preview until Tal explicitly approves.
