@@ -105,6 +105,10 @@
     assign tt_collection_heading = 'מזוודות וטרולי: סמסונייט, בריקס ומנדרינה דאק'
   endif
 
+  if collection.handle == 'side-bags' and current_tags == blank
+    assign tt_collection_heading = 'תיק צד לגבר ותיק צד לנשים'
+  endif
+
   if collection.handle == 'all'
     assign tt_collection_heading = 'כל המוצרים'
   endif
