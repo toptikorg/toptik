@@ -1,0 +1,1097 @@
+<!doctype html>
+<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]><html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if IE 9 ]><html class="ie9 no-js"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> <html class="no-touch no-js" lang="he" dir="rtl"> <!--<![endif]-->
+<head>
+ 
+  
+  <script>(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
+  <!-- Basic page needs ================================================== -->
+  <meta charset="utf-8">
+  {% if request.page_type == 'product' and request.design_mode == false %}{% render 'toptik-early-selection' %}{% endif %}
+  {%- assign tt_blog_tag_archive = false -%}
+  {%- assign tt_internal_blog_tag_archive = false -%}
+  {%- if request.page_type == 'blog' and current_tags -%}
+    {%- assign tt_blog_tag_archive = true -%}
+    {%- for tt_current_tag in current_tags -%}
+      {%- assign tt_product_tag_prefix = tt_current_tag | slice: 0, 15 -%}
+      {%- assign tt_collection_tag_prefix = tt_current_tag | slice: 0, 18 -%}
+      {%- if tt_product_tag_prefix == 'toptik-product:' or tt_collection_tag_prefix == 'toptik-collection:' -%}
+        {%- assign tt_internal_blog_tag_archive = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign tt_spurious_page_tag_url = false -%}
+  {%- assign tt_request_path_suffix = request.path | slice: -4, 4 -%}
+  {%- if request.page_type == 'page' and tt_request_path_suffix == '/tag' -%}
+    {%- assign tt_spurious_page_tag_url = true -%}
+  {%- endif -%}
+  {% if request.page_type == 'search' or request.page_type == 'cart' or request.page_type == 'list-collections' or request.page_type contains 'customers/' or tt_blog_tag_archive or tt_spurious_page_tag_url %}
+    <meta name="robots" content="noindex,follow">
+  {% elsif request.page_type == 'collection' %}
+    {%- comment -%}Storefront filters (?filter.p / ?filter.v) and sort orders are duplicates of the collection: noindex,follow.{%- endcomment -%}
+    {%- assign tt_has_active_filters = false -%}
+    {%- for tt_f in collection.filters -%}
+      {%- if tt_f.active_values.size > 0 or tt_f.min_value.value != blank or tt_f.max_value.value != blank -%}{%- assign tt_has_active_filters = true -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign tt_sorted = false -%}
+    {%- if request.path != blank and collection.sort_by != blank and collection.sort_by != collection.default_sort_by -%}{%- assign tt_sorted = true -%}{%- endif -%}
+    {% if collection.products_count == 0 or collection.handle == 'frontpage' or current_tags or tt_has_active_filters or tt_sorted %}
+      <meta name="robots" content="noindex,follow">
+    {% endif %}
+  {% endif %}
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+
+
+  {% if settings.favicon %}
+  <link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png" />
+  {% endif %}
+
+  <!-- Title and description ================================================== -->
+  {%- liquid
+    assign tt_brand_collection_name = ''
+    assign tt_brand_collection_title = ''
+    assign tt_brand_collection_description = ''
+    assign tt_is_brand_luggage = false
+
+    if request.page_type == 'collection'
+      if current_tags contains 'BRICS'
+        assign tt_brand_collection_name = "Bric's"
+      elsif current_tags contains 'mandarinaduck' or current_tags contains 'Mandarinaduck' or current_tags contains 'Mandarina Duck' or current_tags contains 'mandarina-duck'
+        assign tt_brand_collection_name = 'Mandarina Duck'
+      elsif current_tags contains 'samsonite' or current_tags contains 'Samsonite'
+        assign tt_brand_collection_name = 'סמסונייט Samsonite'
+      elsif current_tags contains 'american-tourister' or current_tags contains 'American Tourister'
+        assign tt_brand_collection_name = 'American Tourister'
+      endif
+
+      if template contains 'brand-luggage' or collection.handle == 'מזוודות-וטרולי'
+        assign tt_is_brand_luggage = true
+      endif
+
+      if tt_brand_collection_name != blank
+        if tt_is_brand_luggage
+          if tt_brand_collection_name == 'סמסונייט Samsonite'
+            assign tt_brand_collection_title = 'מזוודות סמסונייט וטרולי Samsonite'
+            assign tt_brand_collection_description = 'מזוודות סמסונייט Samsonite וטרולי ב־TopTik. השוו סדרות Intuo, Urbify, C-Lite, Respark ו-Upscape לפי גודל, משקל ונפח.'
+          else
+            assign tt_brand_collection_title = 'מזוודות וטרולי של ' | append: tt_brand_collection_name
+            assign tt_brand_collection_description = 'מזוודות וטרולי של ' | append: tt_brand_collection_name | append: ' הזמינים ב־TopTik. השוו בין דגמים, מידות וצבעים ובחרו את האפשרות המתאימה לנסיעה שלכם.'
+          endif
+        elsif collection.handle == 'all'
+          assign tt_brand_collection_title = 'כל המוצרים של ' | append: tt_brand_collection_name
+          assign tt_brand_collection_description = 'כל מוצרי ' | append: tt_brand_collection_name | append: ' הזמינים ב־TopTik, במקום אחד.'
+        elsif collection.handle contains 'carry'
+          assign tt_brand_collection_title = 'טרולי ועלייה למטוס של ' | append: tt_brand_collection_name
+          assign tt_brand_collection_description = 'דגמי טרולי ומזוודות עלייה למטוס של ' | append: tt_brand_collection_name | append: ' הזמינים ב־TopTik.'
+        elsif collection.handle == 'תיקי-נסיעות'
+          assign tt_brand_collection_title = 'תיקי נסיעות של ' | append: tt_brand_collection_name
+          assign tt_brand_collection_description = 'תיקי נסיעות של ' | append: tt_brand_collection_name | append: ' הזמינים ב־TopTik, כולל דגמים לתא הנוסעים ומתחת למושב.'
+        elsif collection.handle == 'תיקי-גב-למחשב'
+          assign tt_brand_collection_title = 'תיקי גב למחשב של ' | append: tt_brand_collection_name
+          assign tt_brand_collection_description = 'תיקי גב למחשב של ' | append: tt_brand_collection_name | append: ' הזמינים ב־TopTik. השוו מידות, חלוקה פנימית והתאמה לנסיעות ולעבודה.'
+        endif
+      endif
+    endif
+  -%}
+  <title>
+    {% assign seo_page_title = page_title %}
+{% if request.page_type == 'list-collections' %}{% assign seo_page_title = 'כל המוצרים: מזוודות, טרולי ותיקים' %}{% endif %}
+{% if request.page_type == 'collection' and collection.handle == 'all' %}{% assign seo_page_title = 'כל המוצרים: מזוודות, טרולי ותיקים' %}{% endif %}
+{% if request.page_type == 'search' %}{% assign seo_page_title = 'חיפוש באתר | TopTik' %}{% endif %}
+{% if request.page_type == 'cart' %}{% assign seo_page_title = 'סל הקניות | TopTik' %}{% endif %}
+{% if request.page_type == 'policy' %}{% unless seo_page_title contains 'TopTik' %}{% assign seo_page_title = seo_page_title %}{% endunless %}{% endif %}
+{% case request.page_type %}
+  {% when 'product' %}{% if product.metafields.global.title_tag != blank %}{% assign seo_page_title = product.metafields.global.title_tag %}{% endif %}
+  {% when 'collection' %}{% if collection.metafields.global.title_tag != blank %}{% assign seo_page_title = collection.metafields.global.title_tag %}{% endif %}
+  {% when 'page' %}{% if page.metafields.global.title_tag != blank %}{% assign seo_page_title = page.metafields.global.title_tag %}{% endif %}
+  {% when 'article' %}{% if article.metafields.global.title_tag != blank %}{% assign seo_page_title = article.metafields.global.title_tag %}{% endif %}
+  {% when 'blog' %}{% if blog.metafields.global.title_tag != blank %}{% assign seo_page_title = blog.metafields.global.title_tag %}{% endif %}
+{% endcase %}
+{% if tt_brand_collection_title != blank %}{% assign seo_page_title = tt_brand_collection_title %}{% endif %}
+{% assign resource_page_title = '' %}
+{% case request.page_type %}
+  {% when 'product' %}{% assign resource_page_title = product.title %}
+  {% when 'collection' %}{% assign resource_page_title = collection.title %}
+  {% when 'page' %}{% assign resource_page_title = page.title %}
+  {% when 'article' %}{% assign resource_page_title = article.title %}
+  {% when 'blog' %}{% assign resource_page_title = blog.title %}
+{% endcase %}
+{% assign duplicate_resource_title = resource_page_title | append: resource_page_title %}
+{% if resource_page_title != blank and seo_page_title contains duplicate_resource_title %}{% assign seo_page_title = seo_page_title | remove_first: resource_page_title %}{% endif %}
+{% if request.page_type == 'index' %}{% assign seo_page_title = 'טופ תיק TopTik | חנות מזוודות ותיקים בתל אביב' %}{% endif %}
+{%- if request.page_type == 'product' -%}
+  {%- assign tt_pt = seo_page_title -%}
+  {%- if product.metafields.global.title_tag == blank or tt_pt.size < 20 -%}{%- assign tt_pt = product.title -%}{%- endif -%}
+  {%- assign tt_pt = tt_pt | remove: ' | TopTik' | remove: '| TopTik' | remove: ' | טופ תיק' | remove: ' | טופטיק' | remove: ' - טופ תיק TopTik' | remove: ' - TopTik' | remove: ' - טופ תיק' | remove: ' – טופ תיק TopTik' | remove: ' – TopTik' | replace: ' בצבע ', ' ' | strip -%}
+  {%- assign tt_pt = tt_pt | replace: 'Mandarina Duck', 'מנדרינה דאק' | replace: 'American Tourister', 'אמריקן טוריסטר' | replace: 'Samsonite', 'סמסונייט' | replace: 'Porsche Design', 'פורשה דיזיין' | replace: "Bric's", 'בריקס' | replace: 'Bric’s', 'בריקס' | replace: "BRIC'S", 'בריקס' -%}
+  {%- assign tt_head12 = tt_pt | slice: 0, 12 -%}
+  {%- assign tt_head6 = tt_pt | slice: 0, 6 -%}
+  {%- assign tt_head7 = tt_pt | slice: 0, 7 -%}
+  {%- if tt_pt contains '55 ס' and tt_pt contains 'טרולי' -%}{%- unless tt_pt contains 'עלייה למטוס' -%}
+    {%- if tt_head12 == 'מזוודת טרולי' -%}{%- assign tt_pt = tt_pt | replace_first: 'מזוודת טרולי', 'טרולי עלייה למטוס' -%}
+    {%- elsif tt_head6 == 'טרולי ' -%}{%- assign tt_pt = tt_pt | replace_first: 'טרולי ', 'טרולי עלייה למטוס ' -%}{%- endif -%}
+  {%- endunless -%}{%- endif -%}
+  {%- if product.title contains 'עלייה למטוס' and tt_head6 == 'טרולי ' -%}{%- unless tt_pt contains 'עלייה למטוס' -%}{%- assign tt_pt = tt_pt | replace_first: 'טרולי ', 'טרולי עלייה למטוס ' -%}{%- endunless -%}{%- endif -%}
+  {%- assign tt_h6b = tt_pt | slice: 0, 6 -%}{%- if tt_h6b == 'טרולי ' -%}{%- assign tt_pt = tt_pt | replace: ' מתרחבת ', ' מתרחב ' -%}{%- endif -%}
+  {%- if tt_head7 == 'מזוודה ' -%}{%- unless tt_pt contains 'גדולה' or tt_pt contains 'בינונית' -%}
+    {%- assign tt_size = '' -%}
+    {%- assign tt_large = '75,76,77,78,79,80,81,82,83,84,85,86' | split: ',' -%}
+    {%- assign tt_mid = '62,63,64,65,66,67,68,69,70' | split: ',' -%}
+    {%- for n in tt_large -%}{%- assign tt_k = n | append: ' ס' -%}{%- if tt_pt contains tt_k -%}{%- assign tt_size = 'גדולה' -%}{%- endif -%}{%- endfor -%}
+    {%- for n in tt_mid -%}{%- assign tt_k = n | append: ' ס' -%}{%- if tt_pt contains tt_k -%}{%- assign tt_size = 'בינונית' -%}{%- endif -%}{%- endfor -%}
+    {%- if tt_size != blank -%}{%- assign tt_rep = 'מזוודה ' | append: tt_size | append: ' ' -%}{%- assign tt_pt = tt_pt | replace_first: 'מזוודה ', tt_rep -%}{%- endif -%}
+  {%- endunless -%}{%- endif -%}
+  {%- assign tt_tags = product.tags | join: '|' -%}
+  {%- assign tt_bagtypes = 'תיק צד,תיק כתף,תיק גב,תיק יד,תיק חגורה' | split: ',' -%}
+  {%- unless tt_pt contains 'נשים' or tt_pt contains 'גברים' or tt_pt contains 'למחשב' -%}
+    {%- assign tt_gender = '' -%}
+    {%- if tt_tags contains '- נשים' -%}{%- assign tt_gender = 'לנשים' -%}{%- elsif tt_tags contains '- גברים' -%}{%- assign tt_gender = 'לגברים' -%}{%- endif -%}
+    {%- if tt_gender != blank -%}
+      {%- for bt in tt_bagtypes -%}
+        {%- assign tt_btl = bt | size -%}
+        {%- assign tt_hb = tt_pt | slice: 0, tt_btl -%}
+        {%- assign tt_after = tt_pt | slice: tt_btl, 1 -%}
+        {%- if tt_hb == bt and tt_after == ' ' -%}{%- assign tt_rep = bt | append: ' ' | append: tt_gender -%}{%- assign tt_pt = tt_pt | replace_first: bt, tt_rep -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+{% if request.page_type == 'product' %}{{ tt_pt }}{% else %}{{ seo_page_title }}{% endif %}{% if current_tags and tt_brand_collection_title == blank and tt_internal_blog_tag_archive == false %}{% assign current_tags_joined = current_tags | join: ', ' %} | {{ current_tags_joined }}{% endif %}{% if current_page > 1 %} | עמוד {{ current_page }}{% endif %}
+  </title>
+
+  {% if tt_brand_collection_description != blank %}
+  {% if current_page != 1 %}{% assign tt_brand_collection_description = tt_brand_collection_description | append: ' עמוד ' | append: current_page | append: '.' %}{% endif %}<meta name="description" content="{{ tt_brand_collection_description | escape }}">
+  {% elsif request.page_type == 'policy' %}
+  <meta name="description" content="{{ page_title | escape }} של TopTik — מידע מעודכן וברור ללקוחות האתר.">
+  {% elsif request.page_type == 'search' %}
+  <meta name="description" content="חיפוש מזוודות, טרולי ותיקי נסיעות באתר TopTik.">
+  {% elsif request.page_type == 'cart' %}
+  <meta name="description" content="סל הקניות באתר TopTik.">
+  {% elsif request.page_type == 'list-collections' %}
+  <meta name="description" content="כל המזוודות, הטרולי, תיקי הנסיעות ותיקי הגב הפעילים של TopTik במקום אחד, עם סינון לפי מותג וסוג מוצר.">
+  {% elsif request.page_type == 'index' %}
+  <meta name="description" content="חנות מזוודות ותיקים בתל אביב מאז 1984: סמסונייט, בריקס, מנדרינה דאק ואמריקן טוריסטר. שלושה סניפים ומשלוח חינם לכל הארץ.">
+  {% elsif request.page_type == 'blog' and tt_internal_blog_tag_archive %}
+  <meta name="description" content="מדריכי הנסיעות של TopTik — מידע מקצועי על מזוודות, טרולי, תיקי נסיעה ותכנון הנסיעה.">
+  {% elsif request.page_type == 'blog' and current_tags %}
+  {% assign tt_blog_tags = current_tags | join: ', ' %}<meta name="description" content="מדריכי TopTik בנושא {{ tt_blog_tags | escape }} — מידע מקצועי על מזוודות, טרולי, תיקי נסיעה ותכנון הנסיעה.">
+  {% elsif request.page_type == 'blog' and current_page != 1 %}
+  <meta name="description" content="מדריכי הנסיעות של TopTik — עמוד {{ current_page }}. טיפים מקצועיים לבחירת מזוודות, טרולי ותיקי נסיעה.">
+  {% elsif request.page_type == 'collection' and current_page != 1 %}
+  {% assign tt_paged_collection_description = page_description | default: collection.description | strip_html | strip_newlines | truncatewords: 30, '' %}
+  {% if tt_paged_collection_description == blank %}{% assign tt_paged_collection_description = collection.title | append: ' ב־TopTik' %}{% endif %}
+  <meta name="description" content="{{ tt_paged_collection_description | escape_once }} עמוד {{ current_page }}.">
+  {% elsif page_description %}
+  {% if request.page_type == 'product' %}
+    {% capture tt_product_meta_description %}{% render 'tt-product-meta', product: product, desc: page_description, mode: 'text' %}{% endcapture %}
+    {% assign tt_product_meta_description = tt_product_meta_description | strip %}
+    <meta name="description" content="{{ tt_product_meta_description | escape }}">
+  {% else %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'all' %}
+  <meta name="description" content="כל המזוודות, הטרולי ותיקי הנסיעה של TopTik במקום אחד. השוו בין דגמי סמסונייט Samsonite, Bric's ו־Mandarina Duck ובחרו את המוצר המתאים לנסיעה הבאה.">
+  {% endif %}
+
+
+  <!-- Helpers ================================================== -->
+  {% assign tt_effective_canonical_url = canonical_url %}
+  {% if request.page_type == 'list-collections' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/all' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'all' and tt_brand_collection_name == 'סמסונייט Samsonite' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/samsonite' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'מזוודות-וטרולי' and tt_brand_collection_name == 'סמסונייט Samsonite' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/מזוודות-סמסונייט' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'מזוודות' and tt_brand_collection_name == 'סמסונייט Samsonite' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/מזוודות-סמסונייט' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'טרולי-carry-on' and tt_brand_collection_name == 'סמסונייט Samsonite' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/מזוודות-סמסונייט' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'תיקי-גב-למחשב' and tt_brand_collection_name == 'סמסונייט Samsonite' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/תיקי-סמסונייט' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'תיקי-נסיעות' and tt_brand_collection_name == 'סמסונייט Samsonite' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/תיקי-סמסונייט' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'backpacks' and tt_brand_collection_name == 'סמסונייט Samsonite' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/תיקי-סמסונייט' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'all' and tt_brand_collection_name == 'American Tourister' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/american-tourister' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'all' and tt_brand_collection_name == "Bric's" %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/brics' %}
+  {% elsif request.page_type == 'collection' and collection.handle == 'all' and tt_brand_collection_name == 'Mandarina Duck' %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il/collections/mandarina-duck' %}
+  {% elsif tt_spurious_page_tag_url %}
+    {% assign tt_effective_canonical_url = 'https://www.toptik.co.il' | append: page.url %}
+  {% endif %}
+  {% comment %}Only direct product pages; preserve collection-path, tag and explicit variant alternates.{% endcomment %}
+  {% if request.page_type == 'product' and request.path == product.url and product.selected_variant == blank %}
+    {% capture tt_family_parent %}{% render 'toptik-seo-color-family', product: product, mode: 'parent' %}{% endcapture %}
+    {% assign tt_family_parent = tt_family_parent | strip %}
+    {% if tt_family_parent != blank %}
+      {% assign tt_family_parent_product = all_products[tt_family_parent] %}
+      {% if tt_family_parent_product.id != blank %}
+        {% assign tt_effective_canonical_url = 'https://www.toptik.co.il' | append: tt_family_parent_product.url %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+  <link rel="canonical" href="{{ tt_effective_canonical_url }}">
+  <!-- Product meta ================================================== -->
+  {% include 'social-meta-tags' %}
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <!-- CSS ================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {% assign tt_static_home = false %}
+  {% if request.page_type == 'index' and template.suffix == blank %}
+    {% assign tt_static_home = true %}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzamW5Kb8VZBHR.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/assistant/v24/2sDcZGJYnIjSi6H75xkzaGW5Kb8VZA.woff2">
+  {% else %}
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&amp;family=Cormorant+Garamond:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  {% endif %}
+  {{ 'theme.scss.css' | asset_url | stylesheet_tag }}
+  {% if tt_static_home %}
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&amp;family=Cormorant+Garamond:wght@300;400;500&amp;display=optional" rel="stylesheet">
+    <style id="tt-home-layout-stability">
+      html { scrollbar-gutter:stable }
+      @supports (overflow:clip) { body.template-index { overflow-x:clip; overflow-y:visible } }
+      /* Reserve the review button before its script mounts above the navigation. */
+      html.js #toptik-header > .tt-row:not(:has(+ .tt-review-host)) { margin-block-end:44px }
+      html.js #toptik-header > .tt-review-host { min-height:44px }
+      @media(max-width:900px) {
+        body.template-index #toptik-header .tt-announcement { min-height:40px; padding-inline:46px }
+      }
+    </style>
+  {% endif %}
+
+  <!-- Header hook for plugins ================================================== -->
+  {{ content_for_header }}
+
+  {% include 'oldIE-js' %}
+
+  {% comment %}
+  If you store has customers disabled, you can remove the following JS file
+  {% endcomment %}
+  {% if template.directory == 'customers' %}
+  {{ 'shopify_common.js' | shopify_asset_url | script_tag }}
+  {{ 'customer_area.js'  | shopify_asset_url | script_tag }}
+  {% endif %}
+  {% if tt_static_home %}
+    <script>
+      if ('ontouchstart' in window) document.documentElement.classList.replace('no-touch', 'touch');
+    </script>
+    <script src="{{ 'jquery-2.2.3.min.js' | asset_url }}" defer></script>
+  {% else %}
+  <!-- Stylesheets ================================ -->
+  {{ 'owl.carousel.css' | asset_url | stylesheet_tag }}
+  {{ 'owl.theme.default.css' | asset_url | stylesheet_tag }}
+
+  {{ 'jquery-2.2.3.min.js' | asset_url | script_tag }}
+
+
+  {{ 'slick.css' | asset_url | stylesheet_tag }}
+  {{ 'slick-theme.css' | asset_url | stylesheet_tag }}
+
+  {{ 'slick.js' | asset_url | script_tag }}
+  {{ 'owl.carousel.js' | asset_url | script_tag }}
+
+
+  <!--[if (gt IE 9)|!(IE)]><!--><script src="{{ 'lazysizes.min.js' | asset_url }}" async="async"></script><!--<![endif]-->
+  <!--[if lte IE 9]><script src="{{ 'lazysizes.min.js' | asset_url }}"></script><![endif]-->
+
+  <!--[if (gt IE 9)|!(IE)]><!--><script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script><!--<![endif]-->
+  <!--[if lte IE 9]><script src="{{ 'vendor.js' | asset_url }}"></script><![endif]-->
+
+  <!--[if (gt IE 9)|!(IE)]><!--><script src="{{ 'theme.js' | asset_url }}" defer="defer"></script><!--<![endif]-->
+  <!--[if lte IE 9]><script src="{{ 'theme.js' | asset_url }}"></script><![endif]-->
+
+  <!--begin-bc-sf-filter-css-->
+  {{ 'instafeed.min.js' | asset_url | script_tag }}
+  <!--end-bc-sf-filter-css-->
+  {{ 'jquery.fancybox.css' | asset_url | stylesheet_tag }}
+  {{ 'quick-view.scss.css' | asset_url | stylesheet_tag }}
+  {{ 'jquery.fancybox.js' | asset_url | script_tag }}
+  {{ 'quick-view.js' | asset_url | script_tag }}
+  <script>
+    {% capture content %}{% include 'quick-view' %}{% endcapture %}
+    var content = {{ content | json }};
+  </script>
+  {% endif %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!document.querySelector('.yotpo')) return;
+      var yotpoScript = document.createElement('script');
+      yotpoScript.async = true;
+      yotpoScript.src = 'https://staticw2.yotpo.com/EuXcWeNXsNwQnl0nWtZyJ2WOChPmfRa0C6IYm3Ul/widget.js';
+      document.head.appendChild(yotpoScript);
+    });
+  </script>
+
+
+{% if request.page_type == 'index' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.toptik.co.il/#organization",
+      "name": "TopTik",
+      "alternateName": "טופ תיק",
+      "foundingDate": "1984",
+      "url": "https://www.toptik.co.il",
+      "email": "info@toptik.co.il",
+      "telephone": "+972-54-444-4918",
+      "sameAs": [
+        "https://www.facebook.com/TopTik.il/",
+        "https://www.instagram.com/toptikltd/"
+      ],
+      "department": [
+        {
+          "@type": "Store",
+          "@id": "https://www.toptik.co.il/#store-brodetzky",
+          "name": "TopTik ברודצקי",
+          "telephone": "+972-3-603-0095",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ברודצקי 43",
+            "addressLocality": "תל אביב-יפו",
+            "addressCountry": "IL"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+              "opens": "09:30",
+              "closes": "20:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Friday",
+              "opens": "09:30",
+              "closes": "14:30"
+            }
+          ]
+        },
+        {
+          "@type": "Store",
+          "@id": "https://www.toptik.co.il/#store-gan-hair",
+          "name": "TopTik גן העיר",
+          "telephone": "+972-3-509-7701",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "אבן גבירול 71, גן העיר",
+            "addressLocality": "תל אביב-יפו",
+            "addressCountry": "IL"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+              "opens": "09:30",
+              "closes": "20:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Friday",
+              "opens": "09:30",
+              "closes": "14:30"
+            }
+          ]
+        },
+        {
+          "@type": "Store",
+          "@id": "https://www.toptik.co.il/#store-weizmann",
+          "name": "TopTik מרכז ויצמן",
+          "telephone": "+972-3-695-8888",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ויצמן 14, מרכז ויצמן",
+            "addressLocality": "תל אביב-יפו",
+            "addressCountry": "IL"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+              "opens": "09:30",
+              "closes": "20:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Friday",
+              "opens": "09:30",
+              "closes": "14:30"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": "https://www.toptik.co.il"
+    }
+  </script>
+{% endif %}
+{% if request.page_type == 'product' %}
+  {% capture tt_product_structured_data %}{{ product | structured_data }}{% endcapture %}
+  {% capture tt_product_structured_data %}{% render 'toptik-product-variant-schema', product: product, structured_data: tt_product_structured_data, description: page_description %}{% endcapture %}
+
+  {% comment %}Exact product-type mapping to verified Google Product Taxonomy IDs; collections and product data remain unchanged.{% endcomment %}
+  {% assign tt_product_structured_data = tt_product_structured_data
+    | replace: '"category":"תיק צד"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"3032"}'
+    | replace: '"category":"תיק גב"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"100"}'
+    | replace: '"category":"ארנק"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"2668"}'
+    | replace: '"category":"תיק גב למחשב"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"100"}'
+    | replace: '"category":"טרולי"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"107"}'
+    | replace: '"category":"מזוודה"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"107"}'
+    | replace: '"category":"מזוודות"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"107"}'
+    | replace: '"category":"Suitcases"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"107"}'
+    | replace: '"category":"Briefcases"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"101"}'
+    | replace: '"category":"Cosmetic & Toiletry Bags"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"108"}'
+    | replace: '"category":"תיק רחצה"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"108"}'
+    | replace: '"category":"תיקי רחצה"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"108"}'
+    | replace: '"category":"נרתיק"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"108"}'
+    | replace: '"category":"ביוטי קייס"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"108"}'
+    | replace: '"category":"תיק כתף"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"3032"}'
+    | replace: '"category":"תיק יד"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"3032"}'
+    | replace: '"category":"תיק חגורה"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"104"}'
+    | replace: '"category":"פאוץ׳"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"104"}'
+    | replace: '"category":"תיק נסיעות"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"103"}'
+    | replace: '"category":"Cosmetic \u0026 Toiletry Bags"', '"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"108"}'
+  %}
+  {% capture tt_ascii_fanny_category %}"category":"פאוץ'"{% endcapture %}
+  {% capture tt_fanny_category_code %}"category":{"@type":"CategoryCode","inCodeSet":"https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt","codeValue":"104"}{% endcapture %}
+  {% assign tt_product_structured_data = tt_product_structured_data | replace: tt_ascii_fanny_category, tt_fanny_category_code %}
+
+  {% comment %}Free shipping to all of Israel on every product (shipping policy, 19.10.2026).{% endcomment %}
+  {% assign tt_shipping_rate = 0 %}
+
+  {% capture tt_offer_enhancements %}"@type":"Offer","itemCondition":"https://schema.org/NewCondition","shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":{{ tt_shipping_rate | json }},"currency":"ILS"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IL"}{% unless product.type contains 'מטרי' %},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":0,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":4,"unitCode":"DAY"}}{% endunless %}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"IL","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":["https://schema.org/ReturnInStore","https://schema.org/ReturnByMail"],"returnFees":"https://schema.org/ReturnFeesCustomerResponsibility"},{% endcapture %}
+  {% assign tt_product_structured_data = tt_product_structured_data
+    | replace: '"@type":"Offer",', tt_offer_enhancements
+  %}
+  {% comment %}Google merchant listings disallow whitespace in sku. Omit this optional field for any variant whose SKU contains a space; the catalog SKU itself is unchanged.{% endcomment %}
+  {% for tt_sku_variant in product.variants %}
+    {% if tt_sku_variant.sku contains ' ' %}
+      {% assign tt_sku_field = '"sku":"' | append: tt_sku_variant.sku | append: '",' %}
+      {% assign tt_product_structured_data = tt_product_structured_data | replace: tt_sku_field, '' %}
+      {% assign tt_sku_field = ',"sku":"' | append: tt_sku_variant.sku | append: '"' %}
+      {% assign tt_product_structured_data = tt_product_structured_data | replace: tt_sku_field, '' %}
+    {% endif %}
+  {% endfor %}
+  {% capture tt_product_structured_data %}{% render 'toptik-seo-family-schema', product: product, structured_data: tt_product_structured_data %}{% endcapture %}
+  <script type="application/ld+json">{{ tt_product_structured_data }}</script>
+{% elsif request.page_type == 'article' %}
+  <script type="application/ld+json">{{ article | structured_data }}</script>
+{% endif %}
+<!-- TopTik: structured data for search engines and AI -->
+{% unless request.page_type == 'index' %}
+<script id="tt-seo-breadcrumbs" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TopTik",
+      "item": "https://www.toptik.co.il"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {% if request.page_type == 'product' %}{{ product.title | strip_html | json }}{% elsif request.page_type == 'collection' %}{{ collection.title | strip_html | json }}{% elsif request.page_type == 'page' %}{{ page.title | strip_html | json }}{% else %}{{ seo_page_title | strip_html | json }}{% endif %},
+      "item": {{ tt_effective_canonical_url | json }}
+    }
+  ]
+}
+</script>
+{% endunless %}
+
+{% if request.page_type == 'collection' %}
+{% assign tt_collection_description = page_description | default: collection.description | strip_html | strip_newlines | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' | truncate: 300 %}
+<script id="tt-seo-collection" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ collection.title | json }},
+  "url": {{ tt_effective_canonical_url | json }},
+  "description": {{ tt_collection_description | json }}
+}
+</script>
+{% if collection.handle == 'samsonite' and current_page == 1 %}
+<script id="tt-seo-samsonite-faq" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "איפה אפשר לקנות מזוודות ותיקי סמסונייט בישראל?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "אפשר להזמין באתר עם משלוח חינם לכל הארץ עד הבית בתוך 4 ימי עסקים, או לאסוף באחד מ־3 סניפי טופ תיק בתל אביב: גן העיר ברחוב אבן גבירול 71, רחוב ברודצקי 43 ברמת אביב ומרכז ויצמן 14."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "מה ההבדל בין סדרות המזוודות של סמסונייט?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Intuo, Upscape ו־C-Lite הן סדרות של מזוודות קשיחות, ואילו Urbify ו־Respark הן סדרות רכות. בדפי המוצר מוצגים חומר המעטפת, המידות, המשקל והנפח המדויקים לפי מפרט היצרן כדי לאפשר השוואה בין הדגמים."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "אילו תיקי סמסונייט מתאימים למחשב נייד ולנסיעות?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "בסדרות PRO-DLX 6, Biz2Go, Guardit ו־Mysight יש תיקי גב למחשבים בגדלים שונים. תיק Urbify בשלוש דרכי נשיאה הוא בגודל 25 על 40 על 20 ס״מ ומתאים לשימוש כתיק נסיעות. יש לבדוק את מגבלות הכבודה של חברת התעופה לפני הטיסה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איזו אחריות ניתנת על מוצרי סמסונייט?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "האחריות ניתנת לפי תעודת האחריות של היצרן או היבואן המצורפת לדגם. תקופת האחריות והתנאים משתנים בין סדרות ודגמים, ולכן יש לבדוק את דף המוצר ואת התעודה המצורפת."
+      }
+    }
+  ]
+}
+</script>
+{% endif %}
+{% elsif request.page_type == 'collection' and collection.handle == 'טרולי-carry-on' and current_page == 1 %}
+<script id="tt-seo-trolley-faq" type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"איך בוחרים את גודל המזוודה?","acceptedAnswer":{"@type":"Answer","text":"משווים את מידות המזוודה, המשקל והנפח לפי מפרט היצרן ומתאימים אותם לאורך הנסיעה ולדרישות חברת התעופה."}},
+    {"@type":"Question","name":"מה עדיף, מזוודה קשיחה או רכה?","acceptedAnswer":{"@type":"Answer","text":"מזוודה קשיחה מספקת מעטפת קשיחה, ומזוודה רכה מציעה גמישות וכיסים חיצוניים. משווים לפי הצורך והמפרט."}},
+    {"@type":"Question","name":"האם המזוודות מגיעות עם אחריות?","acceptedAnswer":{"@type":"Answer","text":"האחריות משתנה לפי המותג והדגם ומפורטת בדף המוצר ובתעודת האחריות."}}
+  ]
+}
+</script>
+{% elsif request.page_type == 'collection' and collection.handle == 'מזוודות' and current_page == 1 %}
+<script id="tt-seo-luggage-faq" type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"איך בוחרים את גודל המזוודה?","acceptedAnswer":{"@type":"Answer","text":"משווים את מידות המזוודה, המשקל והנפח לפי מפרט היצרן ומתאימים אותם לאורך הנסיעה ולדרישות חברת התעופה."}},
+    {"@type":"Question","name":"מה עדיף, מזוודה קשיחה או רכה?","acceptedAnswer":{"@type":"Answer","text":"מזוודה קשיחה מספקת מעטפת קשיחה, ומזוודה רכה מציעה גמישות וכיסים חיצוניים. משווים לפי הצורך והמפרט."}},
+    {"@type":"Question","name":"האם המזוודות מגיעות עם אחריות?","acceptedAnswer":{"@type":"Answer","text":"האחריות משתנה לפי המותג והדגם ומפורטת בדף המוצר ובתעודת האחריות."}}
+  ]
+}
+</script>
+{% elsif request.page_type == 'page' and page.handle == 'contact' %}
+<script id="tt-seo-contact" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "צור קשר וסניפי TopTik",
+  "url": {{ tt_effective_canonical_url | json }},
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "TopTik",
+    "url": "https://www.toptik.co.il",
+    "telephone": "+972-54-444-4918",
+    "sameAs": [
+      "https://www.facebook.com/TopTik.il/",
+      "https://www.instagram.com/toptikltd/",
+      "https://www.youtube.com/user/MandarinaDuck09"
+    ]
+  }
+}
+</script>
+{% elsif request.page_type == 'page' and page.handle == 'faq' %}
+<script id="tt-seo-faq" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "איך בוחרים את גודל המזוודה?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "מתחילים מאורך הנסיעה, סוג התחבורה והרגלי האריזה. לנסיעה קצרה טרולי עשוי להספיק; לנסיעה ארוכה נדרש נפח גדול יותר."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "האם כל טרולי בגודל של 55 ס״מ מתאים לעלייה למטוס?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "לא בהכרח. חברת התעופה קובעת את המידות, המשקל ומספר הפריטים, והמידה החיצונית כוללת גלגלים, ידיות וכיסים."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "מה עדיף — מזוודה קשיחה או רכה?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "קשיחה מתאימה למי שמעדיף מבנה קבוע והגנה מבנית; רכה מתאימה למי שחשובים לו גמישות וכיסים חיצוניים."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איפה רואים את המידות והמשקל של מוצר?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "הנתונים מופיעים בעמוד המוצר. לפני רכישה יש להשוות אותם לדרישות חברת התעופה ולצרכים האישיים."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "האם המחיר והזמינות באתר מעודכנים?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "המחיר והזמינות המוצגים בעמוד המוצר הם הבסיס להזמנה. המלאי עשוי להשתנות, וההזמנה מושלמת לאחר אישור התשלום והזמינות במערכת."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "כמה עולה משלוח ומתי הוא מגיע?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "המשלוח חינם לכל הארץ. משלוח עד הבית הוא עד 4 ימי עסקים, למעט מטריות: משלוח בדואר רשום, לאיסוף מנקודת איסוף. אפשר גם לבחור איסוף עצמי מאחד מסניפי טופ תיק. ביישובים מרוחקים ייתכן זמן נוסף."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "האם אפשר לבצע איסוף עצמי?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "כן. בקופה אפשר לבחור איסוף עצמי חינם מברודצקי 43, גן העיר ברחוב אבן גבירול 71 או מרכז ויצמן 14. יש להמתין להודעה שההזמנה מוכנה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איך מבטלים עסקה או מבקשים החלפה והחזרה?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "התהליך תלוי באופן הרכישה ובנסיבות הבקשה, והוא כפוף להוראות הדין ולתקנון. יש לפנות מראש עם מספר ההזמנה והוכחת הקנייה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "מה כוללת האחריות?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "האחריות ניתנת לפי תעודת האחריות של היצרן או היבואן המצורפת למוצר. הטיפול מתואם דרך TopTik ובהתאם לתנאים החלים על הדגם."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איך מנקים מזוודה בלי לפגוע בחומר?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "מזהים תחילה אם המזוודה קשיחה, רכה או עשויה עור, ופועלים לפי הוראות היצרן. ברוב המקרים מתחילים במטלית רכה, מים חמימים ומעט סבון עדין."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איך יוצרים קשר עם TopTik?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "אפשר ליצור קשר דרך עמוד יצירת הקשר באתר או בטלפון 054-444-4918."
+      }
+    }
+  ]
+}
+</script>
+{% endif %}
+
+<!-- TopTik: preserve article image proportions -->
+<style id="tt-article-image-fix">
+  #shopify-section-article-template .grid-item.large--ten-twelfths > img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+  }
+</style>
+<!-- TopTik: consistent responsive tables across rich-text content -->
+<style id="tt-rte-table-fix">
+  .rte table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    margin: 24px 0 !important;
+    background: #ffffff;
+    font-size: 16px !important;
+    line-height: 1.55;
+  }
+
+  .rte table th,
+  .rte table td {
+    box-sizing: border-box;
+    border: 1px solid #d6d0c3 !important;
+    padding: 12px 14px !important;
+    text-align: right !important;
+    vertical-align: top !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .rte table th {
+    background: #f3ecd9 !important;
+    color: #1b1b1b !important;
+    font-weight: 700 !important;
+  }
+
+  .rte table tbody tr:nth-child(even) td {
+    background: #faf8f2;
+  }
+
+  @media screen and (max-width: 749px) {
+    .rte table {
+      font-size: 14px !important;
+    }
+
+    .rte table th,
+    .rte table td {
+      padding: 8px 7px !important;
+    }
+  }
+</style>
+</head>
+
+<body id="{{ resource_page_title | default: seo_page_title | handle }}" class="{{ page.handle | handle }} {% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}" >
+  {% comment %}TopTik popups disabled{% endcomment %}
+   <a href="#MainContent" class="tt-skip-link" style="position:absolute;top:-100px;inset-inline-start:8px;z-index:100000;background:#000;color:#fff;padding:12px 16px;text-decoration:none;" onfocus="this.style.top='8px'" onblur="this.style.top='-100px'">דלג לתוכן הראשי</a>
+  {% section 'toptik-header' %}
+  {% render 'toptik-seasonal-banner' %}
+  <main id="MainContent" tabindex="-1" class="main-content{% if template.name == blank %} main-content--no-template{% endif %}" role="main">
+    {{ content_for_layout }}
+  </main>
+  {% section 'toptik-footer' %}
+
+  <script>
+
+    var moneyFormat = '{{ shop.money_format }}';
+    var theme = {
+      strings:{
+        product:{
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          will_be_in_stock_after:{{ 'products.product.will_be_in_stock_after' | t: date: '[date]' | json }},
+          only_left:{{ 'products.product.only_left' | t: count: '1' | json }}
+        },
+        navigation:{
+          more_link: {{ 'layout.navigation.more' | t | json }}
+        },
+          map:{
+            addressError: {{ 'map.errors.address_error' | t | json }},
+            addressNoResults: {{ 'map.errors.address_no_results' | t | json }},
+            addressQueryLimit: {{ 'map.errors.address_query_limit_html' | t | json }},
+            authError: {{ 'map.errors.auth_error_html' | t | json }}
+          }
+        },
+        settings:{
+          cartType: {{ settings.ajax_cart_method | json }}
+        }
+        }
+  </script>
+
+  {% unless tt_static_home %}
+  {% if settings.ajax_cart_method != 'page' %}
+
+  {% include 'ajax-cart-template' %}
+  {% include 'whislist_model' %}
+  {% endif %}
+
+  <script>
+    //     / Product Tag Filters - Good for any number of filters on any type of collection pages /
+    //     / Brought to you by Caroline Schnapp /
+    var collFilters = jQuery('.coll-filter');
+    collFilters.change(function() {
+      var newTags = [];
+      collFilters.each(function() { 
+        if (jQuery(this).val()) {
+          newTags.push(jQuery(this).val());
+        }
+      });
+      if (newTags.length) {
+        var query = newTags.join('+');
+        window.location.href = {{ collection.url | append: '/' | json }} + query.split('+').map(function(tagName) { return encodeURIComponent(tagName); }).join('+');
+                                      } 
+                                      else {
+                                      {% if collection.handle %}
+                                      window.location.href = '/collections/{{ collection.handle }}';
+                                      {% elsif collection.products.first.type == collection.title %}
+                                      window.location.href = '{{ collection.title | url_for_type }}';
+                                      {% elsif collection.products.first.vendor == collection.title %}
+                                      window.location.href = '{{ collection.title | url_for_vendor }}';
+                                      {% endif %}
+                                      }
+                                      });
+  </script>
+  <script>
+    $(document).ready(function(){ 
+      $('.owl-carousel').owlCarousel({
+        margin: 30,
+        nav: true,
+        navText:["<div class='nav-btn prev-slide'>Previous</div>","<div class='nav-btn next-slide'>Next</div>"],
+        responsive: {
+          0: {
+            items: 1
+          },
+          600: {
+            items: 3
+          },
+          1000: {
+            items: 4
+          }
+        }
+      });
+
+      
+
+
+      $('.testimonial-block').slick({
+        infinite: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,        
+        dots: true 
+      });
+
+      $('.ourclients-block').slick({
+        infinite: true,
+        slidesToShow: 5,
+        slidesToScroll: 5,        
+        arrows: true,
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 3,
+              infinite: true,
+              arrows : true
+            }
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+              arrows : true
+            }
+          },
+          {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2,
+              arrows : true
+            }
+          }
+        ]
+      })
+
+
+      $('.row-negative-bottom').slick({
+        infinite: true,
+        slidesToShow: 4,
+        slidesToScroll: 4,
+        arrows: true,
+        dots: true,
+        responsive: [
+          {
+            breakpoint: 1024,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 3,
+              infinite: true,
+              dots: true
+            }
+          },
+          {
+            breakpoint: 600,
+            settings: {
+              slidesToShow: 2,
+              slidesToScroll: 2
+            }
+          },
+          {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 1,
+              slidesToScroll: 1
+            }
+          }
+        ]
+      });
+
+
+
+      //Search box js    
+      $("#seach_box_css .search-bar--submit").mouseover(function(){
+        $("#seach_box_css .s_input_box").removeClass('search_box_before_expand');
+        $("#seach_box_css .s_input_box").addClass('search_box_after_expand');
+      });
+
+      $("#seach_box_css").mouseleave(function(){
+        $("#seach_box_css .s_input_box").removeClass('search_box_after_expand');
+        $("#seach_box_css .s_input_box").addClass('search_box_before_expand');
+      });
+
+    });
+
+  </script>
+
+  <!-- Footer Scripts ================================ -->
+  {{ 'Wishlist.js' | asset_url | script_tag }}
+  <script>
+    (function() {
+      Wishlist.init();
+
+    }());
+    function removeItem(event){
+      var productHandle = event;
+      console.log(productHandle);
+      var $wishlistButton = $('.wishlist-btn');
+      var $wishlistTile = $('.wishlist-tile-container');
+      var numProductTiles = $wishlistTile.length;
+      var wishlist = localStorage.getItem('user_wishlist') || [];
+      if (wishlist.length > 0) {
+        wishlist = JSON.parse(localStorage.getItem('user_wishlist'));
+        console.log(wishlist);
+        var removeIndex = wishlist.indexOf(productHandle);
+        wishlist.splice(removeIndex, 1);
+        localStorage.setItem('user_wishlist', JSON.stringify(wishlist));
+        $('.'+productHandle).remove();
+
+      }
+
+      setTimeout(function(){
+        var count_grid =  $(".product-tile-container").length;
+        if(count_grid==0){
+          $(".whislist--empty-msg").html("<div class='grid-empty-text text-center'>רשימת המשאלות שלך ריקה</div>");
+        }
+        else
+        {
+          $(".grid-empty-text").remove();
+        }
+      },100);
+
+      $(".action--wishlist").each(function(){
+        var data_product_handle =  $(this).attr('data-product-handle');
+        //alert(data_product_handle);
+        if(data_product_handle==productHandle){
+          $(this).removeClass('is-active');
+        }
+      });
+    }
+
+
+    //Collection page sidebar filter js
+    function addTocarturl(event){
+      //alert(event);
+      var productHandle = event;
+      var $wishlistButton = $('.wishlist-btn');
+      var $wishlistTile = $('.wishlist-tile-container');
+      var numProductTiles = $wishlistTile.length;
+      var wishlist = localStorage.getItem('user_wishlist') || [];
+      if (wishlist.length > 0) {
+        wishlist = JSON.parse(localStorage.getItem('user_wishlist'));
+        //console.log(wishlist);
+        var removeIndex = wishlist.indexOf(productHandle);
+        wishlist.splice(removeIndex, 1);
+        localStorage.setItem('user_wishlist', JSON.stringify(wishlist));
+        //$('.'+productHandle).remove();
+
+      }
+      var pid = $("#"+productHandle).attr('value');  
+      window.location.href="/cart/add?id="+pid+"&quantity=1";
+    }
+        $(".color_category li a").each(function(){
+          $(this).text('');
+        });
+
+        // Social share button on product page
+        $(".social_icon").click(function(){
+          $(".social_button").toggle();
+        });
+
+{% comment %} $(document).ready(function() {
+  thumbnails = $('img[src*="/products/"]');
+  if (thumbnails.length > 1) {
+    thumbnails.bind('click', function() {
+      var arrImage = $(this).attr('src').split('?')[0].split('.');
+      var strExtention = arrImage.pop();
+      var strRemaining = arrImage.pop().replace(/_[a-zA-Z0-9@]+$/,'');
+      var strNewImage = arrImage.join('.')+"."+strRemaining+"."+strExtention;
+      if (typeof variantImages[strNewImage] !== 'undefined') {
+          productOptions.forEach(function (value, i) {
+           optionValue = variantImages[strNewImage]['option-'+i];
+           if (optionValue !== null && $('.single-option-selector:eq('+i+') option').filter(function() { return $(this).text().trim() === optionValue }).length) {
+             $('.single-option-selector:eq('+i+')').val(optionValue).trigger('change');
+           }
+        });
+      }
+    });
+  }
+}); {% endcomment %}
+  </script>
+  {% endunless %}
+<!--  replace small picture with the main one in product gallery  -->
+  {% if tt_static_home %}
+    <script src="https://cdn.shopify.com/s/files/1/0194/1736/6592/t/1/assets/booster-page-speed-optimizer.js?23" defer></script>
+    <script src="https://www.negishim.com/accessibility/accessibility_pro_group255.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        window.accessibility_rtl = true;
+        window.pixel_from_side = 20;
+        window.pixel_from_start = 20;
+      }, { once: true });
+    </script>
+  {% else %}
+{{ '//cdn.shopify.com/s/files/1/0194/1736/6592/t/1/assets/booster-page-speed-optimizer.js?23' | script_tag }}
+
+ 
+<script src="https://www.negishim.com/accessibility/accessibility_pro_group255.js" type="text/javascript"></script>
+<script type="text/javascript">
+    accessibility_rtl = true;
+    pixel_from_side = 20;
+    pixel_from_start = 20;
+</script>
+  {% endif %}
+  <script>
+    (function () {
+      var skip = document.querySelector('.tt-skip-link');
+      if (!skip || !window.MutationObserver) return;
+      var watcher = new MutationObserver(prepareToolbar);
+      function prepareToolbar() {
+        var panel = document.querySelector('.accessibility_div_wrap');
+        if (!panel || !panel.querySelector('.btn_accessibility')) return;
+        watcher.disconnect();
+        if (!panel.contains(document.activeElement)) skip.after(panel);
+        panel.querySelectorAll('[tabindex]').forEach(function (control) {
+          if (control.tabIndex > 0) control.tabIndex = 0;
+        });
+      }
+      watcher.observe(document.body, { childList: true });
+      prepareToolbar();
+      window.addEventListener('load', function () {
+        window.setTimeout(function () { watcher.disconnect(); }, 6000);
+      }, { once: true });
+    }());
+  </script>
+{% render 'toptik-product-navigation-context' %}
+{% render 'toptik-google-reviews' %}
+</body>
+</html>
+
+
