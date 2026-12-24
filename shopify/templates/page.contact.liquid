@@ -1,19 +1,19 @@
 
 
-  <div class="">
+  <div class=""> 
 
 
-   {%comment%}
+   {%comment%} 
     <div class="rte text-center">
       {{ page.content }}
     </div>
    {% endcomment %}
-
+    
     <div class="form-wrapper">
-      <div class="form-wrapper-inner">
+      <div class="form-wrapper-inner"> 
        {% include 'breadcrumb' %}
        <h1 class="page-title text-center">צור קשר</h1>
-
+     
        {% form 'contact' %}
 
           {% if form.posted_successfully? %}
@@ -30,10 +30,10 @@
 
             <label for="contactFormEmail" class="">{{ 'contact.form.email' | t }}*</label>
             <input type="email" id="contactFormEmail" required="" name="contact[email]"  autocorrect="off" autocapitalize="off" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
-
+            
             <label for="contactFormPhone" class="">{{ 'contact.form.phone' | t }}</label>
             <input type="tel" id="contactFormPhone" name="contact[phone]" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}">
-
+            
             <label for="contactFormMessage" class="">{{ 'contact.form.message' | t }}</label>
             <textarea rows="5" id="contactFormMessage" name="contact[body]" >{% if form.body %}{{ form.body }}{% endif %}</textarea>
 
@@ -48,3 +48,5 @@
     {% section 'toptik-branch-links' %}
     {% section 'map_contact' %}
   </div>
+
+

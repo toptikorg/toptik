@@ -1,0 +1,1007 @@
+{%- comment -%}
+  TopTik — עמוד קולקציה (מיתוג שמנת / זהב / עור כהה)
+  - מוכן להדבקה בבלוק Custom Liquid בתוך תבנית collection,
+    או לשמירה כ־sections/toptik-collection.liquid ולהוספה לתבנית.
+  - כל הסלקטורים תחומים תחת #toptik-ui-collection.
+  - מציג את המוצרים האמיתיים של הקולקציה הנוכחית (collection.products).
+{%- endcomment -%}
+
+{%- liquid
+  if request.page_type == 'list-collections'
+    assign collection = collections['all']
+  endif
+
+  assign products_per_page = 24
+  assign tt_brand_tag = ''
+  assign tt_brand_name = ''
+  assign tt_is_brand_luggage = false
+  assign tt_is_brand_collection = false
+  assign tt_all_products_active = false
+  assign tt_suitcases_active = false
+
+  if current_tags contains 'BRICS' or collection.handle == 'brics' or collection.handle contains 'brics-'
+    assign tt_brand_tag = 'BRICS'
+    assign tt_brand_name = "Bric's"
+  elsif current_tags contains 'mandarinaduck' or current_tags contains 'Mandarinaduck' or collection.handle == 'mandarina-duck' or collection.handle contains 'mandarina-duck-'
+    assign tt_brand_tag = 'mandarinaduck'
+    assign tt_brand_name = 'Mandarina Duck'
+  elsif current_tags contains 'samsonite' or current_tags contains 'Samsonite' or collection.handle == 'samsonite' or collection.handle contains 'samsonite-' or collection.handle == 'מזוודות-סמסונייט' or collection.handle == 'תיקי-סמסונייט'
+    assign tt_brand_tag = 'samsonite'
+    assign tt_brand_name = 'סמסונייט Samsonite'
+  elsif current_tags contains 'american-tourister' or current_tags contains 'American Tourister' or collection.handle == 'american-tourister' or collection.handle contains 'american-tourister-'
+    assign tt_brand_tag = 'american-tourister'
+    assign tt_brand_name = 'American Tourister'
+  endif
+
+  if collection.handle == 'samsonite' or collection.handle == 'american-tourister' or collection.handle == 'mandarina-duck' or collection.handle == 'brics'
+    assign tt_is_brand_collection = true
+  endif
+
+  if template contains 'brand-luggage' or collection.handle == 'מזוודות-וטרולי'
+    assign tt_is_brand_luggage = true
+  endif
+
+  assign tt_all_products_url = '/collections/all'
+  assign tt_suitcases_url = '/collections/מזוודות'
+  assign tt_carry_on_url = '/collections/טרולי-carry-on'
+  assign tt_travel_bags_url = '/collections/תיקי-נסיעות'
+  assign tt_laptop_bags_url = '/collections/תיקי-גב-למחשב'
+  assign tt_form_action = collection.url
+
+  if tt_brand_tag != blank
+    assign tt_all_products_url = '/collections/all/' | append: tt_brand_tag
+    assign tt_suitcases_url = '/collections/מזוודות-וטרולי/' | append: tt_brand_tag
+    assign tt_carry_on_url = '/collections/טרולי-carry-on/' | append: tt_brand_tag
+    assign tt_travel_bags_url = '/collections/תיקי-נסיעות/' | append: tt_brand_tag
+    assign tt_laptop_bags_url = '/collections/תיקי-גב-למחשב/' | append: tt_brand_tag
+
+    if tt_brand_tag == 'samsonite'
+      assign tt_all_products_url = '/collections/samsonite'
+      assign tt_suitcases_url = '/collections/מזוודות-סמסונייט'
+      assign tt_travel_bags_url = '/collections/תיקי-נסיעות/samsonite'
+      assign tt_laptop_bags_url = '/collections/תיקי-גב-למחשב/samsonite'
+    elsif tt_brand_tag == 'american-tourister'
+      assign tt_all_products_url = '/collections/american-tourister'
+    endif
+
+    if collection.handle == 'all'
+      assign tt_form_action = '/collections/all/' | append: tt_brand_tag
+    elsif collection.handle contains 'carry'
+      assign tt_form_action = '/collections/טרולי-carry-on/' | append: tt_brand_tag
+    else
+      assign tt_form_action = collection.url | append: '/' | append: tt_brand_tag
+    endif
+  endif
+
+  if tt_is_brand_collection
+    assign tt_all_products_url = collection.url
+    assign tt_all_products_active = true
+  elsif collection.handle == 'all' and tt_is_brand_luggage == false
+    assign tt_all_products_active = true
+  endif
+
+  if tt_is_brand_collection == false
+    if tt_is_brand_luggage or collection.handle == 'מזוודות'
+      assign tt_suitcases_active = true
+    endif
+  endif
+
+  if collection.handle == 'mandarina-duck' or collection.handle == 'brics' or collection.handle contains 'mandarina-duck-' or collection.handle contains 'brics-' or collection.handle contains 'samsonite-' or collection.handle contains 'american-tourister-' or collection.handle == 'מזוודות-סמסונייט' or collection.handle == 'תיקי-סמסונייט'
+    assign tt_form_action = collection.url
+  endif
+  assign tt_brand_types = blank
+  if tt_brand_tag == 'BRICS'
+    assign tt_brand_types = collections['brics'].all_types
+  elsif tt_brand_tag == 'samsonite'
+    assign tt_brand_types = collections['samsonite'].all_types
+  elsif tt_brand_tag == 'mandarinaduck'
+    assign tt_brand_types = collections['mandarina-duck'].all_types
+  elsif tt_brand_tag == 'american-tourister'
+    assign tt_brand_types = collections['american-tourister'].all_types
+  endif
+  assign tt_collection_heading = collection.title
+  assign tt_collection_description = collection.description
+  if collection.handle == 'מזוודות' and current_tags == blank
+    assign tt_collection_heading = 'מזוודות וטרולי: סמסונייט, בריקס ומנדרינה דאק'
+  endif
+
+  if collection.handle == 'all'
+    assign tt_collection_heading = 'כל המוצרים'
+  endif
+
+  if tt_brand_tag != blank and tt_all_products_active
+    assign products_per_page = 24
+  endif
+
+  if tt_brand_tag != blank
+    if tt_is_brand_collection
+      if collection.handle == 'samsonite'
+        assign tt_collection_heading = 'סמסונייט ישראל (Samsonite): מזוודות, טרולי ותיקים'
+      else
+        assign tt_collection_heading = collection.title
+      endif
+      assign tt_collection_description = collection.description
+    elsif tt_is_brand_luggage
+      if tt_brand_tag == 'samsonite'
+        assign tt_collection_heading = 'מזוודות סמסונייט וטרולי Samsonite'
+        capture tt_collection_description
+          echo '<p><strong>מזוודות סמסונייט וטרולי Samsonite הזמינים ב־TopTik.</strong> בעמוד אפשר להשוות בין דגמים קשיחים ורכים, מידות לנסיעות קצרות וארוכות, משקל עצמי, נפח ואפשרות הרחבה.</p>'
+          echo '<p>הסדרות הקשיחות Intuo, C-Lite ו-Upscape מתאימות למי שמעדיף מעטפת יציבה. הסדרות הרכות Urbify ו-Respark מציעות גמישות, כיסים נגישים וארגון פנימי. בכל דף מוצר מופיעים המידות, המשקל, הנפח, החומר, האחריות ותמונות המוצר.</p>'
+          echo '<p>לפני טיסה יש להשוות את המידות החיצוניות, כולל גלגלים וידיות, לתנאי חברת התעופה ולסוג הכרטיס. מלאי וצבעים מתעדכנים בדפי המוצרים.</p>'
+        endcapture
+      else
+        assign tt_collection_heading = 'מזוודות וטרולי של ' | append: tt_brand_name
+        assign tt_collection_description = 'מזוודות וטרולי של ' | append: tt_brand_name | append: ' הזמינים ב־TopTik. השוו בין דגמים, מידות וצבעים ובחרו את האפשרות המתאימה לנסיעה שלכם.'
+      endif
+    elsif collection.handle == 'all'
+      assign tt_collection_heading = 'כל המוצרים של ' | append: tt_brand_name
+      assign tt_collection_description = 'כל מוצרי ' | append: tt_brand_name | append: ' הזמינים ב־TopTik, במקום אחד.'
+    elsif collection.handle contains 'carry'
+      assign tt_collection_heading = 'טרולי ועלייה למטוס של ' | append: tt_brand_name
+      assign tt_collection_description = 'דגמי טרולי ומזוודות עלייה למטוס של ' | append: tt_brand_name | append: ' הזמינים ב־TopTik.'
+    elsif collection.handle == 'תיקי-נסיעות'
+      assign tt_collection_heading = 'תיקי נסיעות של ' | append: tt_brand_name
+      assign tt_collection_description = 'תיקי נסיעות של ' | append: tt_brand_name | append: ' הזמינים ב־TopTik, כולל דגמים לתא הנוסעים ומתחת למושב.'
+    elsif collection.handle == 'תיקי-גב-למחשב'
+      assign tt_collection_heading = 'תיקי גב למחשב של ' | append: tt_brand_name
+      assign tt_collection_description = 'תיקי גב למחשב של ' | append: tt_brand_name | append: ' הזמינים ב־TopTik. השוו מידות, חלוקה פנימית והתאמה לנסיעות ולעבודה.'
+    endif
+  endif
+-%}
+
+{%- if collection.handle == 'מזוודות' and tt_collection_description == blank -%}
+  {%- capture tt_collection_description -%}<p>בחירת מזוודה טובה מתחילה במשך הנסיעה ובמגבלת המשקל של חברת התעופה. מזוודה בינונית מתאימה לרוב לחופשה של כמה ימים, ואילו מזוודה גדולה נותנת יותר נפח לנסיעות ארוכות או לאריזה משותפת. אם הכבודה מוגבלת ל־23 ק״ג, חשוב לבדוק לא רק את הנפח אלא גם את המשקל העצמי: מזוודה קלה משאירה יותר משקל לבגדים ולציוד.</p>
+<p>מזוודה קשיחה מעניקה מעטפת יציבה והגנה טובה לתכולה, בעוד שמזוודה רכה יכולה להציע גמישות, כיסים חיצוניים ונוחות באריזה. כדאי לבדוק גם את מספר הגלגלים, יציבות ידית הטרולי ואופן חלוקת התאים. לפני הזמנה מומלץ למדוד את מקום האחסון בבית ולוודא שהמידות החיצוניות מתאימות לתנאי הכבודה של חברת התעופה. בכל דף מוצר ב־TopTik מופיעים המידות, הנפח, המשקל, החומר והאחריות כדי שתוכלו להשוות בין הדגמים של Samsonite, American Tourister, Mandarina Duck ו־BRIC'S. לפני הבחירה מומלץ לעבור גם על <a href="/blogs/מדריכים/מזוודה-23-קילו-איזה-גודל-לבחור">המדריך לבחירת מזוודה ל־23 ק״ג</a>. לנסיעה קצרה או לעלייה לתא הנוסעים אפשר לעבור לקטגוריית <a href="/collections/טרולי-carry-on">טרולי</a>, ולצפייה בכל האפשרויות הזמינות להיכנס אל <a href="/collections/all">כל המוצרים</a>.</p>{%- endcapture -%}
+{%- elsif collection.handle == 'טרולי-carry-on' and tt_collection_description == blank -%}
+  {%- capture tt_collection_description -%}<p>טרולי לעלייה למטוס מתאים לנסיעות קצרות ולמי שמעדיף להישאר עם הכבודה בתא הנוסעים. לפני שבוחרים דגם חשוב לבדוק את המידות החיצוניות המלאות — כולל גלגלים וידיות — מול התנאים של חברת התעופה, משום שמגבלות ה־Carry on אינן זהות בכל החברות. כדאי לשים לב גם למשקל העצמי, לנפח ולחלוקה הפנימית, במיוחד כשכל קילוגרם משפיע על מה שאפשר לארוז.</p>
+<p>טרולי קשיח מספק מעטפת יציבה לתכולה, ואילו דגם רך יכול להציע גמישות וכיסים נגישים. ארבעה גלגלים מסתובבים נוחים לתנועה בשדה התעופה, אבל גם איכות הידית, הרוכסנים והאחריות חשובה לשימוש לאורך זמן. למי שנוסע לעיתים קרובות כדאי לבדוק שהטרולי נשאר יציב כשהוא עומד, שהידית נפתחת בנוחות ושאפשר להגיע למסמכים ולציוד חיוני בלי לפרוק את כל התכולה. ב־TopTik אפשר להשוות בין דגמי Samsonite, American Tourister, Mandarina Duck ו־BRIC'S לפי מידות, חומר, משקל, נפח ואחריות. אם אתם זקוקים לכבודה שנשלחת לבטן המטוס, עברו לקטגוריית <a href="/collections/מזוודות">מזוודות</a>; לאפשרויות נוספות אפשר לעיין בקטגוריית <a href="/collections/תיקי-נסיעות">תיקי נסיעות</a> או לראות את <a href="/collections/all">כל המוצרים</a>.</p>{%- endcapture -%}
+{%- endif -%}
+
+
+<style>
+#toptik-ui-collection .tt-brand-filter { margin:0 0 16px; }
+#toptik-ui-collection .tt-brand-filter select { min-height:48px; max-width:100%; font-size:16px; }
+#toptik-ui-collection .tt-brand-filter .tt-sort { flex-wrap:wrap; }
+
+#toptik-ui-collection .tt-card__title a { display:block; }
+  #toptik-ui-collection {
+    --tt-ink: #2A2118;
+    --tt-ink-strong: #241B10;
+    --tt-paper: #FDFBF6;
+    --tt-card: #FCF8F0;
+    --tt-cream: #F5EFE3;
+    --tt-leather: #1A1512;
+    --tt-gold: #C9A063;
+    --tt-gold-soft: #D9B77A;
+    --tt-gold-text: #7A5C2F;
+    --tt-line: rgba(201, 160, 99, .32);
+    color: var(--tt-ink);
+    background: var(--tt-paper);
+    direction: rtl;
+    font-family: 'Assistant', sans-serif;
+    line-height: 1.6;
+  }
+
+  #toptik-ui-collection h1,
+  #toptik-ui-collection h2,
+  #toptik-ui-collection h3,
+  #toptik-ui-collection .tt-card__title,
+  #toptik-ui-collection .tt-card__title a { font-family: 'Assistant', sans-serif; }
+
+  #toptik-ui-collection *,
+  #toptik-ui-collection *::before,
+  #toptik-ui-collection *::after { box-sizing: border-box; }
+
+  #toptik-ui-collection a { color: inherit; text-decoration: none; }
+  #toptik-ui-collection img { display: block; max-width: 100%; }
+
+  #toptik-ui-collection .tt-shell { width: min(100% - 40px, 1320px); margin-inline: auto; }
+
+  #toptik-ui-collection .tt-eyebrow {
+    margin: 0 0 6px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--tt-gold-text);
+    font-size: 14px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+  }
+
+  #toptik-ui-collection .tt-head { background: var(--tt-cream); border-bottom: 1px solid var(--tt-line); }
+  #toptik-ui-collection .tt-head__inner {
+    padding-block: clamp(30px, 4vw, 54px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+    gap: clamp(28px, 4vw, 58px);
+    align-items: center;
+  }
+
+  #toptik-ui-collection .tt-head__content { min-width: 0; }
+
+  #toptik-ui-collection .tt-head__media {
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(122, 92, 47, .2);
+    border-radius: 24px;
+    background: #E9E0D1;
+    box-shadow: 0 22px 48px rgba(49, 36, 22, .16);
+  }
+
+  #toptik-ui-collection .tt-head__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #toptik-ui-collection .tt-crumbs { font-size: 13px; color: #7A6852; margin-bottom: 14px; }
+  #toptik-ui-collection .tt-crumbs span { margin: 0 8px; color: var(--tt-gold); }
+  #toptik-ui-collection .tt-head h1 {
+    margin: 0;
+    color: var(--tt-ink-strong);
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-weight: 700;
+  }
+  #toptik-ui-collection .tt-head__copy {
+    margin: 12px 0 0;
+    max-width: 62ch;
+    font-size: 16px;
+    font-weight: 300;
+    color: #5C4C3A;
+    text-wrap: pretty;
+  }
+
+  #toptik-ui-collection .tt-guide-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 14px;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5C4C3A;
+  }
+  #toptik-ui-collection .tt-guide-links strong { color: var(--tt-ink-strong); }
+  #toptik-ui-collection .tt-guide-links a {
+    color: #76562D;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  #toptik-ui-collection .tt-layout {
+    padding-block: clamp(28px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: 258px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  #toptik-ui-collection .tt-layout > * { min-width: 0; }
+
+  #toptik-ui-collection .tt-side { position: sticky; top: 24px; display: grid; gap: 26px; }
+  #toptik-ui-collection .tt-side h2 {
+    margin: 0 0 14px;
+    font-family: 'Assistant', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--tt-gold-text);
+  }
+  #toptik-ui-collection .tt-side__block + .tt-side__block { border-top: 1px solid var(--tt-line); padding-top: 22px; }
+  #toptik-ui-collection .tt-side__list { display: grid; gap: 8px; }
+  #toptik-ui-collection .tt-chip {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 1px solid rgba(201, 160, 99, .5);
+    border-radius: 999px;
+    background: var(--tt-paper);
+    color: #3A2E22;
+    font-size: 15px;
+    transition: background-color .2s ease;
+  }
+  #toptik-ui-collection .tt-chip:hover { background: var(--tt-cream); }
+  #toptik-ui-collection .tt-chip--active {
+    background: var(--tt-gold);
+    border-color: var(--tt-gold);
+    color: var(--tt-ink-strong);
+    font-weight: 600;
+  }
+  #toptik-ui-collection .tt-chip--active:hover { background: var(--tt-gold-soft); }
+  #toptik-ui-collection .tt-check { display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer; }
+  #toptik-ui-collection .tt-check input { width: 17px; height: 17px; accent-color: #BE9350; }
+  #toptik-ui-collection .tt-side__options { display: grid; gap: 10px; }
+
+  #toptik-ui-collection .tt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--tt-line);
+    margin-bottom: 26px;
+  }
+  #toptik-ui-collection .tt-toolbar p { margin: 0; font-size: 15px; color: #6B5A46; }
+  #toptik-ui-collection .tt-sort { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: #6B5A46; }
+  #toptik-ui-collection .tt-sort select {
+    min-height: 42px;
+    padding: 8px 16px;
+    border: 1px solid rgba(201, 160, 99, .5);
+    border-radius: 999px;
+    background: var(--tt-paper);
+    color: var(--tt-ink);
+    font: inherit;
+    font-size: 14px;
+  }
+
+  #toptik-ui-collection .tt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+  #toptik-ui-collection .tt-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--tt-card);
+    border: 1px solid rgba(201, 160, 99, .38);
+    border-top: 3px solid var(--tt-gold);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow .25s ease, transform .25s ease;
+  }
+  #toptik-ui-collection .tt-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -22px rgba(26, 21, 18, .45); }
+
+  #toptik-ui-collection .tt-card__media { position: relative; padding: 18px 18px 0; }
+  #toptik-ui-collection .tt-card__frame {
+    display: block;
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+  #toptik-ui-collection .tt-card__frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    object-fit: contain;
+  }
+  #toptik-ui-collection .tt-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    background: var(--tt-leather);
+    color: #F7F1E4;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  #toptik-ui-collection .tt-wish {
+    position: absolute;
+    top: 26px; left: 26px;
+    width: 34px; height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(201, 160, 99, .45);
+    border-radius: 999px;
+    background: rgba(253, 251, 246, .92);
+    color: var(--tt-gold-text);
+    font-size: 15px;
+  }
+
+  #toptik-ui-collection .tt-card__body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  #toptik-ui-collection .tt-card__sku {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--tt-gold-text);
+  }
+  #toptik-ui-collection .tt-card__title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--tt-ink-strong);
+    text-wrap: pretty;
+  }
+  #toptik-ui-collection .tt-card__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(201, 160, 99, .28); }
+  #toptik-ui-collection .tt-card__price { margin: 0 0 12px; font-size: 19px; font-weight: 700; color: var(--tt-ink-strong); }
+
+  #toptik-ui-collection .tt-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tt-gold);
+    color: var(--tt-ink-strong);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease;
+  }
+  #toptik-ui-collection .tt-button:hover { background: var(--tt-gold-soft); }
+  #toptik-ui-collection .tt-button--out {
+    background: transparent;
+    border: 1px solid rgba(122, 104, 82, .4);
+    color: #9A8B77;
+    font-weight: 500;
+    cursor: default;
+  }
+  #toptik-ui-collection .tt-button--out:hover { background: transparent; }
+  #toptik-ui-collection .tt-button--ghost {
+    display: inline-flex;
+    min-height: 48px;
+    padding: 12px 40px;
+    background: var(--tt-paper);
+    border: 1px solid var(--tt-gold);
+    color: #6E5426;
+  }
+  #toptik-ui-collection .tt-button--ghost:hover { background: var(--tt-cream); }
+
+  #toptik-ui-collection .tt-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  #toptik-ui-collection .tt-more[aria-busy="true"] .tt-button { opacity: .65; pointer-events: none; }
+  #toptik-ui-collection .tt-load-more-status { min-height: 1.6em; margin: 0; color: #6B5A46; font-size: 14px; text-align: center; }
+  #toptik-ui-collection .tt-empty { padding: 60px 0; text-align: center; color: #6B5A46; }
+  #toptik-ui-collection :focus-visible { outline: 2px solid var(--tt-gold); outline-offset: 4px; }
+
+  @media (max-width: 1080px) {
+    #toptik-ui-collection .tt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 860px) {
+
+    #toptik-ui-collection .tt-head__inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    #toptik-ui-collection .tt-head__media {
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+    }
+    #toptik-ui-collection .tt-layout { grid-template-columns: 1fr; gap: 18px; }
+    #toptik-ui-collection .tt-side { position: static; gap: 18px; }
+    #toptik-ui-collection .tt-side__block + .tt-side__block { padding-top: 16px; }
+    #toptik-ui-collection .tt-side__list { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 4px; }
+  }
+
+  @media (max-width: 560px) {
+    #toptik-ui-collection .tt-shell { width: min(100% - 28px, 1320px); }
+    #toptik-ui-collection .tt-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #toptik-ui-collection * { transition-duration: .01ms !important; }
+  }
+
+ #toptik-ui-collection .tt-collection-info>summary{display:none}
+ @media(max-width:860px){
+  #toptik-ui-collection .tt-collection-info>summary{display:list-item;cursor:pointer;min-height:44px;padding:10px 0;font-size:15px}
+  #toptik-ui-collection .tt-head__media{display:none}
+  #toptik-ui-collection .tt-head{padding-top:16px;padding-bottom:12px}
+  #toptik-ui-collection .tt-head .tt-eyebrow{display:none}
+  #toptik-ui-collection .tt-head h1{font-size:28px;margin-bottom:8px}
+ }
+
+ #toptik-ui-collection .tt-mobile-filters>summary{display:none}
+ @media(max-width:860px){
+  #toptik-ui-collection .tt-mobile-filters>summary{display:list-item;cursor:pointer;min-height:44px;padding:10px 0;font-size:15px}
+  #toptik-ui-collection .tt-head__inner{padding-block:10px;gap:0}
+  #toptik-ui-collection .tt-layout{padding-block:16px;gap:8px}
+  #toptik-ui-collection .tt-side{gap:4px}
+  #toptik-ui-collection .tt-side h2{margin-bottom:8px}
+  #toptik-ui-collection .tt-toolbar{padding-block:8px;margin-bottom:12px;align-items:center}
+  #toptik-ui-collection .tt-sort{white-space:nowrap}
+ }
+
+ @media(max-width:860px){
+  #toptik-ui-collection .tt-side__list{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:7px}
+  #toptik-ui-collection .tt-chip{justify-content:center;text-align:center;white-space:normal;min-width:0;min-height:44px;padding:8px 10px;font-size:14px;line-height:1.4}
+ }
+</style>
+
+<div id="toptik-ui-collection" dir="rtl" data-collection-ui>
+  <section class="tt-head" data-ui-section="collection-head">
+    <div class="tt-shell tt-head__inner">
+      <div class="tt-head__content">
+      <nav class="tt-crumbs" aria-label="נתיב">
+        <a href="/">בית</a><span>/</span>{{ tt_collection_heading }}
+      </nav>
+      <p class="tt-eyebrow">COLLECTION</p>
+      <h1>{{ tt_collection_heading }}</h1>{%- if current_tags == blank and current_page == 1 -%}{%- render 'tt-collection-intro', handle: collection.handle -%}{%- endif -%}
+      <details class="tt-collection-info" open><summary>מידע ומדריכי בחירה</summary>
+      {%- if tt_brand_tag == 'samsonite' -%}
+        <nav class="tt-guide-links" aria-label="מדריכי סמסונייט">
+          <strong>מדריכי סמסונייט:</strong>
+          <a href="/blogs/מדריכים/מזוודות-סמסונייט-השוואת-סדרות">השוואת סדרות</a>
+          <a href="/blogs/מדריכים/מזוודות-סמסונייט-קלות-משקל-נפח-גודל">מזוודות קלות</a>
+          <a href="/blogs/מדריכים/טרולי-סמסונייט-55-סמ-easy-access-או-מתרחב">טרולי 55 ס״מ</a>
+          <a href="/blogs/מדריכים/תיק-סמסונייט-לעסקים-biz2go-או-guardit-classy">תיקים לעסקים</a>
+        </nav>
+      {%- elsif collection.handle == 'מזוודות' -%}
+        <nav class="tt-guide-links" aria-label="מדריכי מזוודות">
+          <strong>מדריכי בחירה:</strong>
+          <a href="/blogs/מדריכים/מזוודה-23-קילו-איזה-גודל-לבחור">מזוודה ל־23 ק״ג</a>
+          <a href="/blogs/מדריכים/מזוודות-סמסונייט-השוואת-סדרות">השוואת סדרות סמסונייט</a>
+          <a href="/blogs/מדריכים/מזוודות-סמסונייט-קלות-משקל-נפח-גודל">מזוודות סמסונייט קלות</a>
+        </nav>
+      {%- elsif collection.handle contains 'carry' -%}
+        <nav class="tt-guide-links" aria-label="מדריכי טרולי">
+          <strong>מדריכי בחירה:</strong>
+          <a href="/blogs/מדריכים/טרולי-סמסונייט-55-סמ-easy-access-או-מתרחב">טרולי סמסונייט 55 ס״מ</a>
+          <a href="/blogs/מדריכים/מה-כלול-בכרטיס-הטיסה-תיק-טרולי-או-מזוודה">מה הכרטיס כולל</a>
+        </nav>
+      {%- elsif collection.handle == 'תיקי-גב-למחשב' -%}
+        <nav class="tt-guide-links" aria-label="מדריכי תיקי מחשב">
+          <strong>מדריכי בחירה:</strong>
+          <a href="/blogs/מדריכים/תיק-סמסונייט-לעסקים-biz2go-או-guardit-classy">תיקי סמסונייט לעסקים</a>
+          <a href="/blogs/מדריכים/תיק-גב-למחשב-לטיסה-ולעבודה">תיק מחשב לעבודה ולטיסה</a>
+        </nav>
+      {%- endif -%}
+      </details>
+      <script>if(window.matchMedia('(max-width:860px)').matches){document.currentScript.previousElementSibling.open=false;}</script>
+      </div>
+
+      {%- if collection.image -%}
+        <figure class="tt-head__media">
+          <img
+            src="{{ collection.image | image_url: width: 1100 }}"
+            srcset="{{ collection.image | image_url: width: 520 }} 520w, {{ collection.image | image_url: width: 760 }} 760w, {{ collection.image | image_url: width: 1100 }} 1100w"
+            sizes="(max-width: 860px) calc(100vw - 28px), min(45vw, 600px)"
+            alt="{{ collection.image.alt | default: tt_collection_heading | escape }}"
+            width="{{ collection.image.width }}"
+            height="{{ collection.image.height }}"
+            loading="eager"
+            fetchpriority="high">
+        </figure>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <div class="tt-shell tt-layout">
+    <aside class="tt-side" data-ui-section="collection-filters" aria-label="סינון">
+      {% render 'toptik-series-navigation', brand_tag: tt_brand_tag, collection: collection %}
+{%- liquid
+  assign tt_context = 'related'
+  assign tt_luggage_handles = 'מזוודות|מזוודות-וטרולי|טרולי-carry-on|מזוודות-סמסונייט|מזוודות-קשיחות|מזוודות-רכות|מזוודות-גדולות|מזוודות-בינוניות' | split: '|'
+  assign tt_bag_handles = 'all-bags|fashion-bags|backpacks|תיקי-נסיעות|תיקי-גב-למחשב|תיקי-סמסונייט|תיק-צד-לגבר|תיק-צד-נשים|תיקי-גב|תיקי-גב-נשים-1|תיקי-יד-נשים|תיק-מנשא-גברים|תיקי-נסיעות-נשים|תיקי-נסיעות-גברים|תיקי-אימון-גברים|תיק-הורים|פאוץ-לגבר|md-20' | split: '|'
+  assign tt_accessory_handles = 'wallets-and-accessories|wallets|toiletry-pouches|ארנקים-לנשים|ארנקים-גברים' | split: '|'
+  if tt_luggage_handles contains collection.handle
+    assign tt_context = 'luggage'
+  elsif tt_bag_handles contains collection.handle
+    assign tt_context = 'bags'
+  elsif tt_accessory_handles contains collection.handle
+    assign tt_context = 'accessories'
+  endif
+  assign tt_candidates = 'all-bags|מזוודות-וטרולי|טרולי-carry-on|תיקי-נסיעות|fashion-bags|wallets|toiletry-pouches|backpacks|תיקי-גב-למחשב' | split: '|'
+  assign tt_visible = '|'
+  for tt_candidate in tt_candidates
+    assign tt_show = false
+    if tt_context == 'luggage'
+      if tt_candidate == 'מזוודות-וטרולי' or tt_candidate == 'טרולי-carry-on'
+        assign tt_show = true
+      endif
+    elsif tt_context == 'bags'
+      if tt_candidate == 'תיקי-נסיעות' or tt_candidate == 'fashion-bags' or tt_candidate == 'backpacks' or tt_candidate == 'תיקי-גב-למחשב'
+        assign tt_show = true
+      endif
+    elsif tt_context == 'accessories'
+      if tt_candidate == 'wallets' or tt_candidate == 'toiletry-pouches'
+        assign tt_show = true
+      endif
+    else
+      for tt_type in collection.all_types
+        if tt_candidate == 'all-bags' and tt_type contains 'תיק' and tt_type != 'תיק רחצה'
+          assign tt_show = true
+        elsif tt_candidate == 'מזוודות-וטרולי' or tt_candidate == 'טרולי-carry-on'
+          if tt_type == 'מזוודה' or tt_type == 'טרולי'
+            assign tt_show = true
+          endif
+        elsif tt_candidate == 'תיקי-נסיעות' and tt_type == 'תיק נסיעות'
+          assign tt_show = true
+        elsif tt_candidate == 'fashion-bags'
+          if tt_type == 'תיק צד' or tt_type == 'תיק כתף' or tt_type == 'תיק יד' or tt_type == 'תיק חגורה' or tt_type == 'פאוץ׳'
+            assign tt_show = true
+          endif
+        elsif tt_candidate == 'wallets' and tt_type contains 'ארנק'
+          assign tt_show = true
+        elsif tt_candidate == 'toiletry-pouches'
+          if tt_type == 'תיק רחצה' or tt_type == 'נרתיק'
+            assign tt_show = true
+          endif
+        elsif tt_candidate == 'backpacks' and tt_type contains 'תיק גב'
+          assign tt_show = true
+        elsif tt_candidate == 'תיקי-גב-למחשב' and tt_type == 'תיק גב למחשב'
+          assign tt_show = true
+        endif
+      endfor
+    endif
+    if tt_show and tt_brand_tag != blank
+      assign tt_brand_has_type = false
+      for tt_type in tt_brand_types
+        if tt_candidate == 'all-bags' and tt_type contains 'תיק' and tt_type != 'תיק רחצה'
+          assign tt_brand_has_type = true
+        elsif tt_candidate == 'מזוודות-וטרולי' or tt_candidate == 'טרולי-carry-on'
+          if tt_type == 'מזוודה' or tt_type == 'טרולי'
+            assign tt_brand_has_type = true
+          endif
+        elsif tt_candidate == 'תיקי-נסיעות' and tt_type == 'תיק נסיעות'
+          assign tt_brand_has_type = true
+        elsif tt_candidate == 'fashion-bags'
+          if tt_type == 'תיק צד' or tt_type == 'תיק כתף' or tt_type == 'תיק יד' or tt_type == 'תיק חגורה' or tt_type == 'פאוץ׳'
+            assign tt_brand_has_type = true
+          endif
+        elsif tt_candidate == 'wallets' and tt_type contains 'ארנק'
+          assign tt_brand_has_type = true
+        elsif tt_candidate == 'toiletry-pouches'
+          if tt_type == 'תיק רחצה' or tt_type == 'נרתיק'
+            assign tt_brand_has_type = true
+          endif
+        elsif tt_candidate == 'backpacks' and tt_type contains 'תיק גב'
+          assign tt_brand_has_type = true
+        elsif tt_candidate == 'תיקי-גב-למחשב' and tt_type == 'תיק גב למחשב'
+          assign tt_brand_has_type = true
+        endif
+      endfor
+      unless tt_brand_has_type
+        assign tt_show = false
+      endunless
+    endif
+    if tt_show
+      assign tt_visible = tt_visible | append: tt_candidate | append: '|'
+    endif
+  endfor
+-%}
+<div class="tt-side__block">
+        <h2>קטגוריות</h2>
+        <div class="tt-side__list">
+          {% if tt_context == 'related' and tt_all_products_active %}<a class="tt-chip tt-chip--active" href="{{ tt_all_products_url }}">כל המוצרים</a>{% endif %}
+          {% if tt_visible contains '|all-bags|' %}<a class="tt-chip" href="/collections/all-bags{% if tt_brand_tag != blank %}/{{ tt_brand_tag }}{% endif %}">תיקים</a>{% endif %}
+          {% if tt_visible contains '|מזוודות-וטרולי|' %}<a class="tt-chip{% if tt_suitcases_active %} tt-chip--active{% endif %}" href="{{ tt_suitcases_url }}">מזוודות</a>{% endif %}
+          {% if tt_visible contains '|טרולי-carry-on|' %}<a class="tt-chip{% if collection.handle contains 'carry' %} tt-chip--active{% endif %}" href="{{ tt_carry_on_url }}">טרולי / Carry-on</a>{% endif %}
+          {% if tt_visible contains '|תיקי-נסיעות|' %}<a class="tt-chip{% if collection.handle == 'תיקי-נסיעות' %} tt-chip--active{% endif %}" href="{{ tt_travel_bags_url }}">תיקי נסיעות</a>{% endif %}
+          {% if tt_visible contains '|fashion-bags|' %}<a class="tt-chip{% if collection.handle == 'fashion-bags' %} tt-chip--active{% endif %}" href="/collections/fashion-bags{% if tt_brand_tag != blank %}/{{ tt_brand_tag }}{% endif %}">תיקי אופנה</a>{% endif %}
+          {% if tt_visible contains '|wallets|' %}<a class="tt-chip{% if collection.handle == 'wallets' %} tt-chip--active{% endif %}" href="/collections/wallets{% if tt_brand_tag != blank %}/{{ tt_brand_tag }}{% endif %}">ארנקים</a>{% endif %}
+          {% if tt_visible contains '|toiletry-pouches|' %}<a class="tt-chip{% if collection.handle == 'toiletry-pouches' %} tt-chip--active{% endif %}" href="/collections/toiletry-pouches{% if tt_brand_tag != blank %}/{{ tt_brand_tag }}{% endif %}">תיקי רחצה ונרתיקים</a>{% endif %}
+          {% if tt_visible contains '|backpacks|' %}<a class="tt-chip{% if collection.handle == 'backpacks' %} tt-chip--active{% endif %}" href="/collections/backpacks{% if tt_brand_tag != blank %}/{{ tt_brand_tag }}{% endif %}">תיקי גב</a>{% endif %}
+          {% if tt_visible contains '|תיקי-גב-למחשב|' %}<a class="tt-chip{% if collection.handle == 'תיקי-גב-למחשב' %} tt-chip--active{% endif %}" href="{{ tt_laptop_bags_url }}">תיקי גב למחשב</a>{% endif %}
+        </div>
+      </div>
+
+      {%- if collection.filters.size > 0 -%}
+        <details class="tt-mobile-filters" open><summary>סינון מוצרים</summary>
+        <form class="tt-side__block" id="tt-filter-form" method="get" action="{{ tt_form_action }}">
+          {%- if tt_is_brand_luggage -%}
+            <input type="hidden" name="view" value="brand-luggage">
+            <input type="hidden" name="filter.p.product_type" value="מזוודה">
+            <input type="hidden" name="filter.p.product_type" value="טרולי">
+          {%- endif -%}
+          {%- if collection.sort_by != blank -%}
+            <input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">
+          {%- endif -%}
+          {%- for filter in collection.filters -%}
+            {%- if filter.param_name == 'filter.p.vendor' -%}
+              {%- for value in filter.active_values -%}
+                <input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">
+              {%- endfor -%}
+            {%- endif -%}
+            {%- unless tt_is_brand_luggage and filter.param_name == 'filter.p.product_type' -%}
+              {%- if filter.type == 'list' and filter.param_name != 'filter.p.vendor' -%}
+                {%- assign tt_filter_label = filter.label -%}
+                {%- if filter.param_name == 'filter.v.availability' -%}
+                  {%- assign tt_filter_label = 'זמינות' -%}
+                {%- elsif filter.param_name == 'filter.v.price' -%}
+                  {%- assign tt_filter_label = 'מחיר' -%}
+                {%- endif -%}
+                <h2>{{ tt_filter_label }}</h2>
+                <div class="tt-side__options">
+                  {%- for value in filter.values -%}
+                    <label class="tt-check">
+                      <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"
+                        {% if value.active %}checked{% endif %}
+                        onchange="this.form.submit()">
+                      {%- assign tt_value_label = value.label -%}
+                      {%- if value.label == 'In stock' -%}
+                        {%- assign tt_value_label = 'במלאי' -%}
+                      {%- elsif value.label == 'Out of stock' -%}
+                        {%- assign tt_value_label = 'אזל מהמלאי' -%}
+                      {%- endif -%}
+                      <span>{{ tt_value_label }} ({{ value.count }})</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        </form>
+        </details>
+        <script>if(window.matchMedia('(max-width:860px)').matches){document.currentScript.previousElementSibling.open=false;}</script>
+      {%- endif -%}
+    </aside>
+
+    <div data-ui-section="collection-grid">
+      {%- for filter in collection.filters -%}
+        {%- if filter.param_name == 'filter.p.vendor' -%}
+          <form class="tt-brand-filter" method="get" action="{{ tt_form_action }}">
+            {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">{%- endif -%}
+            {%- if tt_is_brand_luggage -%}<input type="hidden" name="view" value="brand-luggage"><input type="hidden" name="filter.p.product_type" value="מזוודה"><input type="hidden" name="filter.p.product_type" value="טרולי">{%- endif -%}
+            {%- for other_filter in collection.filters -%}
+              {%- unless other_filter.param_name == 'filter.p.vendor' -%}
+                {%- for value in other_filter.active_values -%}
+                  {%- unless tt_is_brand_luggage and value.param_name == 'filter.p.product_type' -%}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{%- endunless -%}
+                {%- endfor -%}
+              {%- endunless -%}
+            {%- endfor -%}
+            <label class="tt-sort" for="tt-brand-filter"><span>מותג</span>
+              <select id="tt-brand-filter" name="filter.p.vendor" onchange="this.form.submit()">
+                <option value="">כל המותגים</option>
+                {%- for value in filter.values -%}
+                  <option value="{{ value.value | escape }}" {% if value.active %}selected{% endif %}>{{ value.label | escape }} ({{ value.count }})</option>
+                {%- endfor -%}
+              </select>
+            </label>
+            <noscript><button type="submit" class="tt-button">הצג מוצרים</button></noscript>
+          </form>
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="tt-toolbar">
+        <p>{{ collection.products_count }} תוצאות</p>
+        <form method="get" action="{{ tt_form_action }}">
+          {%- if tt_is_brand_luggage -%}
+            <input type="hidden" name="view" value="brand-luggage">
+            <input type="hidden" name="filter.p.product_type" value="מזוודה">
+            <input type="hidden" name="filter.p.product_type" value="טרולי">
+          {%- endif -%}
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              {%- unless tt_is_brand_luggage and value.param_name == 'filter.p.product_type' -%}
+                <input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endfor -%}
+          <label class="tt-sort" for="tt-sort-by">
+            <span>סדר לפי</span>
+            {%- assign tt_selected_sort_value = collection.sort_by | default: collection.default_sort_by -%}
+            <select id="tt-sort-by" name="sort_by" onchange="this.form.submit()">
+              {%- for option in collection.sort_options -%}
+                {%- assign tt_sort_name = option.name -%}
+                {%- case option.value -%}
+                  {%- when 'manual' -%}{%- assign tt_sort_name = 'מומלצים' -%}
+                  {%- when 'best-selling' -%}{%- assign tt_sort_name = 'הנמכרים ביותר' -%}
+                  {%- when 'title-ascending' -%}{%- assign tt_sort_name = 'שם, א עד ת' -%}
+                  {%- when 'title-descending' -%}{%- assign tt_sort_name = 'שם, ת עד א' -%}
+                  {%- when 'price-ascending' -%}{%- assign tt_sort_name = 'מחיר, מהנמוך לגבוה' -%}
+                  {%- when 'price-descending' -%}{%- assign tt_sort_name = 'מחיר, מהגבוה לנמוך' -%}
+                  {%- when 'created-ascending' -%}{%- assign tt_sort_name = 'תאריך, מהישן לחדש' -%}
+                  {%- when 'created-descending' -%}{%- assign tt_sort_name = 'תאריך, מהחדש לישן' -%}
+                  {%- when 'relevance' -%}{%- assign tt_sort_name = 'הרלוונטיים ביותר' -%}
+                  {%- when 'most-relevant' -%}{%- assign tt_sort_name = 'הרלוונטיים ביותר' -%}
+                {%- endcase -%}
+                <option value="{{ option.value }}" {% if option.value == tt_selected_sort_value %}selected{% endif %}>{{ tt_sort_name }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        </form>
+      </div>
+
+      {%- paginate collection.products by products_per_page -%}
+        {%- if collection.products.size > 0 -%}
+          <div class="tt-grid" id="toptik-collection-grid" data-collection-grid>
+            {%- comment -%}
+              Default sort only: show one product per series (or vendor) per round, so the
+              first row mixes models instead of several colors of the same model. Same
+              products, same page; only the order inside the page changes.
+            {%- endcomment -%}
+            {%- assign tt_n = collection.products.size -%}
+            {%- assign tt_order = '' -%}
+            {%- if collection.sort_by == blank or collection.sort_by == collection.default_sort_by -%}
+              {%- assign tt_keylist = '' -%}
+              {%- for tt_p in collection.products -%}
+                {%- assign tt_key = tt_p.vendor | default: 'x' -%}
+                {%- for tt_t in tt_p.tags -%}{%- assign tt_pre = tt_t | slice: 0, 10 -%}{%- if tt_pre == 'tt-series:' -%}{%- assign tt_key = tt_t -%}{%- break -%}{%- endif -%}{%- endfor -%}
+                {%- assign tt_keylist = tt_keylist | append: tt_key | append: '§' -%}
+              {%- endfor -%}
+              {%- assign tt_keys = tt_keylist | split: '§' -%}
+              {%- assign tt_uniq = tt_keys | uniq -%}
+              {%- assign tt_last = tt_n | minus: 1 -%}
+              {%- for tt_r in (0..tt_last) -%}
+                {%- for tt_k in tt_uniq -%}
+                  {%- assign tt_c = 0 -%}
+                  {%- for tt_i in (0..tt_last) -%}
+                    {%- if tt_keys[tt_i] == tt_k -%}
+                      {%- if tt_c == tt_r -%}{%- assign tt_order = tt_order | append: tt_i | append: ',' -%}{%- break -%}{%- endif -%}
+                      {%- assign tt_c = tt_c | plus: 1 -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- assign tt_last = tt_n | minus: 1 -%}
+              {%- for tt_i in (0..tt_last) -%}{%- assign tt_order = tt_order | append: tt_i | append: ',' -%}{%- endfor -%}
+            {%- endif -%}
+            {%- assign tt_order = tt_order | split: ',' -%}
+            {%- for tt_o in tt_order -%}
+              {%- assign tt_idx = tt_o | plus: 0 -%}
+              {%- assign product = collection.products[tt_idx] -%}
+              <article class="tt-card" data-product-card data-product-model="{% render 'toptik-navigation-model', item: product %}">
+                <div class="tt-card__media">
+                  <a class="tt-card__frame" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+                    {%- if product.featured_image -%}
+                      <img src="{{ product.featured_image | image_url: width: 700 }}" alt="{{ product.featured_image.alt | escape }}" loading="lazy" width="700" height="700">
+                    {%- endif -%}
+                    {%- unless product.available -%}
+                      <span class="tt-badge">אזל המלאי</span>
+                    {%- endunless -%}
+                  </a>
+                  <span class="tt-wish" aria-hidden="true">&#9825;</span>
+                </div>
+                <div class="tt-card__body">
+                  {%- if product.selected_or_first_available_variant.sku != blank -%}
+                    <p class="tt-card__sku">{{ product.selected_or_first_available_variant.sku }}</p>
+                  {%- endif -%}
+                  <h3 class="tt-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+                  <div class="tt-card__foot">
+                    {%- assign tt_offer_variant = product.selected_or_first_available_variant -%}
+                    <p class="tt-card__price">{{ product.price | money }}
+                      {%- if product.tags contains 'toptik-promotion' and tt_offer_variant.compare_at_price > tt_offer_variant.price -%}
+                        <s style="font-size:14px;font-weight:400;color:#666;margin-inline-start:8px" aria-label="מחיר לפני הנחה">{{ tt_offer_variant.compare_at_price | money }}</s>
+                      {%- endif -%}
+                    </p>
+                    {%- if product.available -%}
+                      {% form 'product', product, return_to: '/cart' %}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="tt-button">הוספה לסל</button>
+                {% endform %}
+                    {%- else -%}
+                      <span class="tt-button tt-button--out">אזל מהמלאי</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.next -%}
+            <div class="tt-more" data-load-more>
+              <a class="tt-button tt-button--ghost" href="{{ paginate.next.url }}" data-load-more-link aria-controls="toptik-collection-grid">טען עוד</a>
+              <p class="tt-load-more-status" data-load-more-status aria-live="polite"></p>
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <p class="tt-empty">לא נמצאו מוצרים בקולקציה זו.</p>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+
+  {%- if tt_collection_description != blank and current_page == 1 -%}
+  <section class="tt-collection-seo" dir="rtl" aria-labelledby="tt-collection-seo-title">
+    <div class="tt-shell tt-collection-seo__inner">
+      {%- assign tt_seo_heading = tt_collection_heading | split: ':' | first | strip -%}
+      <h2 id="tt-collection-seo-title" class="tt-collection-seo__title">על {{ tt_seo_heading }}</h2>
+      <div class="tt-collection-seo__body rte">{{ tt_collection_description }}</div>
+    </div>
+  </section>
+  <style>
+    #toptik-ui-collection .tt-collection-info:not(:has(.tt-guide-links)){display:none}
+    #toptik-ui-collection .tt-collection-seo{border-top:1px solid rgba(42,33,24,.14);margin-top:40px;padding:40px 0 56px}
+    #toptik-ui-collection .tt-collection-seo__inner{max-width:880px}
+    #toptik-ui-collection .tt-collection-seo__title{font-size:24px;line-height:1.3;margin:0 0 14px}
+    #toptik-ui-collection .tt-collection-seo__body{font-size:16px;line-height:1.75}
+    #toptik-ui-collection .tt-collection-seo__body p{margin:0 0 14px}
+    #toptik-ui-collection .tt-collection-seo__body a{text-decoration:underline}
+    @media(max-width:860px){#toptik-ui-collection .tt-collection-seo{padding:28px 0 40px;margin-top:28px}#toptik-ui-collection .tt-collection-seo__title{font-size:20px}}
+  </style>
+  {%- endif -%}
+</div>
+
+
+
+<script>
+  (() => {
+    const root = document.querySelector('#toptik-ui-collection[data-collection-ui]');
+    if (!root || root.dataset.loadMoreEnhanced === 'true') return;
+    root.dataset.loadMoreEnhanced = 'true';
+
+    const cardKey = (card) => {
+      const link = card.querySelector('a[href*="/products/"]');
+      if (!link) return '';
+      try { return new URL(link.href, window.location.href).pathname; }
+      catch (_) { return link.getAttribute('href') || ''; }
+    };
+
+    root.addEventListener('click', async (event) => {
+      const link = event.target.closest('[data-load-more-link]');
+      if (!link || !root.contains(link)) return;
+      if (link.dataset.navigationFallback === 'true') return;
+      event.preventDefault();
+
+      const wrapper = link.closest('[data-load-more]');
+      const status = wrapper?.querySelector('[data-load-more-status]');
+      const grid = root.querySelector('[data-collection-grid]');
+      if (!wrapper || !status || !grid || wrapper.getAttribute('aria-busy') === 'true') return;
+
+      wrapper.setAttribute('aria-busy', 'true');
+      link.setAttribute('aria-disabled', 'true');
+      const originalLabel = link.textContent;
+      link.textContent = 'טוען…';
+      status.textContent = '';
+
+      try {
+        const nextUrl = new URL(link.href, window.location.href);
+        const previewThemeId = new URL(window.location.href).searchParams.get('preview_theme_id');
+        if (previewThemeId && !nextUrl.searchParams.has('preview_theme_id')) {
+          nextUrl.searchParams.set('preview_theme_id', previewThemeId);
+        }
+        const response = await fetch(nextUrl.href, {
+          credentials: 'same-origin',
+          headers: { Accept: 'text/html', 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const nextRoot = page.querySelector('#toptik-ui-collection[data-collection-ui]');
+        const nextGrid = nextRoot?.querySelector('[data-collection-grid]');
+        if (!nextGrid) throw new Error('Collection grid was not found in the next page');
+
+        const existing = new Set([...grid.querySelectorAll('[data-product-card]')].map(cardKey).filter(Boolean));
+        const candidates = [...nextGrid.querySelectorAll('[data-product-card]')];
+        const fragment = document.createDocumentFragment();
+        let added = 0;
+        for (const card of candidates) {
+          const key = cardKey(card);
+          if (!key || existing.has(key)) continue;
+          existing.add(key);
+          fragment.appendChild(document.importNode(card, true));
+          added += 1;
+        }
+        if (added === 0) throw new Error('The next page did not contain new products');
+        grid.appendChild(fragment);
+
+        const nextLink = nextRoot.querySelector('[data-load-more-link]');
+        if (nextLink) {
+          link.href = nextLink.getAttribute('href');
+          link.textContent = originalLabel;
+          status.textContent = `נוספו ${added} מוצרים`;
+        } else {
+          link.remove();
+          wrapper.dataset.loadMoreComplete = 'true';
+          status.textContent = `נוספו ${added} מוצרים — הגעתם לסוף הרשימה`;
+        }
+      } catch (error) {
+        link.textContent = 'לעמוד הבא';
+        link.dataset.navigationFallback = 'true';
+        status.textContent = 'לא הצלחנו לטעון כאן. אפשר לעבור לעמוד הבא.';
+        console.warn('TopTik load-more fallback:', error);
+      } finally {
+        wrapper.removeAttribute('aria-busy');
+        link.removeAttribute('aria-disabled');
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TopTik Collection",
+  "settings": [],
+  "presets": [{ "name": "TopTik Collection" }]
+}
+{% endschema %}
