@@ -1380,9 +1380,11 @@ body:has(.carousel-page) {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border: 3px solid rgba(255, 255, 255, 0.98);
+  border: 0;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.28);
+  background: transparent;
+  mix-blend-mode: multiply;
+  object-position: center;
 }
 
 .product-modal-content {
@@ -3791,4 +3793,35 @@ html.a11y-big-cursor * {
     padding: 4px 8px;
   }
   .catalog-card-tech-btn { white-space: normal; }
+}
+
+/* TopTik product-only display stage. Original photos, dimensions and purchase
+   destinations remain unchanged; no object-cover or zoom on the product. */
+.product-photo-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: #f7f4ed;
+  padding: clamp(10px, 3vw, 26px);
+  isolation: isolate;
+}
+.product-photo-stage--hero { max-height: 460px; }
+.product-photo-stage--inline { max-width: 560px; margin-inline: auto; }
+.product-photo-stage--archive { max-height: 340px; }
+.product-photo-stage .product-photo-stage__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  border-radius: 0;
 }

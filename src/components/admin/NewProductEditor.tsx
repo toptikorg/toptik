@@ -110,6 +110,7 @@ export default function NewProductEditor({ adminToken, initialId, createOnOpen =
     setBusy(true); setNotice("");
     await requestGate.current.run(async () => {
       const body = new FormData(); body.append("file", file); body.append("folder", `items/${itemId}/angles`);
+      if (input.media.length === 0) body.append("presentation", "product-cutout");
       const response = await fetch("/api/admin/upload", { method: "POST", headers: { "x-admin-token": token }, body });
       const data = await response.json(); if (!response.ok || typeof data.publicUrl !== "string") throw new Error(data.error ?? "העלאת התמונה נכשלה");
       return data.publicUrl as string;
@@ -176,7 +177,7 @@ export default function NewProductEditor({ adminToken, initialId, createOnOpen =
               <small>קישור למקור אינו אסמכתת אימות. המערכת בודקת רשומה קיימת שנוצרה בתהליך אימות נפרד.</small></label>}
           </fieldset>
           <fieldset disabled={busy || frozen || !enabled}><legend>תמונות המוצר והצבע המדויקים</legend>
-            <label>העלאת תמונת מוצר — JPG, PNG או WebP, עד 8MB<input type="file" accept="image/jpeg,image/png,image/webp" disabled={input.media.length >= 10}
+            <label>העלאת תמונת שער ראשונה — PNG או WebP עם רקע שקוף; זוויות נוספות גם JPG, עד 8MB<input type="file" accept={input.media.length === 0 ? "image/png,image/webp" : "image/jpeg,image/png,image/webp"} disabled={input.media.length >= 10}
               onChange={event => { const file = event.target.files?.[0]; if (file) void uploadImage(file); event.target.value = ""; }} /></label>
             {input.media.map((media, index) => <div key={index} className="creation-grid">
               <label>כתובת תמונה {index + 1}<input type="url" dir="ltr" value={media.url} onChange={event => setInput({ ...input, media: input.media.map((m, i) => i === index ? { ...m, url: event.target.value } : m) })} /></label>

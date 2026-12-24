@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductPresentationImage } from "@/components/editorial/ProductPresentationImage";
 import Link from "next/link";
 import type { GalleryArticle } from "./gallery-articles";
 import stories from "./brics-buying-stories.json";
@@ -33,7 +33,7 @@ export const bricsBuyingArticles: readonly GalleryArticle[] = stories.map((story
       <h2>{story.products.length > 1 ? "השוואת הצבעים בתמונות" : "תמונות הדגם ופרטים בחנות"}</h2>
       <p>בחרו את הקישור שמתחת לתמונה כדי לבדוק את המחיר ואת הזמינות בחנות.</p>
       {story.products.map((product) => <figure key={product.sku}>
-        <Image src={product.image.src} alt={product.image.alt} width={product.image.width} height={product.image.height} sizes="(max-width: 780px) 94vw, 560px" loading="lazy" unoptimized />
+        <ProductPresentationImage mode="inline" src={product.image.src} alt={product.image.alt} width={product.image.width} height={product.image.height} sizes="(max-width: 780px) 94vw, 560px" loading="lazy" unoptimized />
         <figcaption>{product.title}. מק״ט <span dir="ltr">{product.sku}</span>.</figcaption>
         <p><EditorialProductLink href={product.url}>לפרטים ולרכישת {product.title}</EditorialProductLink></p>
       </figure>)}

@@ -2,7 +2,7 @@ import { ReaderGuideIndex } from "@/lib/editorial/reader-guides";
 import type { Metadata } from "next";
 import { journalShareImage } from "@/lib/editorial/journal-share";
 import Link from "next/link";
-import Image from "next/image";
+import { ProductPresentationImage } from "@/components/editorial/ProductPresentationImage";
 import styles from "@/components/editorial/Journal.module.css";
 import { publishableGalleryArticles } from "@/lib/editorial/gallery-articles";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
@@ -137,7 +137,7 @@ export default async function JournalArchivePage() {
           {articles.map((article) => (
             <article className={styles.archiveCard} key={article.slug}>
               {article.hero && <Link className={styles.archiveImageLink} prefetch={false} href={`/journal/${article.slug}`} tabIndex={-1} aria-hidden="true">
-                <Image className={styles.archiveImage} src={article.hero.src} alt={article.hero.alt || article.title} width={article.hero.width} height={article.hero.height} sizes="(max-width: 680px) 90vw, 480px" quality={75} unoptimized />
+                <ProductPresentationImage mode="archive" className={styles.archiveImage} src={article.hero.src} alt={article.hero.alt || article.title} width={article.hero.width} height={article.hero.height} sizes="(max-width: 680px) 90vw, 480px" quality={75} unoptimized />
               </Link>}
               <p className={styles.cardCategory}>{article.category}</p>
               <h2><Link prefetch={false} href={`/journal/${article.slug}`}>{article.title}</Link></h2>

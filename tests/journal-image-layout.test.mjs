@@ -14,6 +14,9 @@ test("journal images bypass the unavailable production image optimizer", async (
   const archive = await readFile(new URL("../src/app/journal/page.tsx", import.meta.url), "utf8");
   const article = await readFile(new URL("../src/app/journal/[slug]/page.tsx", import.meta.url), "utf8");
 
-  assert.match(archive, /<Image[^>]+unoptimized\s*\/>/);
-  assert.equal((article.match(/<Image[^>]+unoptimized\s*\/>/g) || []).length, 2);
+  const presentation = await readFile(new URL("../src/components/editorial/ProductPresentationImage.tsx", import.meta.url), "utf8");
+  assert.match(archive, /<ProductPresentationImage[^>]+unoptimized\s*\/>/);
+  assert.match(presentation, /<Image[\s\S]+unoptimized[\s\S]+onError/);
+  assert.match(presentation, /failed === endpoint \? props.src : endpoint/);
+  assert.equal((article.match(/<ProductPresentationImage[^>]+unoptimized\s*\/>/g) || []).length, 2);
 });

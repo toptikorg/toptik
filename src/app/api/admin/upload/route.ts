@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireGalleryAdmin } from "@/lib/admin/gallery-access";
+import { validatePresentationUpload } from "@/lib/carousel/presentation-upload";
 import { createSupabaseServiceRoleClient } from "@/lib/supabase/service-role";
 
 const ACCEPTED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -30,6 +31,10 @@ export async function POST(req: NextRequest) {
 
     const supabase = createSupabaseServiceRoleClient();
     const bytes = await file.arrayBuffer();
+
+    const requireCutout = /\/cover$/.test(safeFolder) || formData.get("presentation") === "product-cutout";
+    try { await validatePresentationUpload(bytes, file.type, requireCutout); }
+    catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Invalid image" }, { status: 422 }); }
 
     const { error } = await supabase.storage
       .from("carousel-media")

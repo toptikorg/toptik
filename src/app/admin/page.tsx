@@ -1526,10 +1526,10 @@ export default function AdminPage() {
                         onChange={e => updateItemField(itemIndex, "coverImageAlt", e.target.value)} />
                     </label>
                     <label>
-                      תמונה ראשית (העלאה מהמחשב)
+                      העלאת תמונת שער — PNG או WebP עם רקע שקוף
                       <input
                         type="file"
-                        accept="image/png,image/jpeg,image/webp"
+                        accept="image/png,image/webp" aria-label="תמונת שער עם רקע שקוף (PNG או WebP)"
                         disabled={sourceOwned}
                         onChange={(e) => {
                           const file = e.target.files?.[0];
