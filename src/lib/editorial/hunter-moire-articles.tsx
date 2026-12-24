@@ -4,7 +4,7 @@ import { EditorialProductLink } from "@/components/editorial/EditorialProductRef
 export const hunterMoireArticles: readonly GalleryArticle[] = [{
   slug: "mandarina-hunter-moire-qht08-qht25",
   category: "תיקים ליום יום",
-  title: "תיק צד או תיק גב? שלושה דגמי Hunter Moire של מנדרינה דאק",
+  title: "מנדרינה דאק Hunter Moire: תיק צד או תיק גב?",
   description: "מה נוח יותר ליום בעיר, תיק צד קטן, תיק מעוגל או תיק גב? השוו את הפתחים והרצועות של שלושה תיקים בהדפס גלי.",
   standfirst: "אותו הדפס גלי בגוון כהה ולבן, בשלושה מבנים שונים. מבט על תיק הצד הקטן QHT02, תיק הגב QHT08 ותיק הצד המעוגל QHT25.",
   publishedAt: "2026-11-30",
@@ -14,7 +14,7 @@ export const hunterMoireArticles: readonly GalleryArticle[] = [{
   sourceUrls: ["https://tinyurl.com/md-pictures", "https://www.toptik.co.il/products/%D7%AA%D7%99%D7%A7-%D7%92%D7%91-%D7%9E%D7%A0%D7%93%D7%A8%D7%99%D7%A0%D7%94-%D7%93%D7%90%D7%A7-hunter-moire-qht08-%D7%91%D7%94%D7%93%D7%A4%D7%A1-%D7%9E%D7%95%D7%90%D7%A8%D7%94", "https://www.toptik.co.il/products/%D7%AA%D7%99%D7%A7-%D7%A6%D7%93-%D7%9E%D7%A0%D7%93%D7%A8%D7%99%D7%A0%D7%94-%D7%93%D7%90%D7%A7-hunter-moire-qht25-%D7%91%D7%94%D7%93%D7%A4%D7%A1-%D7%9E%D7%95%D7%90%D7%A8%D7%94"],
   hero: {src: "https://cdn.shopify.com/s/files/1/0622/8082/7130/files/P10QHT08_A92_HUNTERMOIRE_MOIRE_S_3550.jpg?v=1796059942", alt: "תיק גב מנדרינה דאק Hunter Moire QHT08 בהדפס מוארה A92", width: 1700, height: 2000, caption: "Hunter Moire QHT08, הדפס מוארה A92", href: "https://www.toptik.co.il/products/%D7%AA%D7%99%D7%A7-%D7%92%D7%91-%D7%9E%D7%A0%D7%93%D7%A8%D7%99%D7%A0%D7%94-%D7%93%D7%90%D7%A7-hunter-moire-qht08-%D7%91%D7%94%D7%93%D7%A4%D7%A1-%D7%9E%D7%95%D7%90%D7%A8%D7%94"},
   content: <>
-    <h2>מה רואים בהדפס מוארה?</h2>
+    <h2>תיקי Hunter Moire: איך נראה ההדפס?</h2>
     <p>במקום משטח בצבע אחיד, דגמי Hunter Moire משלבים צורות גליות בהירות על רקע כהה. רצועות ופרטי רוכסן כהים יוצרים המשכיות בין ההדפס לחלקים השימושיים של התיק. כדאי לבחון כמה זוויות, משום שהדוגמה נראית אחרת על מבנה ישר ועל מבנה מעוגל.</p>
     <h2>תיק צד קטן ומלבני עם רוכסן עליון</h2>
     <p>דגם QHT02 מציג מבנה מלבני קומפקטי עם רצועת נשיאה ורוכסן בחלק העליון. בתמונות אפשר לראות את החזית, הרצועה וצדי התיק. זו אפשרות למי שמעדיף תיק קטן לצד הגוף, לעומת אופן הנשיאה של תיק גב.</p>
@@ -29,7 +29,7 @@ export const hunterMoireArticles: readonly GalleryArticle[] = [{
     <p>בגלריה אפשר לעבור בין זוויות של כל דגם, להתעכב על החזית והגב, ומשם לפתוח את עמוד הרכישה של אותו מוצר בחנות. המחיר הקודם והמחיר הנוכחי מופיעים בדף המוצר, והמחיר בסל הוא המחיר המחייב לפני התשלום.</p>
     <p><a href="/carousel">לגלריית המוצרים של טופ תיק</a></p>
     <p><a href="https://www.toptik.co.il/collections/toptik-promotions">לקטגוריית המבצעים בחנות</a></p>
-    <h2>להמשך הבחירה</h2>
+    <h2>השוו את תיקי Hunter Moire בחנות</h2>
     <p><a href="https://www.toptik.co.il/blogs/%D7%9E%D7%93%D7%A8%D7%99%D7%9B%D7%99%D7%9D/mandarina-hunter-moire-backpack-or-shoulder-bag">מדריך החנות: תיק גב או תיק צד ליום יום</a></p>
   </>
 }];

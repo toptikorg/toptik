@@ -151,7 +151,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
           </section>
         )}
         <section className={styles.storeGuides} aria-labelledby="store-categories-heading" data-store-categories="">
-          <h2 id="store-categories-heading">בחנות TopTik</h2>
+          <h2 id="store-categories-heading">מוצרים רלוונטיים לרכישה בחנות טופ תיק</h2>
           <p>הדגמים מהמאמר ודגמים נוספים, עם מחיר, מלאי ומשלוח חינם לכל הארץ:</p>
           <ul>
             {storeCategories.map((link) => (
@@ -161,7 +161,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
         </section>
         {storeGuides.length > 0 && (
           <section className={styles.storeGuides} aria-labelledby="store-guides-heading">
-            <h2 id="store-guides-heading">מדריכי קנייה בחנות TopTik</h2>
+            <h2 id="store-guides-heading">מדריכי בחירה וקנייה בחנות טופ תיק</h2>
             <p>המשך קריאה בחנות, שם מופיעים גם המחיר, המלאי והרכישה:</p>
             <ul>
               {storeGuides.map((guide) => (
@@ -172,7 +172,7 @@ export default async function JournalArticlePage({ params }: PageProps) {
         )}
         {related.length > 0 && (
           <section className={styles.storeGuides} aria-labelledby="related-articles-heading">
-            <h2 id="related-articles-heading">עוד במגזין</h2>
+            <h2 id="related-articles-heading">השוואות ומדריכי קנייה נוספים</h2>
             <ul>
               {related.map((item) => (
                 <li key={item.slug}><Link href={`/journal/${item.slug}`}>{item.title}</Link></li>

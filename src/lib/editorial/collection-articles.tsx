@@ -24,7 +24,7 @@ export const collectionArticles: readonly GalleryArticle[] = stories.map((story)
         <h2>{section.heading}</h2>
         {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         {index === 2 && <aside aria-label="דגמים לבחירה">
-          <h2>לראות את ההבדלים מקרוב</h2>
+          <h2>השוואת הדגמים לפני בחירה</h2>
           <p>{story.productIntro}</p>
           <ArticleProductCards skus={story.skus} />
         </aside>}

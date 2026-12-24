@@ -34,7 +34,7 @@ const mandarinaContent: ReactNode = <>
     ["Eco Coated", "OSV03", "67 ס״מ", "מזוודה בינונית מתרחבת"],
     ["Zephyr", "OTV04", "78 ס״מ", "מזוודה גדולה מתרחבת"],
   ]} />
-  <h2>קשיחה או רכה</h2>
+  <h2>מזוודת מנדרינה דאק קשיחה או רכה?</h2>
   <p>Logoduck+ מציעה מעטפת קשיחה, בעוד Zephyr ו־Eco Coated הן סדרות רכות. המחיר, הצבע והזמינות משתנים לפי מק״ט, ולכן יש לבדוק אותם בעמוד המוצר לפני רכישה.</p>
   <ArticleProductCards skus={["P10SZV2405J", "P10OTV0108Q", "P10OSV0116Q", "P10OSV0316Q", "P10OTV0408Q"]} />
 </>;
@@ -47,7 +47,7 @@ const matchingSetContent: ReactNode = <>
     ["Bric's Taormina", "55, 69, 75 ו־82 ס״מ", "צבע ומידות של כל וריאנט"],
     ["American Tourister Deep Dive", "55, 66 ו־77 ס״מ", "זמינות הדגם והצבע"],
   ]} />
-  <h2>מה בודקים אחרי שבוחרים את גודל המזוודה הראשונה?</h2>
+  <h2>סט מזוודות תואם: מה לבדוק לפני שמזמינים?</h2>
   <p>התחילו מהגודל הנדרש לנסיעה, בדקו שהסדרה מופיעה בגודל נוסף, ולאחר מכן התאימו צבע ומפרט. לפני ההזמנה יש לבדוק את עמוד המוצר, משום שמחיר וזמינות אינם משותפים לכל הגדלים.</p>
   <ArticleProductCards skus={["KL909001", "KL909002", "KL909004", "KO709005", "KO709006", "KO709007"]} />
 </>;
@@ -58,7 +58,7 @@ export const suitcaseArticles: readonly GalleryArticle[] = [
     slug: "lightweight-suitcases-brand-comparison",
     updatedAt: "2026-12-19",
     category: "השוואת דגמים",
-    title: "מזוודות קלות משקל מומלצות: השוואה לפי קילו וליטר",
+    title: "מזוודות קלות משקל מומלצות: השוואת דגמים",
     description: "איזו מזוודה גדולה שוקלת 2.8 ק״ג וכמה נשאר לכם מתוך 23? השוו מזוודות קלות של סמסונייט, אמריקן טוריסטר ובריקס לפי משקל, נפח ומידות.",
     standfirst: "כל קילו במזוודה הריקה יורד ממה שמותר לכם לארוז. השווינו 11 דגמים וסימנו מי קלה, מי מרווחת ומי עלולה לחרוג במידות.",
     readingMinutes: 5,
@@ -71,7 +71,7 @@ export const suitcaseArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "mandarina-duck-suitcases-comparison",
     category: "השוואת דגמים",
-    title: "מזוודות מנדרינה דאק: השוואת Logoduck+, Zephyr ו־Eco Coated",
+    title: "מזוודות מנדרינה דאק: השוואת סדרות",
     description: "מה ההבדל בין המעטפת הקשיחה של Logoduck+ לבד של Zephyr ושל Eco Coated? השוואת גדלים, כיסים ואפשרויות הרחבה במזוודות מנדרינה דאק.",
     standfirst: "במזוודות של מנדרינה דאק כדאי להשוות גם את סוג המעטפת, הכיסים ואפשרות ההרחבה.",
     readingMinutes: 4,
@@ -83,7 +83,7 @@ export const suitcaseArticles: readonly GalleryArticle[] = [
     ...common,
     slug: "matching-suitcase-set-by-size",
     category: "השוואת מידות וארגון",
-    title: "איך מרכיבים סט של שתיים או שלוש מזוודות מאותה סדרה?",
+    title: "סט מזוודות: איך בוחרים גדלים תואמים?",
     description: "כך בוחרים מזוודות בגדלים שונים ובצבע תואם כשכל מזוודה נמכרת בנפרד. מה כדאי לבדוק לפני שמזמינים את כולן?",
     standfirst: "אפשר להתחיל במזוודה בגודל שמתאים לנסיעה הקרובה ולבדוק אילו גדלים נוספים קיימים באותה סדרה.",
     readingMinutes: 3,

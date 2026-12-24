@@ -15,7 +15,7 @@ import { comparisonArticles } from '@/lib/editorial/comparison-articles';
 import { bricsBuyingArticles } from "@/lib/editorial/brics-buying-articles";
 export const dynamic = 'force-dynamic';
 
-const JOURNAL_TITLE = "איך בוחרים מזוודה, טרולי או תיק לנסיעה?";
+const JOURNAL_TITLE = "מזוודות, טרולי ותיקים: מדריכי בחירה והשוואת דגמים";
 const JOURNAL_DESCRIPTION = "איזה טרולי מתאים לטיסה, כמה שוקלת מזוודה ריקה ואיזה תיק גב מתאים למחשב שלכם? השוו מידות, משקל ונפח בדגמים של סמסונייט, בריקס ומנדרינה דאק.";
 
 const JOURNAL_CATEGORY_PRIORITY = new Map([
@@ -90,19 +90,19 @@ export default async function JournalArchivePage() {
           <p>{JOURNAL_DESCRIPTION}</p>
         </header>
         <nav className={styles.storeGuides} aria-labelledby="needs-heading" dir="rtl" style={{ textAlign: "right" }}>
-          <h2 id="needs-heading">מה תרצו לקחת איתכם?</h2>
+          <h2 id="needs-heading">מדריכי קנייה למזוודות ותיקים</h2>
           <ul>
-            <li><Link href="/journal/suitcase-types-compared">ההבדלים בין סוגי המזוודות</Link></li>
-            <li><Link href="/journal/luxury-suitcases-compared">מזוודות יוקרה: Porsche Design, Bric’s או RIMOWA</Link></li>
-            <li><Link href="/journal/how-to-spot-a-good-suitcase">8 בדיקות לזיהוי מזוודה טובה</Link></li>
-            <li><Link href="/journal/lightweight-suitcases-brand-comparison">מזוודות קלות לפי משקל ונפח</Link></li>
-            <li><Link href="/journal/samsonite-intuo-vs-upscape-hard-suitcases">מזוודה קשיחה של סמסונייט לפי משקל ונפח</Link></li>
-            <li><Link href="/journal/american-tourister-deep-dive-vs-nitestream-soft-luggage">מזוודת בד קלה או יותר מקום לאריזה?</Link></li>
-            <li><Link href="/journal/choosing-suitcase-for-home-space">בחירת מזוודה לפי המקום בארון</Link></li>
-            <li><Link href="/journal/airport-morning-your-own-pace">סידור תיק יד לשדה התעופה</Link></li>
-            <li><Link href="/journal/couple-travel-different-rhythms">תיק יום משותף או שני תיקים בטיול זוגי</Link></li>
-            <li><Link href="/journal/wallet-for-your-daily-routine">בחירת ארנק שמתאים לכיס התיק</Link></li>
-            <li><Link href="/journal/travel-notebook-small-memories">איך לארוז מחברת מסע בתיק יום</Link></li>
+            <li><Link href="/journal/suitcase-types-compared">סוגי מזוודות: קשיחה, רכה, טרולי או גדולה?</Link></li>
+            <li><Link href="/journal/luxury-suitcases-compared">מזוודות יוקרה: השוואת Porsche Design, Bric’s ו־RIMOWA</Link></li>
+            <li><Link href="/journal/how-to-spot-a-good-suitcase">מזוודות מומלצות: איך בודקים איכות לפני קנייה?</Link></li>
+            <li><Link href="/journal/lightweight-suitcases-brand-comparison">מזוודות קלות משקל מומלצות: השוואת דגמים</Link></li>
+            <li><Link href="/journal/samsonite-intuo-vs-upscape-hard-suitcases">Samsonite Intuo או Upscape: השוואת מזוודות</Link></li>
+            <li><Link href="/journal/american-tourister-deep-dive-vs-nitestream-soft-luggage">מזוודות בד American Tourister: Deep Dive מול Nitestream</Link></li>
+            <li><Link href="/journal/choosing-suitcase-for-home-space">מידות מזוודה: התאמה לארון ולתא מטען</Link></li>
+            <li><Link href="/journal/airport-morning-your-own-pace">התארגנות בשדה התעופה לפני טיסה</Link></li>
+            <li><Link href="/journal/couple-travel-different-rhythms">חופשה זוגית: איך מתכננים טיול בשני קצבים?</Link></li>
+            <li><Link href="/journal/wallet-for-your-daily-routine">איך לבחור ארנק לכרטיסים, שטרות ומטבעות?</Link></li>
+            <li><Link href="/journal/travel-notebook-small-memories">מחברת מסע: מה כותבים בזמן החופשה?</Link></li>
           </ul>
         </nav>
         <ReaderGuideIndex section="journal" />
@@ -118,7 +118,7 @@ export default async function JournalArchivePage() {
           </ul>
         </nav>
         <nav className={styles.storeGuides} aria-labelledby="journal-comparisons-heading" data-journal-comparison-links="">
-          <h2 id="journal-comparisons-heading">מה ההבדל בין הדגמים?</h2>
+          <h2 id="journal-comparisons-heading">השוואת מזוודות ותיקים לפי דגם</h2>
           <p>השוו בין הגדלים, החומרים והחלוקה לתאים לפני הקנייה.</p>
           <ul>
             {comparisonArticles.map((article) => (
@@ -127,7 +127,7 @@ export default async function JournalArchivePage() {
           </ul>
         </nav>
         <nav className={styles.storeGuides} aria-labelledby="brics-guides" dir="rtl" style={{ textAlign: "right" }}>
-          <h2 id="brics-guides">מדריכי בריקס לפי דגם</h2>
+          <h2 id="brics-guides">תיקי בריקס ומזוודות בריקס לפי דגם</h2>
           <p>בחרו תיק או מזוודה כדי לראות את החלוקה לתאים, המידות והצבעים.</p>
           <ul>{bricsBuyingArticles.filter(item => articles.some(a => a.slug === item.slug)).map(item =>
             <li key={item.slug}><Link href={`/journal/${item.slug}`}>{item.title}</Link></li>
