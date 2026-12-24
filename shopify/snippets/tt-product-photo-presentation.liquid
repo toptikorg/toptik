@@ -1,0 +1,124 @@
+{%- comment -%}
+  Product presentation only: original Shopify media, variant/zoom URLs and
+  structured data stay untouched. Same reviewed gallery/magazine derivative.
+  Wait for an exact original to load and a replacement to decode before swap.
+{%- endcomment -%}
+<style>
+  .tt-photo-stage { background: radial-gradient(ellipse at center, #fff 0%, #fbfaf8 70%, #f7f6f4 100%) !important; border-radius: 12px; box-shadow: inset 0 0 0 1px #fff, 0 2px 8px rgba(0,0,0,0.08); isolation: isolate; }
+  img.tt-photo-display { object-fit: contain !important; object-position: center !important; mix-blend-mode: normal; }
+  img.tt-photo-scene { mix-blend-mode: normal !important; }
+</style>
+<script>
+(function () {
+  "use strict";
+  if (window.__ttProductPhotoPresentation) return;
+  window.__ttProductPhotoPresentation = true;
+  var selector = 'a[href*="/products/"] img, .tt-gallery__main img, .tt-thumb img';
+  var stageSelector = '.tt-card__frame,.tt-gallery__main,.tt-thumb,.product-grid-image--centered';
+  var endpoint = 'https://landing.toptik.co.il/api/img-trim';
+  var states = new WeakMap();
+  function scene(url, alt) {
+    return /(?:\blifestyle\b|\bon[-_ ]?body\b|\bworn\b|\bmodel[-_ ](?:wearing|shot)\b|תמונת אווירה|צילום אווירה|על הגוף|דוגמנית|דוגמן)/iu.test((alt || '') + ' ' + url.replace(/_/g, ' '));
+  }
+  function original(raw) {
+    if (!raw || raw.indexOf('{width}') >= 0) return '';
+    try {
+      var u = new URL(raw, location.origin);
+      if (u.protocol !== 'https:' || u.username || u.password || u.port || !/\.(?:jpe?g|png|webp)(?:$)/i.test(u.pathname)) return '';
+      if ((u.hostname === 'www.toptik.co.il' && u.pathname.indexOf('/cdn/shop/files/') === 0) ||
+          (u.hostname === 'cdn.shopify.com' && u.pathname.indexOf('/s/files/1/0622/8082/7130/') === 0)) return u.href;
+    } catch (_) {}
+    return '';
+  }
+  function cropUrl(source, width) {
+    return endpoint + '?u=' + encodeURIComponent(source) + '&w=' + width + '&v=6';
+  }
+  function clearClass(img) {
+    img.classList.remove('tt-photo-display');
+    var frame = img.closest(stageSelector);
+    if (frame && !frame.querySelector('img.tt-photo-display')) frame.classList.remove('tt-photo-stage');
+  }
+  function restore(img, state) {
+    if (states.get(img) !== state) return;
+    state.failed = true;
+    clearClass(img);
+    if (img.getAttribute('src') === state.derivative) {
+      img.setAttribute('src', state.raw);
+      if (state.srcset) img.setAttribute('srcset', state.srcset);
+      else img.removeAttribute('srcset');
+      if (state.sizes) img.setAttribute('sizes', state.sizes);
+    }
+  }
+  function display(img) {
+    if (!(img instanceof HTMLImageElement) || !img.matches(selector)) return;
+    var prev = states.get(img), raw = img.getAttribute('src') || '';
+    if (prev && raw === prev.derivative) {
+      if (scene(prev.source, img.alt)) restore(img, prev);
+      return;
+    }
+    // Lazyload placeholders remain untouched; their real src/load invokes us.
+    var source = original(raw) || original(img.currentSrc);
+    if (!source) return;
+    if (scene(source, img.alt)) {
+      clearClass(img);
+      img.classList.add('tt-photo-scene');
+      states.delete(img);
+      return;
+    }
+    img.classList.remove('tt-photo-scene');
+    if (prev && prev.source === source) return; // no retry loop; exact new variant may try once
+    clearClass(img);
+    var width = img.closest('.tt-gallery__main') ? 1280 : img.closest('.tt-thumb') ? 320 : 720;
+    var current = new URL(source), priorWidth = Number(current.searchParams.get('width'));
+    if (priorWidth > 0) width = Math.min(width, priorWidth);
+    var state = { source: source, raw: raw || source, srcset: img.getAttribute('srcset'), sizes: img.getAttribute('sizes'), derivative: cropUrl(source,width), failed:false };
+    states.set(img, state);
+    var probe = new Image();
+    probe.onerror = function () { restore(img, state); };
+    probe.onload = function () {
+      var paint = function () {
+        if (states.get(img) !== state || !img.isConnected || (original(img.getAttribute('src')) || original(img.currentSrc)) !== state.source || scene(state.source,img.alt)) return;
+        img.addEventListener('error', function () { restore(img, state); }, { once:true });
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        img.setAttribute('src', state.derivative);
+        img.classList.add('tt-photo-display');
+        var frame = img.closest(stageSelector);
+        if (frame) frame.classList.add('tt-photo-stage');
+      };
+      if (probe.decode) probe.decode().then(paint, function () { restore(img, state); });
+      else if (probe.naturalWidth > 0) paint();
+    };
+    probe.src = state.derivative;
+  }
+  // Near-viewport only: no bulk crop generation for offscreen catalogue cards.
+  var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function(entries) {
+    entries.forEach(function (entry) { if (entry.isIntersecting) { display(entry.target); } });
+  }, { rootMargin:'240px' }) : null;
+  function register(root) {
+    if (root instanceof HTMLImageElement && root.matches(selector)) {
+      if (observer) observer.observe(root); else display(root);
+    }
+    if (root.querySelectorAll) root.querySelectorAll(selector).forEach(function(img) {
+      if (observer) observer.observe(img); else display(img);
+    });
+  }
+  register(document);
+  document.addEventListener('load', function(e) {
+    if (e.target instanceof HTMLImageElement && e.target.matches(selector)) {
+      var box=e.target.getBoundingClientRect();
+      if (box.top < window.innerHeight+240 && box.bottom > -240) display(e.target);
+    }
+  }, true);
+  new MutationObserver(function(records) {
+    records.forEach(function(record) {
+      if (record.type === 'childList') record.addedNodes.forEach(register);
+      else if (record.target instanceof HTMLImageElement && record.target.matches(selector)) {
+        var img=record.target, box=img.getBoundingClientRect();
+        // Direct variant change is re-validated. Existing zoom attributes remain untouched.
+        if (box.top < window.innerHeight+240 && box.bottom > -240) display(img);
+      }
+    });
+  }).observe(document.body,{ subtree:true, childList:true, attributes:true, attributeFilter:['src','srcset','alt'] });
+}());
+</script>

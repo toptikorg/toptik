@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isLifestylePhoto } from "@/lib/carousel/trim-src";
 import type { CarouselItem } from "@/lib/carousel/types";
 import {
   decodeProductImage,
@@ -67,6 +68,8 @@ export function ReliableProductImage({
   const visibleFrame = frame?.owner === owner ? frame : null;
   const src = visibleFrame?.src ?? candidates[0]?.src;
   if (!src) return null;
+  const visibleAlt = visibleFrame ? productImageAlt(item, visibleFrame.originalSrc) : "";
+  const preserveScene = visibleFrame && isLifestylePhoto(visibleFrame.originalSrc, visibleAlt);
   return (
     // The endpoint already resizes/encodes WebP. Native img keeps the exact
     // decoded URL: Next Image appends deployment IDs and downloads it again.
@@ -79,7 +82,7 @@ export function ReliableProductImage({
       decoding="async"
       loading="eager"
       fetchPriority={priority ? "high" : "auto"}
-      className={className}
+      className={className + (preserveScene ? " is-lifestyle-photo" : "")}
       style={{ visibility: visibleFrame ? undefined : "hidden" }}
       aria-hidden={!visibleFrame || undefined}
       onError={() => {

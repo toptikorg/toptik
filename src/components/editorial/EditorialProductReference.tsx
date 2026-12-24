@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { ProductPresentationImage } from "@/components/editorial/ProductPresentationImage";
 import type { ReactNode } from 'react';
 import { storeHandle } from '@/lib/editorial/product-reference-core';
 import { resolveArticleProduct, resolveArticleHero } from '@/lib/editorial/product-reference';
@@ -17,5 +17,5 @@ export async function EditorialProductFigure({ image, href }: {
 }) {
   const hero = await resolveArticleHero({ ...image, href, caption: image.color });
   if (!hero) return null;
-  return <figure><a href={hero.href}><Image src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} sizes="(max-width: 780px) 94vw, 560px" quality={75} loading="lazy" /></a><figcaption>{hero.caption}</figcaption></figure>;
+  return <figure><a href={hero.href}><ProductPresentationImage mode="inline" src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} sizes="(max-width: 780px) 94vw, 560px" quality={75} loading="lazy" /></a><figcaption>{hero.caption}</figcaption></figure>;
 }

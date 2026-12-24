@@ -4,10 +4,15 @@ type ProductImageOwner = {
   id: string;
   catalogNumber?: string | null;
   coverImagePath: string;
+  coverImageAlt?: string | null;
   angles: ReadonlyArray<{ imagePath: string; angleOrder?: number; imageAlt?: string | null }>;
 };
 
 export type ProductImageCandidate = { src: string; originalSrc: string };
+
+export function productSourceAlt(item: ProductImageOwner, originalSrc: string): string | null | undefined {
+  return (originalSrc === item.coverImagePath ? item.coverImageAlt?.trim() : undefined) || item.angles.find(angle => angle.imagePath === originalSrc)?.imageAlt;
+}
 
 /** Describe the image that actually decoded, including an own-image fallback,
  * rather than a requested angle that may not be on screen yet. */
@@ -60,7 +65,7 @@ export function productImageCandidates(
     : ownPaths;
   const seen = new Set<string>();
   return paths.flatMap((originalSrc) =>
-    [trimmedProductSrc(originalSrc, width), originalSrc].flatMap((src) => {
+    [trimmedProductSrc(originalSrc, width, productSourceAlt(item, originalSrc)), originalSrc].flatMap((src) => {
       if (!src || seen.has(src)) return [];
       seen.add(src);
       return [{ src, originalSrc }];

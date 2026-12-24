@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
+    "/api/img-trim": ["./public/images/journal/brics-20261206/*", "./public/images/journal/mandarina-20261012/*", "./public/images/journal/products-20261004/*", "./public/knirps/*.jpg", "./public/editorial/bellagio-legacy-20261207/front.jpg"],
     "/api/admin/orders/automation": [
       "./node_modules/@fontsource/noto-sans-hebrew/files/noto-sans-hebrew-hebrew-400-normal.woff",
     ],

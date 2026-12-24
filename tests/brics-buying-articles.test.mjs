@@ -57,7 +57,7 @@ test('guides use the public journal registry and preserve fail-closed live purch
   const component = await readFile(new URL('src/lib/editorial/brics-buying-articles.tsx', root), 'utf8');
   assert.match(registry, /\.\.\.bricsBuyingArticles/);
   assert.match(component, /<EditorialProductLink href=\{product\.url\}/);
-  assert.match(component, /<Image[^>]+unoptimized/);
+  assert.match(component, /<ProductPresentationImage[^>]+src=\{product.image.src\}[^>]+unoptimized/);
   assert.match(component, /href=\{story\.storeUrl\}/);
   assert.match(component, /\/carousel\?brand=brics/);
 });

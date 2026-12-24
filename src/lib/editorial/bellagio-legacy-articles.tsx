@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductPresentationImage } from "@/components/editorial/ProductPresentationImage";
 import Link from "next/link";
 import type { GalleryArticle } from "./gallery-articles";
 import { EditorialProductLink } from "@/components/editorial/EditorialProductReference";
@@ -25,7 +25,7 @@ export const bellagioLegacyArticles: readonly GalleryArticle[] = [{
       <h2>מידות ופרטים של התיק בצבע קרם</h2>
       <ul>{story.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
       {story.images.map(image => <figure key={image.src}>
-        <Image src={image.src} alt={image.alt} width={image.width} height={image.height}
+        <ProductPresentationImage mode="inline" src={image.src} alt={image.alt} width={image.width} height={image.height}
           sizes="(max-width: 780px) 94vw, 560px" loading="lazy" unoptimized />
         <figcaption>{image.caption}</figcaption>
       </figure>)}

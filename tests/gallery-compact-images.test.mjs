@@ -47,6 +47,6 @@ test('only the grid opts in, swatches warm at card width and zoom keeps its own 
   assert.match(grid, /<ReliableProductImage[\s\S]*?width=\{imageWidth\}/);
   assert.equal(grid.match(/warmCardImage\(swatch\.imagePath, imageWidth\)/g)?.length, 3);
   assert.equal(grid.match(/preloadCardSwatches\(swatches, imageWidth\)/g)?.length, 3);
-  assert.match(grid, /trimmedProductSrc\(path, MODAL_IMG_WIDTH\)/);
+  assert.match(grid, /trimmedProductSrc\(path, MODAL_IMG_WIDTH, productSourceAlt\(item, path\)\)/);
   assert.equal(trim.MODAL_IMG_WIDTH, 1280);
 });

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CarouselItem } from "@/lib/carousel/types";
 import { shopperCardTitle } from "@/lib/carousel/shopper-card-title";
 import { colorSwatchStyle, type ResolvedSwatch } from "@/lib/carousel/colors";
+import { productSourceAlt } from "@/lib/carousel/product-image";
 import { trimmedProductSrc, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
 import { descriptionWithoutCatalogNumber } from "@/lib/carousel/description";
@@ -29,12 +30,12 @@ function anglesOf(swatch: ResolvedSwatch): string[] {
 // Map raw storage paths to the EXACT display-ready trim URLs the <img> requests
 // (same width tier), so a <link rel=preload> for each resolves to a cache hit
 // rather than a wasted parallel fetch.
-function galleryUrls(paths: string[]): string[] {
-  return paths.map((p) => trimmedProductSrc(p, MODAL_IMG_WIDTH)).filter(Boolean);
+function galleryUrls(paths: string[], owner?: CarouselItem): string[] {
+  return paths.map((p, i) => owner ? trimmedProductSrc(p, MODAL_IMG_WIDTH, productSourceAlt(owner, p)) : i === 0 ? trimmedProductSrc(p, MODAL_IMG_WIDTH) : p).filter(Boolean);
 }
 
 // Order a gallery so the active angle and its immediate neighbours warm first.
-function orderNearest(paths: string[], activeIndex: number): string[] {
+function orderNearest(paths: string[], activeIndex: number, owner: CarouselItem): string[] {
   const count = paths.length;
   if (count === 0) return [];
   return [...paths.keys()]
@@ -43,7 +44,7 @@ function orderNearest(paths: string[], activeIndex: number): string[] {
       const db = Math.min((b - activeIndex + count) % count, (activeIndex - b + count) % count);
       return da - db;
     })
-    .map((i) => trimmedProductSrc(paths[i], MODAL_IMG_WIDTH));
+    .map((i) => trimmedProductSrc(paths[i], MODAL_IMG_WIDTH, productSourceAlt(owner, paths[i])));
 }
 
 const scheduleIdle: (cb: () => void) => void =
@@ -108,7 +109,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
     if (!item) return;
     const warmed = warmedRef.current;
 
-    warmImages(orderNearest(gallery, safeIdx), true, warmed);
+    warmImages(orderNearest(gallery, safeIdx, item), true, warmed);
 
     const otherCovers = colors
       .filter((c) => c.key !== selectedColorKey)
@@ -118,7 +119,7 @@ export function ProductModal({ item, colors = [], onClose, onOpenTechSpecs, onNa
     scheduleIdle(() => {
       for (const c of colors) warmImages(galleryUrls(anglesOf(c)), false, warmed);
       if (item.angles.length > 0) {
-        warmImages(galleryUrls(item.angles.map((a) => a.imagePath)), false, warmed);
+        warmImages(galleryUrls(item.angles.map((a) => a.imagePath), item), false, warmed);
       }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps

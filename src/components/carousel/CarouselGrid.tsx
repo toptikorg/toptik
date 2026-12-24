@@ -8,6 +8,7 @@ import type { Swiper as SwiperType } from "swiper";
 import { CarouselItem } from "@/lib/carousel/types";
 import { shopperCardTitle } from "@/lib/carousel/shopper-card-title";
 import { buildModelSiblingSwatches, colorSwatchStyle, resolveItemSwatches, type ResolvedSwatch } from "@/lib/carousel/colors";
+import { productSourceAlt } from "@/lib/carousel/product-image";
 import { trimmedProductSrc, CARD_IMG_WIDTH, COMPACT_CARD_IMG_WIDTH, COMPACT_CARD_MEDIA, MODAL_IMG_WIDTH } from "@/lib/carousel/trim-src";
 import { purchaseUrlFor } from "@/lib/carousel/purchase-links";
 import { descriptionWithoutCatalogNumber } from "@/lib/carousel/description";
@@ -54,7 +55,7 @@ function preloadAngleImages(item: CarouselItem) {
   for (const path of paths) {
     const image = new window.Image();
     image.decoding = "async";
-    image.src = trimmedProductSrc(path, MODAL_IMG_WIDTH);
+    image.src = trimmedProductSrc(path, MODAL_IMG_WIDTH, productSourceAlt(item, path));
   }
 }
 
