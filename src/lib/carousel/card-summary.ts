@@ -16,6 +16,14 @@ const reviewedSerialProducts = [
   { sku: "900.12.00.0", handle: "rimowa-aluminum-business-case-silver", variantId: "68681676226810" },
 ] as const;
 
+// Approved store copy, matched to the exact linked Shopify product variant.
+const reviewedTravelAccessories = [
+  { handle: "travel-money-belt", variantId: "68226986180858", text: "חגורת כסף לנסיעות מתחת לבגדים, עם רצועת מותן מתכווננת ורוכסן לנשיאת כסף ומסמכים קרוב לגוף. אביזר לרכישה בקנייה כוללת מעל 500 ₪." },
+  { handle: "luggage-name-tag", variantId: "68226986475770", text: "תג שם צבעוני למזוודה לזיהוי על המסוע; מחברים לידית וממלאים פרטי קשר. אביזר לרכישה בקנייה כוללת מעל 500 ₪." },
+  { handle: "rainbow-luggage-strap", variantId: "68226986508538", text: "רצועה צבעונית למזוודה עם אבזם ומכוון אורך, לזיהוי המזוודה על המסוע. אינה תחליף למנעול או לרוכסן. בקנייה כוללת מעל 500 ₪." },
+  { handle: "משקל-דיגיטלי-למזוודות-עד-40-ק-ג", variantId: "68652510281978", text: "משקל דיגיטלי למזוודות עד 40 ק״ג, לשקילת הכבודה בבית לפני הטיסה. אביזר לרכישה בקנייה כוללת מעל 500 ₪." },
+] as const;
+
 /** Prefer the gallery's explicit SKU. Legacy exceptions match handle AND variant. */
 export function reviewedProductCardSummary(
   catalogNumber: string | null | undefined,
@@ -25,7 +33,8 @@ export function reviewedProductCardSummary(
   const key = catalogNumber || reviewedSerialProducts.find((legacy) =>
     legacy.handle === shopifyLink?.handle && legacy.variantId === shopifyLink.variantId
   )?.sku;
-  return key && Object.hasOwn(copy, key)
-    ? copy[key].text
-    : "";
+  if (key && Object.hasOwn(copy, key)) return copy[key].text;
+  return reviewedTravelAccessories.find((accessory) =>
+    accessory.handle === shopifyLink?.handle && accessory.variantId === shopifyLink.variantId
+  )?.text ?? "";
 }
