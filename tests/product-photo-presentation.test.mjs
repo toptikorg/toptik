@@ -76,3 +76,13 @@ test("a labeled on-body photo and lifestyle path bypass cropping, even on the ex
   const item={id:"o",coverImagePath:src,coverImageAlt:"תמונת אווירה",angles:[]};
   assert.deepEqual(owners.productImageCandidates(item,src,720),[{src,originalSrc:src}]);
 });
+
+test("product cutouts sit directly on page background with no light frame and no color blend", async () => {
+  const css=await readFile("src/app/globals.css","utf8");
+  assert.match(css,/\.product-photo-stage\s*\{[^}]*background:\s*transparent;/);
+  assert.match(css,/\.product-photo-stage \.product-photo-stage__image\s*\{[^}]*mix-blend-mode:\s*normal;/);
+  assert.match(css,/\.product-modal-image-wrap\s*\{[^}]*border:\s*2px solid transparent;/);
+  const liquid=await readFile("shopify/snippets/tt-product-photo-presentation.liquid","utf8");
+  assert.match(liquid,/\.tt-photo-stage \{ background-color: transparent !important;/);
+  assert.match(liquid,/img\.tt-photo-display\s*\{[^}]*mix-blend-mode: normal;/);
+});

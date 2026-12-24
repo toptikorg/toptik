@@ -1362,14 +1362,15 @@ body:has(.carousel-page) {
   border-radius: 12px;
   overflow: hidden;
   position: relative;
-  background-image: var(--carousel-bg-url);
+  background-image: none;
+  background-color: transparent;
   background-size: 300px auto;
   background-repeat: repeat;
   padding: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid rgba(255, 255, 255, 0.98);
+  border: 2px solid transparent;
   cursor: pointer;
   touch-action: pan-y;
 }
@@ -1383,7 +1384,7 @@ body:has(.carousel-page) {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   object-position: center;
 }
 
@@ -3784,8 +3785,8 @@ html.a11y-big-cursor * {
   aspect-ratio: 3 / 2;
   overflow: hidden;
   box-sizing: border-box;
-  border-radius: 6px;
-  background: #f7f4ed;
+  border-radius: 0;
+  background: transparent;
   padding: clamp(10px, 3vw, 26px);
   isolation: isolate;
 }
@@ -3801,7 +3802,7 @@ html.a11y-big-cursor * {
   max-height: 100%;
   object-fit: contain;
   object-position: center;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   border-radius: 0;
 }
 
