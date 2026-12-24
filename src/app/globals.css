@@ -3774,27 +3774,6 @@ html.a11y-big-cursor * {
   .catalog-card.has-named-colors .catalog-card-color-dot.is-color-name { padding: 4px 8px; }
 }
 
-/* ==========================================================================
-   Mobile touch targets and readable text (QA at 390 and 360 px, 2026-11-10).
-   <=767px only. The locked carousel image rules above are untouched: the image
-   wrap padding, the image box and the label's line box stay as they are.
-   ========================================================================== */
-@media (max-width: 767px) {
-  .catalog-card-colors:not(:has(.is-color-name)) .catalog-card-colors-label { font-size: 11px; line-height: 11px; }
-
-  /* Product code and the two card buttons were 9-10px. Buttons grow downward only. */
-  .catalog-card-catalog { font-size: 12px; }
-  .catalog-card-tech-btn,
-  .catalog-card-buy-btn {
-    font-size: 12px;
-    line-height: 1.2;
-    height: auto;
-    min-height: 36px;
-    padding: 4px 8px;
-  }
-  .catalog-card-tech-btn { white-space: normal; }
-}
-
 /* TopTik product-only display stage. Original photos, dimensions and purchase
    destinations remain unchanged; no object-cover or zoom on the product. */
 .product-photo-stage {
@@ -3828,3 +3807,24 @@ html.a11y-big-cursor * {
 
 /* Preserve context photos exactly, including their original background. */
 .catalog-card-image.is-lifestyle-photo, .product-modal-image.is-lifestyle-photo { mix-blend-mode: normal; }
+
+/* ==========================================================================
+   Mobile touch targets and readable text (QA at 390 and 360 px, 2026-11-10).
+   <=767px only. The locked carousel image rules above are untouched: the image
+   wrap padding, the image box and the label's line box stay as they are.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .catalog-card-colors:not(:has(.is-color-name)) .catalog-card-colors-label { font-size: 11px; line-height: 11px; }
+
+  /* Product code and the two card buttons were 9-10px. Buttons grow downward only. */
+  .catalog-card-catalog { font-size: 12px; }
+  .catalog-card-tech-btn,
+  .catalog-card-buy-btn {
+    font-size: 12px;
+    line-height: 1.2;
+    height: auto;
+    min-height: 36px;
+    padding: 4px 8px;
+  }
+  .catalog-card-tech-btn { white-space: normal; }
+}
