@@ -4,10 +4,11 @@ import { brandForItem } from "./brands";
 import { REVIEWED_SERIES, type GallerySeries } from "./series";
 import type { ProductCategory } from "./categories";
 
-type StoreProduct = { title?: string; vendor: string; product_type: string; tags: string[]; handle?: string; variants: { sku: string; id?: string | number }[] };
+type StoreProduct = { id?: number | string; images?: { src?: string }[]; title?: string; vendor: string; product_type: string; tags: string[]; handle?: string; variants: { sku: string; id?: string | number; featured_image?: { src?: string } | null }[] };
 export type StoreClassification = { brand: string; series: GallerySeries | null; category: ProductCategory | null;
   purchaseLink?: CarouselItem["shopifyLink"];
-  identity?: { sku: string; handle: string; variantId: string; vendor: string } };
+  identity?: { sku: string; handle: string; variantId: string; vendor: string };
+  reviewedVariant?: { productId: string; handle: string; vendor: string; sku: string | null; images: string[]; featuredImage: string | null } };
 type Classification = StoreClassification;
 const brands: Record<string,string> = { "mandarina duck":"mandarina-duck", mandarinaduck:"mandarina-duck", "bric's":"brics", "bric’s":"brics", brics:"brics", samsonite:"samsonite", "american tourister":"american-tourister", verage:"brand:verage" };
 const categories: Record<string,ProductCategory> = {
@@ -73,7 +74,25 @@ export function completeIndex(products: StoreProduct[]): Index {
         title: product.variants.length === 1 ? product.title?.trim() : undefined });
     }
   }
-  if (variants.size) snapshots.set(index, variants);
+  if (variants.size) {
+    snapshots.set(index, variants);
+    // Exact public identity evidence for explicitly reviewed supplements only.
+    // Added only after the complete-catalog uniqueness checks. This projection
+    // does not authorize new items or mutate stored editor rows.
+    for (const product of products) {
+      if (!["Secrid", "Toptik.co.il", "The Amazing Pocket Chair"].includes(product.vendor) ||
+          !product.handle || !/^\d+$/.test(String(product.id ?? "")) ||
+          !Array.isArray(product.images)) continue;
+      const images = product.images.flatMap(image => image && typeof image.src === "string" ? [image.src] : []);
+      for (const variant of product.variants) {
+        const id = String(variant.id ?? "");
+        index.set("reviewed-variant:" + id, { brand: "brand:" + product.vendor.toLowerCase(), series: null, category: null,
+          reviewedVariant: { productId: String(product.id), handle: product.handle,
+            vendor: product.vendor, sku: variant.sku || null, images,
+            featuredImage: variant.featured_image?.src ?? null } });
+      }
+    }
+  }
   return index;
 }
 
