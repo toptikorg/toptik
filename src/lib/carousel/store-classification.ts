@@ -312,6 +312,10 @@ export async function readStoreClassification(): Promise<Map<string,Classificati
 export function applyStoreClassification(items: CarouselItem[], index: Map<string,Classification | null> | null): CarouselItem[] {
   if (!index) return items;
   const bindings = snapshots.get(index);
+  // New public cards already carry the exact storefront title (and explicit
+  // variant label). The legacy dash-to-color rewrite can mislabel such titles.
+  const automaticCards = new Map((newProductSnapshots.get(index) ?? [])
+    .flatMap(group => group.cards.map(card => [card.id, card] as const)));
   const verified = items.flatMap(item => {
     const link = item.shopifyLink;
     if (!bindings || !item.isActive || !link?.isPublished) return [item];
@@ -323,7 +327,10 @@ export function applyStoreClassification(items: CarouselItem[], index: Map<strin
     if (moved && (!key || key !== current.sku || identity?.variantId !== link.variantId ||
       identity.handle !== current.handle)) return [];
     if (!moved && (!current.sku || current.sku !== key)) return [item];
-    return [{ ...item, title: current.title?.replace(/ – /g, " בצבע ") || item.title,
+    const automatic = automaticCards.get(item.id);
+    const exactAutomaticCard = automatic && automatic.shopifyLink?.variantId === link.variantId &&
+      automatic.title === item.title && automatic.coverImagePath === item.coverImagePath;
+    return [{ ...item, title: exactAutomaticCard ? item.title : current.title?.replace(/ – /g, " בצבע ") || item.title,
       ...(moved ? { previousStoreHandle: link.handle, shopifyLink: { ...link, handle: current.handle } } : {}) }];
   });
   return verified.map(item => {
