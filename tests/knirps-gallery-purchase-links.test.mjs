@@ -96,6 +96,7 @@ test("public payload composes reviewed umbrellas using the already loaded store 
     const applyStoreClassification = items => items;
     const publicCollectionItems = items => items;
   const appendReviewedCases = items => items;
+  const appendNewPublishedStoreProducts = items => items;
     const appendLuggageScale = items => items;
   const readPublicLuggageScale = async () => null;
   const appendKnirpsItems = deps.appendKnirpsItems;

@@ -13,6 +13,7 @@ const compiled = stripTypeScriptTypes(`export function reader(deps) {
   const isUnavailableCarouselPayload = payload => payload.unavailable;
   const appendSamsoniteItems = items => items;
   const appendReviewedCases = items => items;
+  const appendNewPublishedStoreProducts = items => items;
   const appendLuggageScale = items => items;
   const readPublicLuggageScale = async () => null;
   const appendKnirpsItems = items => items;

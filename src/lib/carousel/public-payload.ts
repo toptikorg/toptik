@@ -2,7 +2,7 @@ import { getCarouselPayload, type GetCarouselPayloadOptions } from "@/lib/carous
 import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
 import { appendSamsoniteItems } from "@/lib/carousel/samsonite-catalog";
 import { appendKnirpsItems } from "./knirps-catalog";
-import { readStoreClassification, applyStoreClassification } from "./store-classification";
+import { readStoreClassification, applyStoreClassification, appendNewPublishedStoreProducts } from "./store-classification";
 import { publicCollectionItems } from "./brands";
 import { appendLuggageScale, readPublicLuggageScale } from "./luggage-scale";
 import { appendReviewedCases } from "./reviewed-cases";
@@ -30,7 +30,8 @@ export async function getPublicCarouselPayload(onTiming?: (name: string, ms: num
   if (isUnavailableCarouselPayload(payload)) return payload;
 
   const reviewed = appendReviewedCases(payload.items, classification);
-  let items = appendLuggageScale(appendKnirpsItems(appendSamsoniteItems(reviewed), classification), luggageScale).filter((item) => item.isActive)
+  const curated = appendLuggageScale(appendKnirpsItems(appendSamsoniteItems(reviewed), classification), luggageScale);
+  let items = appendNewPublishedStoreProducts(curated, classification).filter((item) => item.isActive)
     .filter((item) => item.shopifyLink?.isPublished !== false);
   if (applySpecs) items = applySpecs(items);
   const classified = applyStoreClassification(items, classification);

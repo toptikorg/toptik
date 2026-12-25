@@ -38,5 +38,6 @@ test('existing, hidden and duplicate variant records win without mutation', () =
 test('all public surfaces receive the supplement before active and publication filtering', () => {
   const source = read('src/lib/carousel/public-payload.ts');
   assert.match(source, /timed\("luggageScale", readPublicLuggageScale\(\)\)/);
-  assert.match(source, /appendLuggageScale\([^\n]+luggageScale\)\.filter/);
+  assert.match(source, /const curated = appendLuggageScale\([^\n]+luggageScale\)/);
+  assert.match(source, /appendNewPublishedStoreProducts\(curated, classification\)\.filter\(\(item\) => item\.isActive\)/);
 });

@@ -1,0 +1,18 @@
+# Read-only automatic gallery onboarding (2026-12-25)
+
+Purpose: when the owner publishes a newly uploaded Shopify product, render the product's exact public card(s) without adding a SKU-specific code row or activating the frozen Shopify/Gallery sync pipeline.
+
+## Scope and safeguards
+
+* Reuse only the existing complete public Shopify catalog read (five-minute Next data-cache revalidation). No additional store fetches, private API credentials, DB writes, webhooks, scheduled worker, media approval, price, inventory, publication or canonical changes.
+* Begin after the verified 476/476 product coverage reconciliation (2026-12-25 18:20 UTC). Both creation and publication must be at or after that boundary, with publication not in the future. Pre-existing products, including older drafts later published or older withdrawn listings later republished, are intentionally not automatically restored. They remain subject to the existing missing-link monitor and the exact release gate.
+* All existing curated/editor rows (including inactive and unpublished) and reviewed supplements take precedence. Native variant ID, normalized SKU, current/previous handle, exact store source path or matching image can prevent duplicates and reappearance. A new projected product can be intentionally excluded from future automatic display via the exact Shopify tag `tt-gallery-hidden`. Exclusion is not a request to change Shopify stock or publication; the projection merely respects a tag already set by an authorized editor. Existing manually curated cards retain their own controls.
+* New multi-variant products require a distinct confirmed cover for each variant via the product's own public image/variant association. The full product is omitted if any variant's identity, label or image is ambiguous; the unchanged production smoke flags missing handles. A single-variant product can use its first product image if there is no conflicting association. No guessing colors or matching by name. Only the existing TopTik Shopify CDN shop path is permitted. Further angles must have explicit variant association; no generic pictures, new media or inferred specifications.
+* New cards use the published title, exact variant label, explicit color option if available, brand and known category; there is a direct link to the exact Shopify variant. Price and stock remain exclusively in the store. The new projection is used by the same public full and first-page paths. If the source read is incomplete or unavailable, no new automatic cards are synthesized; existing protections remain in force. The scheduled monitor is not altered or weakened.
+* New variants added to an already-curated product are not automatically overlaid onto its existing editorial photos; they continue through the normal exact verification gate rather than silently replacing curated cards.
+
+## Verification
+
+Run the full existing suite and the focused tests/gallery-auto-new-products-20261225.test.mjs, then lint/build/type check. The simulated new products test the real public payload, visible gallery filtering, exact purchase IDs, both SKU and SKU-less variants, incomplete catalog, wrong media, duplicate identity, explicit tag and editor hide, and removal from the public catalog. No test products should be created in the live store.
+
+The production-like Preview must preserve the 476/476 existing coverage and rendered links on desktop/mobile, including the 19 recently restored cards. No release until owner approves the exact PR. After approved publication, use the existing production monitor and verify when the next real new product is uploaded. Rollback is reverting the PR, not changing products or enabling synchronization.
