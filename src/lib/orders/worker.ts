@@ -1,6 +1,7 @@
 import "server-only";
 import { createSupabaseServiceRoleClient } from "@/lib/supabase/service-role";
 import { fetchPaidOrder } from "./shopify-order";
+import { orderHandoffLink } from "./handoff-server";
 import { createPackingPdf } from "./packing-pdf";
 import { buildMimeMessage, orderEmailHtml, sendGmail, type EmailAttachment } from "./email";
 import { downloadTranzilaInvoice, findTranzilaInvoice } from "./tranzila";
@@ -92,6 +93,7 @@ async function processJob(job: Job) {
   const from = process.env.GMAIL_SENDER || "service@toptik.co.il";
   const to = process.env.ORDER_OPERATIONS_EMAIL || "toptikltd@gmail.com";
   const stableMessageId = `<toptik-order-${order.id.split("/").pop()}@mail.toptik.co.il>`;
+  const handoffUrl = await orderHandoffLink(order.id);
   const prepared = {
     state: "sending", order_name: order.name, payment_transaction_gid: order.payment.id,
     payment_gateway: order.payment.formattedGateway || order.payment.gateway,
@@ -106,7 +108,7 @@ async function processJob(job: Job) {
   let gmailMessageId: string;
   try {
     gmailMessageId = await sendGmail(buildMimeMessage({
-      from, to, subject: subject(order), html: orderEmailHtml(order, invoice), attachments, messageId: stableMessageId,
+      from, to, subject: subject(order), html: orderEmailHtml(order, invoice, handoffUrl), attachments, messageId: stableMessageId,
     }));
   } catch (error) {
     const code = errorCode(error);
