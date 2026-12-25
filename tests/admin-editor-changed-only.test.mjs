@@ -204,7 +204,7 @@ function store({ privateIds = [] } = {}) {
     if (init.method === "PUT") {
       const body = JSON.parse(init.body);
       calls.puts.push(body);
-      const response = await route.PUT({ json: async () => structuredClone(body) });
+      const response = await route.PUT({ headers: new Headers(), json: async () => structuredClone(body) });
       return { ok: response.status === 200, status: response.status, json: async () => response.body };
     }
     const response = await route.GET({});
@@ -384,7 +384,7 @@ test("(v) a concurrent change to the submitted product is STALE (409) and nothin
     // submitted revision passes the JS pre-check, then changes under the lock.
     edited.items[31].editorRevision = f.rows.find(row => row.id === id).editor_revision;
     const rpcBefore = f.calls.rpc.length;
-    const response = await f.route.PUT({ json: async () => ({ settings: edited.settings, items: [edited.items[31]], saveMode: "changed-only" }) });
+    const response = await f.route.PUT({ headers: new Headers(), json: async () => ({ settings: edited.settings, items: [edited.items[31]], saveMode: "changed-only" }) });
     assert.deepEqual([response.status, response.body.error], [409, "GALLERY_EDITOR_STALE_RELOAD"]);
     assert.equal(f.calls.rpc.length, rpcBefore + 1, "conflict raised inside the atomic RPC");
     assert.equal(f.calls.itemWrites.length, 0);
@@ -395,7 +395,7 @@ test("(v) a concurrent change to the submitted product is STALE (409) and nothin
     const edited = structuredClone(f.savedSnapshotRef.current);
     edited.items[32].seoDescription = "New search copy";
     f.rows.find(row => row.id === edited.items[32].id).copy_updated_at = "2026-10-07T09:00:00.000Z";
-    const response = await f.route.PUT({ json: async () => ({ settings: edited.settings, items: [edited.items[32]], saveMode: "changed-only" }) });
+    const response = await f.route.PUT({ headers: new Headers(), json: async () => ({ settings: edited.settings, items: [edited.items[32]], saveMode: "changed-only" }) });
     assert.equal(response.status, 409);
     assert.match(response.body.error, /SYNC_COPY_STALE_EDIT_RELOAD/);
     assert.equal(f.calls.rpc.length, 0);
