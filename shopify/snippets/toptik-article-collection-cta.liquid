@@ -32,7 +32,8 @@
 
 {% if related_collection != blank %}
   {% assign available_products = related_collection.products | where: 'available', true %}
-  {% if article.handle == 'elal-baggage-size-weight' %}
+  {% if article.id == 634993737978 %}
+    {% assign related_collection_button = 'לכל דגמי הטרולי' %}
     {% comment %}Only verified examples within the guide's 115 cm sum. Never fall back to collection order. No additional all_products lookups.{% endcomment %}
     {% assign elal_brics = available_products | where: 'id', 15630631305466 %}
     {% assign elal_zephyr = available_products | where: 'id', 15402569400570 %}
