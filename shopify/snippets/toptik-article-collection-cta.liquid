@@ -1,0 +1,76 @@
+{% comment %}
+  Contextual collection CTA for article pages.
+
+  Priority:
+  1. A Shopify collection-reference metafield: custom.related_collection.
+  2. A safe title/handle fallback for the current luggage guides.
+
+  Articles that cannot be matched do not show a generic CTA. This keeps every
+  internal link relevant for readers and search engines.
+{% endcomment %}
+
+{% assign related_collection = article.metafields.custom.related_collection.value %}
+{% assign related_collection_label = '' %}
+{% assign related_collection_button = '' %}
+{% assign related_collection_copy = '' %}
+
+{% if related_collection != blank %}
+  {% assign related_collection_label = related_collection.title %}
+  {% assign related_collection_button = 'לכל הדגמים בקטגוריה' %}
+  {% assign related_collection_copy = 'רוצים להשוות בין אפשרויות נוספות? עברו לקטגוריה המלאה ובחרו את הדגם, הגודל והצבע שמתאימים לכם.' %}
+{% elsif article.title contains 'טרולי' or article.handle contains 'טרולי' %}
+  {% assign related_collection = collections['טרולי-carry-on'] %}
+  {% assign related_collection_label = 'טרולי ו־Carry-on' %}
+  {% assign related_collection_button = 'לכל דגמי הטרולי ו־Carry-on' %}
+  {% assign related_collection_copy = 'השוו בין דגמי טרולי וכבודת יד נוספים, בגדלים ובצבעים הזמינים עכשיו ב־TopTik.' %}
+{% elsif article.title contains 'מזווד' or article.handle contains 'מזווד' %}
+  {% assign related_collection = collections['מזוודות'] %}
+  {% assign related_collection_label = 'מזוודות' %}
+  {% assign related_collection_button = 'לכל המזוודות' %}
+  {% assign related_collection_copy = 'השוו בין מזוודות נוספות, גדלים, צבעים ומותגים הזמינים עכשיו ב־TopTik.' %}
+{% endif %}
+
+{% if related_collection != blank %}
+  {% assign available_products = related_collection.products | where: 'available', true %}
+  {% if article.handle == 'elal-baggage-size-weight' %}
+    {% comment %}Only verified examples within the guide's 115 cm sum. Never fall back to collection order. No additional all_products lookups.{% endcomment %}
+    {% assign elal_brics = available_products | where: 'id', 15630631305466 %}
+    {% assign elal_zephyr = available_products | where: 'id', 15402569400570 %}
+    {% assign available_products = elal_brics | concat: elal_zephyr %}
+  {% endif %}
+  <section class="toptik-article-collection" dir="rtl" aria-labelledby="toptik-related-collection-title">
+    <div class="toptik-article-collection__intro">
+      <h2 id="toptik-related-collection-title">גלו עוד דגמי {{ related_collection_label }}</h2>
+      <p>{{ related_collection_copy }}</p>
+    </div>
+
+    {% if available_products.size > 0 %}
+      <ul class="toptik-article-collection__products" role="list">
+        {% for product in available_products limit: 3 %}
+          <li class="toptik-article-collection__product">
+            <a href="{{ product.url }}" class="toptik-article-collection__product-link">
+              {% if product.featured_image != blank %}
+                <span class="toptik-article-collection__image-wrap">
+                  <img
+                    src="{{ product.featured_image | image_url: width: 480 }}"
+                    srcset="{{ product.featured_image | image_url: width: 240 }} 240w, {{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 480 }} 480w"
+                    sizes="(max-width: 749px) 42vw, 220px"
+                    alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                    width="{{ product.featured_image.width }}"
+                    height="{{ product.featured_image.height }}"
+                    loading="lazy">
+                </span>
+              {% endif %}
+              <span class="toptik-article-collection__product-title">{{ product.title }}</span>
+              <span class="toptik-article-collection__price">{{ product.price | money }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <a class="btn toptik-article-collection__button" href="{{ related_collection.url }}">
+      {{ related_collection_button }}
+    </a>
+  </section>
+{% endif %}
