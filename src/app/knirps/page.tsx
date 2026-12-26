@@ -4,7 +4,7 @@ import Link from "next/link";
 import { KnirpsFit } from "@/lib/editorial/KnirpsFit";
 import products from "@/lib/editorial/knirps-products.json";
 import stories from "@/lib/editorial/knirps-stories.json";
-import { isKnirpsT200Published } from "@/lib/editorial/knirps-availability";
+import { isKnirpsT200Published, isSalsaPublished } from "@/lib/editorial/knirps-availability";
 import styles from "@/components/editorial/Journal.module.css";
 import local from "./page.module.css";
 
@@ -24,8 +24,11 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function KnirpsPage() {
-  const t200Published = await isKnirpsT200Published();
-  const displayProducts = products.filter(product => product.sku !== "9532011000" || t200Published);
+  const [t200Published, salsaPublished] = await Promise.all([isKnirpsT200Published(), isSalsaPublished()]);
+  const displayProducts = products.filter(product =>
+    (product.sku !== "9532011000" || t200Published) &&
+    (product.sku !== "72011502" || salsaPublished)
+  );
   return <main className={styles.archive} dir="rtl"><div className={styles.archiveInner}>
     <nav className={styles.topline} aria-label="ניווט ראשי">
       <Link href="/carousel">גלריית TopTik</Link>
