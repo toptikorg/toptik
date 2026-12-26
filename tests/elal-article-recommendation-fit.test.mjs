@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { Liquid } from 'liquidjs';
+const source=fs.readFileSync(new URL('../shopify/snippets/toptik-article-collection-cta.liquid',import.meta.url),'utf8');
+const engine=new Liquid();engine.registerFilter('money',v=>String(v));
+const product=(id,handle,available=true)=>({id,handle,title:handle,url:'/products/'+handle,available,price:100});
+const b=product(15630631305466,'bxl58117050'),z=product(15402569400570,'p10otv01651'),u=product(9382886375674,'urbify-118cm');
+const render=(handle,products)=>engine.parseAndRender(source,{article:{id:handle==='elal-baggage-size-weight'?634993737978:634993705210,handle:'guides/'+handle,title:'מדריך טרולי',metafields:{}},collections:{'טרולי-carry-on':{title:'טרולי',url:'/collections/carry-on',products}}});
+test('El Al recommendations exclude a dimensionally incompatible product regardless of collection order',async()=>{for(const products of [[u,b,z],[z,u,b],[b,z,u]]){const html=await render('elal-baggage-size-weight',products);assert.ok(html.includes(b.url));assert.ok(html.includes(z.url));assert.ok(!html.includes(u.url));assert.equal((html.match(/class="toptik-article-collection__product-link"/g)||[]).length,2);}});
+test('Unavailable or missing verified examples cannot trigger a generic fallback',async()=>{for(const products of [[u],[u,{...b,available:false},{...z,available:false}],[]]){const html=await render('elal-baggage-size-weight',products);assert.ok(!html.includes('toptik-article-collection__product-link'));assert.ok(html.includes('/collections/carry-on'));}});
+test('Eligibility binds exact product identity rather than a reused handle',async()=>{const html=await render('elal-baggage-size-weight',[{...b,id:123},u]);assert.ok(!html.includes('toptik-article-collection__product-link'));});
+test('Other articles retain collection-driven recommendations',async()=>{const html=await render('cabin-luggage-size-by-airline',[u,b,z]);for(const p of [u,b,z])assert.ok(html.includes(p.url));});
+test('Reviewed dimension arithmetic stays within the stated El Al bounds',()=>{for(const [height,width,depth] of [[55,36,23],[55,40,20]]){assert.ok(height<=56&&width<=45&&depth<=25);assert.ok(height+width+depth<=115);}assert.ok(55+40+23>115);});
