@@ -1312,7 +1312,7 @@
 #toptik-ui-homepage .tt-featured-link img{width:100%;height:250px;object-fit:contain;background:#fff;border-radius:12px;}
 #toptik-ui-homepage .tt-featured-link h3{font-family:inherit;font-size:18px;line-height:1.4;font-weight:600;margin:16px 0 8px;color:var(--tt-ink);}
 #toptik-ui-homepage .tt-featured-price{font-size:18px;font-weight:600;margin:auto 0 8px;padding-top:8px;}
-#toptik-ui-homepage .tt-featured-action{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:16px;}
+#toptik-ui-homepage .tt-featured-action{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:16px;}#toptik-ui-homepage .tt-featured-note{font-size:16px;line-height:1.4;margin:0 0 8px;color:var(--tt-ink);}
 #toptik-ui-homepage .tt-featured-link:focus-visible,#toptik-ui-homepage .tt-service-line a:focus-visible{outline:2px solid var(--tt-ink);outline-offset:4px;}
 #toptik-ui-homepage .tt-newsletter{padding-block:26px;}
 #toptik-ui-homepage .tt-newsletter__inner{padding-block:0;gap:20px;}
@@ -1536,8 +1536,8 @@
  <h2 class="tt-h2" id="tt-featured-title">מוצרים נבחרים</h2>
  <div class="tt-featured-grid">
  {%- assign featured_groups = 'מזוודות|טרולי-carry-on|fashion-bags|wallets' | split: '|' -%}
- {%- assign featured_ids = '|' -%}
- {%- for group in featured_groups -%}
+ {%- assign featured_ids = '|' -%}{%- assign pinned_first = '' -%}{%- assign pinned_all = '' -%}{%- assign pinned_handles = 'bah08450001|bah08450006' | split: '|' -%}{%- for pinned_handle in pinned_handles -%}{%- assign pinned = all_products[pinned_handle] -%}{%- if pinned.available and pinned.featured_image != blank -%}{%- assign pinned_variant = pinned.selected_or_first_available_variant -%}{%- capture pinned_card -%}<article class="tt-featured-card" data-product-id="{{ pinned.id }}" data-group="{{ featured_groups[1] | escape }}"><a href="{{ pinned.url }}?variant={{ pinned_variant.id }}" class="tt-featured-link">{{ pinned.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '240,360,600', sizes: '(max-width: 700px) 45vw, 300px', alt: pinned.title }}<h3>{{ pinned.title | escape }}</h3><p class="tt-featured-note">תא קדמי למחשב, שולפים בלי לפתוח את המזוודה</p><p class="tt-featured-price">{{ pinned_variant.price | money_with_currency }}</p><span class="tt-featured-action">לפרטים ורכישה</span></a></article>{%- endcapture -%}{%- if pinned_first == '' -%}{%- assign pinned_first = pinned_card -%}{%- endif -%}{%- assign pinned_all = pinned_all | append: pinned_card -%}{%- endif -%}{%- endfor -%}
+ {%- for group in featured_groups -%}{%- if group contains 'carry-on' and pinned_first != '' -%}{{ pinned_first }}{%- continue -%}{%- endif -%}
   {%- for product in collections[group].products -%}
    {%- assign product_key = product.id | prepend: '|' | append: '|' -%}
    {%- if product.available and product.featured_image != blank -%}
@@ -1560,7 +1560,7 @@
  </div>
 
  <template data-featured-pool>
- {%- for group in featured_groups -%}
+ {%- for group in featured_groups -%}{%- if group contains 'carry-on' and pinned_all != '' -%}{{ pinned_all }}{%- continue -%}{%- endif -%}
   {%- for product in collections[group].products limit: 50 -%}
    {%- if product.available and product.featured_image != blank -%}
     {%- assign variant = product.selected_or_first_available_variant -%}
