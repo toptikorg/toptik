@@ -2,8 +2,8 @@ import type { FieldGuide } from "./field-topics";
 
 // Premium travellers: searches seen in Search Console for these addresses and
 // in Google autocomplete (IL, 2026-12-19). Product facts come from store pages.
-export type PremiumPick = { need: string; label: string; handle: string };
-export type PremiumGuide = FieldGuide & { picksHeading: string; picks: readonly PremiumPick[]; sources?: readonly string[] };
+export type PremiumPick = { need: string; label: string; handle: string; note?: string };
+export type PremiumGuide = FieldGuide & { picksHeading: string; picksIntro?: string; picksFirst?: boolean; picks: readonly PremiumPick[]; sources?: readonly string[] };
 
 const pick = {
   porsche: { label: "טרולי Porsche Design Roadster 55 ס״מ, שחור מבריק", handle: "ori05500-909" },
@@ -14,6 +14,7 @@ const pick = {
   taorminaPocket: { label: "טרולי Bric’s Taormina 55 ס״מ עם כיס קדמי, שחור", handle: "bah08450001" },
   taorminaLarge: { label: "מזוודה Bric’s Taormina 82 ס״מ, שחור", handle: "bah08454-001" },
   pilot: { label: "תיק פיילוט Bric’s X-Collection, שחור", handle: "bxl38124101" },
+  xCollection: { label: "טרולי Bric’s X-Collection 55 ס״מ, כחול אוקיינוס", handle: "bxl58117050" },
   volterra: { label: "תיק גב מעור Bric’s Volterra, Tobacco", handle: "boo05956003" },
   rimowaSilver: { label: "תיק עסקים מאלומיניום RIMOWA, כסוף", handle: "rimowa-aluminum-business-case-silver" },
   rimowaBronze: { label: "תיק עסקים מאלומיניום RIMOWA, ברונזה", handle: "rimowa-aluminum-business-case-bronze" },
@@ -21,6 +22,9 @@ const pick = {
   mandarinaBackpack: { label: "תיק גב מעור Mandarina Duck Mellow Leather FZT51, Warm Taupe", handle: "p10fzt51a28" },
   mandarinaLuggage: { label: "מזוודה Mandarina Duck Logoduck+ 75 ס״מ, כסוף", handle: "p10szv33466" },
 } as const;
+
+// El Al limits a cabin trolley to 115 cm in total (store guide elal-baggage-size-weight).
+const aboveElAl = (total: number) => `סכום המידות ${total} ס״מ, מעל המגבלה של 115 ס״מ באל על`;
 
 export const premiumNeeds: Readonly<Record<string, PremiumGuide>> = {
   "luxury-suitcases-compared": {
@@ -67,7 +71,9 @@ export const premiumNeeds: Readonly<Record<string, PremiumGuide>> = {
       { heading: "יותר משקל מותר, ומה עם המידות?", text: ["גם כשמותר 32 ק״ג, המידות מוגבלות. מזוודה גדולה של 75 ס״מ קלה יותר להרמה ממזוודה ענקית מלאה. שתי מזוודות בינוניות נוחות יותר מאחת גדולה, במיוחד עם נהג שמחכה בחוץ ותא מטען של רכב רגיל."] },
     ],
     picksHeading: "מה מתאים לנסיעה במחלקת עסקים?",
-    picks: [{ need: "מחשב ומסמכים נשלפים בעמידה", ...pick.taorminaPocket }, { need: "ישר מהמטוס לפגישה", ...pick.pilot }, { need: "תיק מחשב מעור, עד 13 אינץ׳", ...pick.mandarinaWork }, { need: "תיק מסמכים מאלומיניום", ...pick.rimowaBronze }, { need: "טרולי עם קו של רכב ספורט", ...pick.porsche }, { need: "מזוודה לחופשה שאחרי הפגישות", ...pick.bellagioMedium }],
+    picksFirst: true,
+    picksIntro: "כשעובדים בטיסה וממשיכים מהשדה לפגישה, המחשב והמסמכים צריכים להיות בהישג יד, והבגדים בטרולי נפרד.",
+    picks: [{ need: "תיק מחשב מעור, עד 13 אינץ׳", ...pick.mandarinaWork }, { need: "ישר מהמטוס לפגישה", ...pick.pilot }, { need: "טרולי עם קו של רכב ספורט", ...pick.porsche, note: aboveElAl(116) }, { need: "מחשב ומסמכים נשלפים בעמידה", ...pick.taorminaPocket, note: aboveElAl(117) }, { need: "טרולי רך לטיסה באל על", ...pick.xCollection, note: "סכום המידות 114 ס״מ" }, { need: "תיק מסמכים מאלומיניום", ...pick.rimowaBronze }, { need: "מזוודה לחופשה שאחרי הפגישות", ...pick.bellagioMedium }],
     skus: ["BAH08450001", "ORI05500.909", "P10MWT04001"], guide: "matmid-status-travel-planning", more: "הנוסע המתמיד של אל על לפי מעמד",
     sources: ["https://www.emirates.com/us/english/before-you-fly/baggage/checked-baggage/", "https://www.emirates.com/us/english/experience/our-lounges/paid-lounge-access/"],
   },
@@ -88,7 +94,9 @@ export const premiumNeeds: Readonly<Record<string, PremiumGuide>> = {
       { heading: "מה לשים בתיק לפני הכניסה?", text: ["דרכון, כרטיס עלייה למטוס וכרטיס המועדון בכיס אחד. מטען, אוזניות ומשקפיים בכיס שני. תיק גב מעור קטן או טרולי עם כיס קדמי מאפשרים לשבת בלי לפרוק הכול על השולחן."] },
     ],
     picksHeading: "מה לוקחים לטרקלין?",
-    picks: [{ need: "טרולי שפותחים רק מקדימה", ...pick.taorminaPocket }, { need: "ידיים פנויות לקפה", ...pick.volterra }, { need: "מחשב בתיק גב מעור", ...pick.mandarinaBackpack }, { need: "זוג שמחפש טרולי קלאסי", ...pick.bellagioCabin }, { need: "תיק קטן לדרכון ולטלפון", ...pick.bellagioLegacy }],
+    picksFirst: true,
+    picksIntro: "בטרקלין מוציאים מחשב, מטען ודרכון. כשהם בתיק נפרד, הטרולי נשאר סגור לידכם.",
+    picks: [{ need: "מחשב בתיק גב מעור", ...pick.mandarinaBackpack }, { need: "ידיים פנויות לקפה", ...pick.volterra }, { need: "טרולי רך לטיסה באל על", ...pick.xCollection, note: "סכום המידות 114 ס״מ" }, { need: "טרולי שפותחים רק מקדימה", ...pick.taorminaPocket, note: aboveElAl(117) }, { need: "זוג שמחפש טרולי קלאסי", ...pick.bellagioCabin, note: aboveElAl(116) }, { need: "תיק קטן לדרכון ולטלפון", ...pick.bellagioLegacy }],
     skus: ["BAH08450001", "BOO05956003", "BBG38301014"], guide: "airport-lounge-access-guide", more: "איך יודעים לאיזה טרקלין להיכנס",
     sources: ["https://memberhelp.prioritypass.com/en-GB/support/our-lounges/can-i-take-guests-into-the-lounge"],
   },
