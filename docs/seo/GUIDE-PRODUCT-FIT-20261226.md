@@ -26,7 +26,7 @@ In liters article 634994327802, the linked P10OUV24-A89-TU product says 32.5 lit
 
 > **32.5 ליטר, או 36.5 ליטר בהרחבה:** Mandarina Duck Logoduck+ Metal הקשיחה היא דוגמה לטרולי קומפקטי. הנפח שלה נמוך מטווח 40 עד 48 ליטר. בדקו בנפרד את המידות המותרות בכרטיס לפני הטיסה.
 
-Keep its exact existing product link. Retain Zephyr separately as a soft-trolley option without attributing a volume not verified in its product specification. No other volume table or recommendation changed. Source for exact Logoduck variant is current Shopify product body; an exact current manufacturer page for this discontinued color was not found. The proposal is not a live article save.
+Keep its exact existing product link. Retain Zephyr separately as a soft-trolley option without attributing a volume not verified in its product specification. No other volume table or recommendation changed. Source for exact Logoduck variant is current Shopify product body; an exact current manufacturer page for this color was not found. The proposal is not a live article save.
 
 ## QA, rollback and release gate
 
