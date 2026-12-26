@@ -13,8 +13,9 @@ const storeUrl = (path: string) => `https://www.toptik.co.il/${path}`;
 function PremiumPicks({ guide }: { guide: PremiumGuide }) {
   return <section>
     <h2>{guide.picksHeading}</h2>
+    {guide.picksIntro && <p>{guide.picksIntro}</p>}
     <ul>{guide.picks.map((item) => <li key={item.handle}>
-      {item.need}: <EditorialProductLink href={storeUrl(`products/${item.handle}`)}>{item.label}</EditorialProductLink>
+      {item.need}: <EditorialProductLink href={storeUrl(`products/${item.handle}`)} note={item.note}>{item.label}</EditorialProductLink>
     </li>)}</ul>
   </section>;
 }
@@ -81,8 +82,8 @@ export const premiumArticles: readonly GalleryArticle[] = [luxuryArticle, ...sto
   const guide = premiumNeeds[article.slug];
   return guide ? {
     ...article, title: guide.title, description: guide.description, standfirst: guide.intro,
-    updatedAt: article.slug === "travel-concierge-how-to" ? "2026-12-20" : "2026-12-19", readingMinutes: guideReadingMinutes(guide), sourceUrls: guide.sources ?? article.sourceUrls,
-    content: <GuideBody guide={guide} media={<PremiumPicks guide={guide} />}>
+    updatedAt: guide.picksFirst ? "2026-12-26" : article.slug === "travel-concierge-how-to" ? "2026-12-20" : "2026-12-19", readingMinutes: guideReadingMinutes(guide), sourceUrls: guide.sources ?? article.sourceUrls,
+    content: <GuideBody guide={guide} mediaFirst={guide.picksFirst} media={<PremiumPicks guide={guide} />}>
       {article.slug === "travel-concierge-how-to" && <BellagioFilm heading="המזוודה שמגיעה איתכם למלון" text="הנהג הוזמן והשולחן שמור. כך נראית מקרוב Bric’s Bellagio בצבע קרם, מזוודה של 70.5 ס״מ עם גימורי עור, לשבוע של חופשה." />}
       <PremiumStore />
       <p>תנאי כרטיסים, תעריפים והטבות משתנים. בדקו אותם מול הספק לפני ההזמנה.</p>

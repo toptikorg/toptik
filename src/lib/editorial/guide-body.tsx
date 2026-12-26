@@ -11,7 +11,7 @@ export function guideReadingMinutes(guide: FieldGuide) {
 }
 
 /** Answer first, then comparison, products and practical checks. */
-export function GuideBody({ guide, media, children }: { guide: FieldGuide; media?: ReactNode; children?: ReactNode }) {
+export function GuideBody({ guide, media, mediaFirst, children }: { guide: FieldGuide; media?: ReactNode; mediaFirst?: boolean; children?: ReactNode }) {
   return <div dir="rtl" style={{ textAlign: "right" }}>
     <p><strong>בקצרה:</strong> {guide.short}</p>
     {guide.sections.map((section, index) => <Fragment key={section.heading}>
@@ -21,8 +21,9 @@ export function GuideBody({ guide, media, children }: { guide: FieldGuide; media
         {section.table && <SearchGuideTable {...section.table} />}
         {section.list && <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
       </section>
+      {index === 0 && mediaFirst && media}
       {index === 0 && <ArticleProductCards skus={guide.skus} />}
-      {index === 0 && media}
+      {index === 0 && !mediaFirst && media}
     </Fragment>)}
     <p>פרטי המוצרים נלקחו מדפי החנות ב־19 בדצמבר 2026. בדקו את המפרט של הצבע שבחרתם לפני ההזמנה.</p>
     {guide.collection && <p><a href={guide.collection.href}>{guide.collection.label}</a></p>}

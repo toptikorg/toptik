@@ -3,12 +3,13 @@ import type { ReactNode } from 'react';
 import { storeHandle } from '@/lib/editorial/product-reference-core';
 import { resolveArticleProduct, resolveArticleHero } from '@/lib/editorial/product-reference';
 
-export async function EditorialProductLink({ href, children }: { href: string; children: ReactNode }) {
+export async function EditorialProductLink({ href, children, note }: { href: string; children: ReactNode; note?: string }) {
   const handle = storeHandle(href);
   if (!handle) return <a href={href}>{children}</a>;
   const result = await resolveArticleProduct(handle);
   if (!result.product) return <span>הדוגמה אינה זמינה כרגע לרכישה</span>;
-  if (!result.replaced) return <a href={href}>{children}</a>;
+  // A size note describes this exact model, so a replacement must never inherit it.
+  if (!result.replaced) return <><a href={href}>{children}</a>{note && `. ${note}`}</>;
   return <a href={`https://www.toptik.co.il/products/${encodeURIComponent(result.product.handle)}`}>דוגמה זמינה נוספת: {result.product.title}</a>;
 }
 
