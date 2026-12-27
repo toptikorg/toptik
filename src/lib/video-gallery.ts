@@ -21,6 +21,216 @@ export type GalleryVideo = {
 
 export const galleryVideos: readonly GalleryVideo[] = [
   {
+    "slug": "biz2go-laptop-fit",
+    "file": "biz2go-laptop-fit",
+    "title": "מה מודדים כשהמחשב בתוך כיסוי? | Samsonite Biz2Go",
+    "seoTitle": "מה מודדים כשהמחשב בתוך כיסוי? | Samsonite Biz2Go | טופ תיק",
+    "seoDescription": "רוחב, עומק ועובי עם הכיסוי יעזרו לבדוק התאמה לתא המרופד. גודל המסך לבדו לא מספיק. תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go, שחור.",
+    "liveCopy": [
+      "רוחב, עומק ועובי עם הכיסוי יעזרו לבדוק התאמה לתא המרופד. גודל המסך לבדו לא מספיק."
+    ],
+    "eyebrow": "תיק למחשב 15.6 אינץ׳ עם כיסוי",
+    "description": "רוחב, עומק ועובי עם הכיסוי יעזרו לבדוק התאמה לתא המרופד. גודל המסך לבדו לא מספיק.",
+    "transcript": "מחשב עם כיסוי צריך מקום שמתאים לו. ביז טו גו של סמסונייט כולל תא מרופד למחשב עד 15.6 אינץ׳. לפני שבוחרים, בודקים גם את מידות המחשב בפועל, ולא רק את גודל המסך. לפרטי הדגם ולרכישה, בטופ תיק.",
+    "durationSeconds": 19,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "תיק גב למחשב 15.6 אינץ׳ Samsonite Biz2Go, שחור",
+        "url": "https://www.toptik.co.il/products/samsonite-biz2go-15-6-black-ki109005"
+      }
+    ]
+  },
+  {
+    "slug": "c-lite-75-empty-weight",
+    "file": "c-lite-75-empty-weight",
+    "title": "כמה משקל נשאר לאריזה? | Samsonite C-Lite",
+    "seoTitle": "כמה משקל נשאר לאריזה? | Samsonite C-Lite | טופ תיק",
+    "seoDescription": "המזוודה הריקה שוקלת 2.8 ק״ג. החסירו את המשקל הזה מהמכסה בכרטיס לפני שמתחילים לארוז. מזוודה 75 ס״מ Samsonite C-Lite, שחור.",
+    "liveCopy": [
+      "המזוודה הריקה שוקלת 2.8 ק״ג. החסירו את המשקל הזה מהמכסה בכרטיס לפני שמתחילים לארוז."
+    ],
+    "eyebrow": "משקל מזוודה ריקה 75 ס״מ",
+    "description": "המזוודה הריקה שוקלת 2.8 ק״ג. החסירו את המשקל הזה מהמכסה בכרטיס לפני שמתחילים לארוז.",
+    "transcript": "לפני שממלאים מזוודה גדולה כדאי לבדוק כמה היא שוקלת כשהיא ריקה. סי לייט של סמסונייט בגודל 75 סנטימטרים שוקלת שני קילוגרמים ו־800 גרם לפי המפרט. את מגבלת המשקל של הכרטיס בודקים בנפרד. לפרטים ולרכישה, בטופ תיק.",
+    "durationSeconds": 21,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "מזוודה 75 ס״מ Samsonite C-Lite, שחור",
+        "url": "https://www.toptik.co.il/products/samsonite-c-lite-75-black-s209004"
+      }
+    ]
+  },
+  {
+    "slug": "intuo-expansion-depth",
+    "file": "intuo-expansion-depth",
+    "title": "מה משתנה כשפותחים את ההרחבה? | Samsonite Intuo 55",
+    "seoTitle": "מה משתנה כשפותחים את ההרחבה? | Samsonite Intuo 55 | טופ תיק",
+    "seoDescription": "העומק גדל מ־20 ל־23 ס״מ. בדקו את מגבלת הכבודה בכרטיס לפי המצב שבו תטוסו. טרולי 55 ס״מ מתרחב Samsonite Intuo, שחור.",
+    "liveCopy": [
+      "העומק גדל מ־20 ל־23 ס״מ. בדקו את מגבלת הכבודה בכרטיס לפי המצב שבו תטוסו."
+    ],
+    "eyebrow": "עומק טרולי מתרחב",
+    "description": "העומק גדל מ־20 ל־23 ס״מ. בדקו את מגבלת הכבודה בכרטיס לפי המצב שבו תטוסו.",
+    "transcript": "טרולי מתרחב נותן עוד מקום, אבל ההרחבה משנה גם את המידות. באינטואו הרגיל של סמסונייט, העומק עולה מ־20 ל־23 סנטימטרים. לפני הטיסה, משווים את המידה במצב שבו נוסעים למגבלה של הכרטיס. לפרטי הדגם ולרכישה, בטופ תיק.",
+    "durationSeconds": 21,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "טרולי 55 ס״מ מתרחב Samsonite Intuo, שחור",
+        "url": "https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001"
+      }
+    ]
+  },
+  {
+    "slug": "intuo-easy-access-choice",
+    "file": "intuo-easy-access-choice",
+    "title": "צריך להוציא מחשב בדרך? | Samsonite Intuo Easy Access",
+    "seoTitle": "צריך להוציא מחשב בדרך? | Samsonite Intuo Easy Access | טופ תיק",
+    "seoDescription": "התא הקדמי מאפשר להגיע למחשב בנפרד. כדאי לבדוק גם את עומק הטרולי לפני הטיסה. טרולי 55 ס״מ Easy Access Samsonite Intuo, שחור.",
+    "liveCopy": [
+      "התא הקדמי מאפשר להגיע למחשב בנפרד. כדאי לבדוק גם את עומק הטרולי לפני הטיסה."
+    ],
+    "eyebrow": "טרולי עם גישה קדמית למחשב",
+    "description": "התא הקדמי מאפשר להגיע למחשב בנפרד. כדאי לבדוק גם את עומק הטרולי לפני הטיסה.",
+    "transcript": "כשנוסעים עם מחשב, כדאי לבדוק גם איך מגיעים אליו בדרך. באינטואו איזי אקסס של סמסונייט יש תא קדמי למחשב. זה דגם שונה מהאינטואו הרגיל, וגם העומק שלו שונה. בדקו את המידות לפני הטיסה. לפרטי הדגם ולרכישה, בטופ תיק.",
+    "durationSeconds": 21,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "טרולי 55 ס״מ Easy Access Samsonite Intuo, שחור",
+        "url": "https://www.toptik.co.il/products/samsonite-intuo-55-easy-access-black-kl909005"
+      }
+    ]
+  },
+  {
+    "slug": "volterra-three-compartments",
+    "file": "volterra-three-compartments",
+    "title": "מה כדאי לשמור בתא עם רוכסן? | Bric’s Volterra",
+    "seoTitle": "מה כדאי לשמור בתא עם רוכסן? | Bric’s Volterra | טופ תיק",
+    "seoDescription": "אפשר להפריד מסמכים מחפצים קטנים בשלושת התאים ולשמור את מה שחשוב בתא הסגור. תיק גב מעור Bric’s Volterra בצבע Tobacco.",
+    "liveCopy": [
+      "אפשר להפריד מסמכים מחפצים קטנים בשלושת התאים ולשמור את מה שחשוב בתא הסגור."
+    ],
+    "eyebrow": "תיק גב עם שלושה תאים",
+    "description": "אפשר להפריד מסמכים מחפצים קטנים בשלושת התאים ולשמור את מה שחשוב בתא הסגור.",
+    "transcript": "כשבוחרים תיק גב, כדאי להסתכל גם על החלוקה הפנימית. וולטרה של בריקס כולל שלושה תאים, ובהם תא עם רוכסן. לפני הקנייה, חושבים אילו פריטים רוצים להפריד ואילו צריכים להיות נגישים. לתמונות ולפרטי הדגם, בטופ תיק.",
+    "durationSeconds": 18,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "תיק גב מעור Bric’s Volterra בצבע Tobacco",
+        "url": "https://www.toptik.co.il/products/boo05956003"
+      }
+    ]
+  },
+  {
+    "slug": "xcollection-55-front-pockets",
+    "file": "xcollection-55-front-pockets",
+    "title": "איך מוצאים את הכבל בלי לפרוק? | Bric’s X-Collection 55",
+    "seoTitle": "איך מוצאים את הכבל בלי לפרוק? | Bric’s X-Collection 55 | טופ תיק",
+    "seoDescription": "שני כיסים קדמיים עם רוכסן מאפשרים להפריד את הכבל מחפצים קטנים אחרים. טרולי עלייה למטוס Bric's X-Collection 55 ס\"מ, שחור.",
+    "liveCopy": [
+      "שני כיסים קדמיים עם רוכסן מאפשרים להפריד את הכבל מחפצים קטנים אחרים."
+    ],
+    "eyebrow": "טרולי עם שני כיסים קדמיים",
+    "description": "שני כיסים קדמיים עם רוכסן מאפשרים להפריד את הכבל מחפצים קטנים אחרים.",
+    "transcript": "לפני שסוגרים טרולי, כדאי לחשוב מה עוד נצטרך בדרך. באקס קולקשן השחור של בריקס יש שני כיסים קדמיים עם רוכסן. זו אפשרות להפריד פריטים קטנים מהאריזה הראשית. בתמונות אפשר לבדוק את המבנה לפני הבחירה. לפרטי הדגם ולרכישה, בטופ תיק.",
+    "durationSeconds": 20,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "טרולי עלייה למטוס Bric's X-Collection 55 ס\"מ, שחור",
+        "url": "https://www.toptik.co.il/products/bxl58117-101"
+      }
+    ]
+  },
+  {
+    "slug": "logoduck-silver-packing-division",
+    "file": "logoduck-silver-packing-division",
+    "title": "איך שומרים על סדר כשפותחים את הטרולי? | Mandarina Duck Logoduck+",
+    "seoTitle": "איך שומרים על סדר כשפותחים את הטרולי? | Mandarina Duck Logoduck+ | טופ תיק",
+    "seoDescription": "השתמשו ברצועות לקיבוע הבגדים ובמחיצה להפרדה בין שני הצדדים. טרולי מתרחב Mandarina Duck Logoduck+ SZV24 בצבע כסוף.",
+    "liveCopy": [
+      "השתמשו ברצועות לקיבוע הבגדים ובמחיצה להפרדה בין שני הצדדים."
+    ],
+    "eyebrow": "חלוקה פנימית בטרולי",
+    "description": "השתמשו ברצועות לקיבוע הבגדים ובמחיצה להפרדה בין שני הצדדים.",
+    "transcript": "לפני שסוגרים טרולי, כדאי לחשוב איך מחלקים את האריזה. בלוגו דאק פלאס הכסוף של מנדרינה דאק יש חלוקה פנימית, מחיצה ורצועות קיבוע. בתמונות אפשר לבדוק אם הסידור הזה מתאים לדרך שבה אורזים. לפרטי הדגם ולרכישה, בטופ תיק.",
+    "durationSeconds": 21,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "טרולי מתרחב Mandarina Duck Logoduck+ SZV24 בצבע כסוף",
+        "url": "https://www.toptik.co.il/products/%D7%98%D7%A8%D7%95%D7%9C%D7%99-%D7%9B%D7%97%D7%95%D7%9C-logoduck-m"
+      }
+    ]
+  },
+  {
+    "slug": "mellow-fzt51-everyday-organization",
+    "file": "mellow-fzt51-everyday-organization",
+    "title": "מה כדאי להשאיר בהישג יד? | Mandarina Duck FZT51",
+    "seoTitle": "מה כדאי להשאיר בהישג יד? | Mandarina Duck FZT51 | טופ תיק",
+    "seoDescription": "הקצו כיס קבוע לפריטים קטנים ובדקו את התא המרופד מול מידות המחשב. תיק גב Mandarina Duck Mellow Leather FZT51 בצבע Warm Taupe.",
+    "liveCopy": [
+      "הקצו כיס קבוע לפריטים קטנים ובדקו את התא המרופד מול מידות המחשב."
+    ],
+    "eyebrow": "תיק גב לעבודה עם תא מחשב",
+    "description": "הקצו כיס קבוע לפריטים קטנים ובדקו את התא המרופד מול מידות המחשב.",
+    "transcript": "בתיק גב לעבודה, לא מספיק שיהיה מקום. כדאי לבדוק מה צריך להיות נגיש במהלך היום. מלו לדר של מנדרינה דאק, דגם FZT51, כולל כיסים ותא מחשב מרופד. בדקו התאמה לציוד האישי. לפרטים ולרכישה, בטופ תיק.",
+    "durationSeconds": 20,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "תיק גב Mandarina Duck Mellow Leather FZT51 בצבע Warm Taupe",
+        "url": "https://www.toptik.co.il/products/p10fzt51a28"
+      }
+    ]
+  },
+  {
+    "slug": "mellow-fzta7-travel-connection",
+    "file": "mellow-fzta7-travel-connection",
+    "title": "איך מפנים יד בדרך לרכבת? | Mandarina Duck FZTA7",
+    "seoTitle": "איך מפנים יד בדרך לרכבת? | Mandarina Duck FZTA7 | טופ תיק",
+    "seoDescription": "בדקו איך השרוול בגב התיק מתיישב על ידית הטרולי שלכם לפני היציאה. תיק גב Mandarina Duck Mellow Leather FZTA7 בצבע Espresso.",
+    "liveCopy": [
+      "בדקו איך השרוול בגב התיק מתיישב על ידית הטרולי שלכם לפני היציאה."
+    ],
+    "eyebrow": "חיבור תיק גב לידית טרולי",
+    "description": "בדקו איך השרוול בגב התיק מתיישב על ידית הטרולי שלכם לפני היציאה.",
+    "transcript": "כשנוסעים עם תיק גב וטרולי, כדאי לבדוק גם את החיבור ביניהם. מלו לדר של מנדרינה דאק, דגם FZTA7, כולל רצועת חיבור למזוודה. לפני הנסיעה, בודקים התאמה לידית של המזוודה האישית. לפרטים ולרכישה, בטופ תיק.",
+    "durationSeconds": 20,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "תיק גב Mandarina Duck Mellow Leather FZTA7 בצבע Espresso",
+        "url": "https://www.toptik.co.il/products/p10fzta7b01"
+      }
+    ]
+  },
+  {
+    "slug": "c-lite-86-size-before-trip",
+    "file": "c-lite-86-size-before-trip",
+    "title": "האם המזוודה תיכנס לתא המטען? | Samsonite C-Lite",
+    "seoTitle": "האם המזוודה תיכנס לתא המטען? | Samsonite C-Lite | טופ תיק",
+    "seoDescription": "השוו את מידות המזוודה, 86 על 58 על 36 ס״מ, גם לפתח תא המטען ברכב. מזוודה 86 ס״מ Samsonite C-Lite, לבנדר.",
+    "liveCopy": [
+      "השוו את מידות המזוודה, 86 על 58 על 36 ס״מ, גם לפתח תא המטען ברכב."
+    ],
+    "eyebrow": "מידות מזוודה 86 ס״מ",
+    "description": "השוו את מידות המזוודה, 86 על 58 על 36 ס״מ, גם לפתח תא המטען ברכב.",
+    "transcript": "כשבוחרים מזוודה גדולה במיוחד, כדאי לבדוק יותר מהנפח. סי לייט של סמסונייט בגודל 86 סנטימטרים מיועדת למי שצריך מקום רב. לפני ההזמנה, בודקים את כל המידות ואת תנאי הכבודה בכרטיס. לפרטי הדגם ולרכישה, בטופ תיק.",
+    "durationSeconds": 21,
+    "firstPublishedOn": "2026-12-27",
+    "products": [
+      {
+        "name": "מזוודה 86 ס״מ Samsonite C-Lite, לבנדר",
+        "url": "https://www.toptik.co.il/products/samsonite-c-lite-86-lavender-s281006"
+      }
+    ]
+  },
+  {
     slug: "brics-bellagio-suitcase-close-up",
     file: "07-bellagio-suitcase",
     firstPublishedOn: "2026-12-20",
