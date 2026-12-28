@@ -143,3 +143,22 @@ test('the actual sports-bag publication shape supports SKU-less colors without i
   p.images[0].variant_ids.push(p.variants[1].id);
   assert.deepEqual(project([p]),[],'a shared color association is ambiguous even with a second distinct cover');
 });
+
+
+test('live QA regression: automatic card keeps the exact single-variant title, including a non-color dash', () => {
+  const product=single();
+  product.id=15736309055738;
+  product.handle='tt-gallery-qa-20261225';
+  product.title='מוצר בדיקה זמני – לא למכירה';
+  product.vendor='TopTik QA';
+  product.variants=[{id:69271765451002,sku:'TT-QA-GALLERY-20261225',title:'Default Title'}];
+  product.images=[{id:1,src:'https://cdn.shopify.com/s/files/1/0622/8082/7130/files/icon.png?v=1798224186',variant_ids:[]}];
+  const index=completeIndex([product]);
+  const projected=appendNewPublishedStoreProducts([],index);
+  assert.equal(projected.length,1);
+  const classified=applyStoreClassification(projected,index);
+  assert.equal(classified[0].title,product.title);
+  assert.equal(classified[0].coverImageAlt,product.title);
+  assert.equal(classified[0].shopifyLink.variantId,'69271765451002');
+  assert.equal(classified[0].catalogNumber,'TT-QA-GALLERY-20261225');
+});
