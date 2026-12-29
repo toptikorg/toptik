@@ -1,4 +1,4 @@
-import { upgradeQueueRegressionFixture } from './helpers/queue-failure-streak-regression-upgrade.mjs';
+import { upgradeQueueRegressionFixture, queueUpgradeRegression } from './helpers/queue-failure-streak-regression-upgrade.mjs';
 // Queue priority: real work and recovery are claimed before the daily safety sweep,
 // the sweep never demotes or resets waiting rows, and routine rows cannot starve.
 // Real queue migrations on an offline PGlite engine (required); no network.
@@ -66,9 +66,10 @@ test('the sweep wakes finished rows as routine and never touches waiting or proc
   for (const p of [done, review, waiting, repair, busy]) await one(db, "select toptik_media_private.enqueue($1,'{}'::jsonb)", [p]);
   await set(db, done, { status: 'done' }); await set(db, review, { status: 'review', last_error: 'MEDIA_REVIEW_REQUIRED' });
   await set(db, repair, { last_error: 'MEDIA_STORAGE_OBJECT_NOT_READABLE_REPAIR_NEEDED' }); await set(db, busy, { status: 'processing' });
-  const before = { waiting: await row(db, waiting), repair: await row(db, repair), busy: await row(db, busy) };
+  const before = { review: await row(db, review), waiting: await row(db, waiting), repair: await row(db, repair), busy: await row(db, busy) };
   await one(db, 'select public.recover_toptik_media_work()');
-  for (const p of [done, review]) { const r = await row(db, p); assert.equal(r.status, 'pending'); assert.equal(r.routine, true); assert.equal(r.last_error, null); }
+  for (const p of queueUpgradeRegression ? [done] : [done, review]) { const r = await row(db, p); assert.equal(r.status, 'pending'); assert.equal(r.routine, true); assert.equal(r.last_error, null); }
+  if (queueUpgradeRegression) assert.deepEqual(await row(db, review), before.review, 'the forward migration preserves review holds');
   assert.deepEqual(await row(db, waiting), before.waiting, 'real pending work is not demoted or re-timestamped');
   assert.deepEqual(await row(db, repair), before.repair, 'a storage-repair backoff is not reset by the sweep');
   assert.deepEqual(await row(db, busy), before.busy, 'a processing claim is untouched');
