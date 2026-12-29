@@ -11,6 +11,7 @@ import { COMPACT_CARD_MEDIA } from "@/lib/carousel/trim-src";
 import { GalleryContentSections } from "@/components/carousel/GalleryContentSections";
 import { CarouselStoreIndex } from "@/components/carousel/CarouselStoreIndex";
 import { CarouselBuyerNeeds } from "@/components/carousel/CarouselBuyerNeeds";
+import { BellagioLifestyle } from "@/components/carousel/BellagioLifestyle";
 import { SecridFinishComparison } from "@/components/carousel/SecridFinishComparison";
 import { getPublicCarouselPayload } from "@/lib/carousel/public-payload";
 import { isUnavailableCarouselPayload } from "@/lib/carousel/fallback-data";
@@ -77,6 +78,7 @@ export default async function CarouselPage() {
       />
       <CarouselPageClient />
       <GalleryContentSections />
+      <BellagioLifestyle payload={catalog} />
       <CarouselBuyerNeeds payload={catalog} />
       <SecridFinishComparison />
       <SamsoniteFilms />
