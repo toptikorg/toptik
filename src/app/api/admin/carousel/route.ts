@@ -44,6 +44,10 @@ export async function PUT(req: NextRequest) {
   if (!auth.ok) return auth.response;
 
   try {
+    // A coordinated edit may persist its guarded changes without waking the
+    // shop-wide queues. This does not bypass media review or the catalog CAS.
+    const wakeup = req.headers.get("x-toptik-sync-wakeup");
+    if (wakeup !== null && wakeup !== "none") throw new Error("SYNC_WAKEUP_MODE_INVALID");
     const body = await req.json();
     const current = await getCarouselPayload({ includeInactive: true, rawAdmin: true });
     if (isUnavailableCarouselPayload(current)) throw new Error(CAROUSEL_UNAVAILABLE_MESSAGE);
@@ -55,9 +59,11 @@ export async function PUT(req: NextRequest) {
       ? { actorType: "supabase_user" as const, actorId: auth.actorId }
       : { actorType: "admin_panel_token" as const, actorId: "configured-admin-panel" };
     await saveCarouselPayload(candidate, mediaActor);
-    scheduleShopifySync();
-    scheduleMediaSyncWakeup();
-    return NextResponse.json({ ok: true });
+    if (wakeup !== "none") {
+      scheduleShopifySync();
+      scheduleMediaSyncWakeup();
+    }
+    return NextResponse.json({ ok: true, ...(wakeup === "none" ? { wakeup: "none" } : {}) });
   } catch (error) {
     console.error("PUT /api/admin/carousel failed", error);
     // Supabase RPC errors are plain objects. Surface only these exact safe
