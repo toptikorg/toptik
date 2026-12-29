@@ -57,6 +57,14 @@ const RULES: ReadonlyArray<readonly [RegExp, StoreCategoryLink]> = [
   [/נרתיק|תיק רחצה|תיקי רחצה|איפור|toiletry|beauty|pouch/i, collection("toiletry-pouches", "תיקי רחצה ונרתיקים")],
 ];
 
+// These three guides concern umbrellas only. Unrelated bag or luggage links
+// are not useful next steps, even when those words occur in a guide title.
+const KNIRPS_UMBRELLA_GUIDES = new Set([
+  "knirps-umbrella-for-daily-bag",
+  "knirps-manual-or-duomatic",
+  "knirps-umbrella-care-after-rain",
+]);
+
 const FALLBACK: readonly StoreCategoryLink[] = [
   collection("מזוודות", "מזוודות"),
   collection("fashion-bags", "תיקי צד ותיקי כתף"),
@@ -68,6 +76,7 @@ export function getStoreCategoryLinks(
   limit = 4,
 ): readonly StoreCategoryLink[] {
   if (article.storeCategoryLinks?.length) return article.storeCategoryLinks.slice(0, limit);
+  if (KNIRPS_UMBRELLA_GUIDES.has(article.slug)) return [collection("umbrellas", "כל מטריות Knirps")].slice(0, limit);
   const text = [article.slug, article.title, article.description, article.category].join(" ");
   const links: StoreCategoryLink[] = [];
   for (const [pattern, link] of RULES) {
