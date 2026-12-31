@@ -1,3 +1,4 @@
+import { IntuoLink } from "./IntuoLink";
 import type { ReactNode } from "react";
 import { ArticleProductCards } from "@/components/editorial/ArticleProductCards";
 import type { GalleryArticle } from "./gallery-articles";
@@ -30,7 +31,7 @@ const intuoUpscapeContent = <>
   <p><strong>מתלבטים בין הדגמים הרגילים של 55 ס״מ?</strong> המידות, הנפח והמשקל זהים. בחרו ב־Upscape אם חשוב לכם מתלה גלגלים בולם זעזועים, או ב־Intuo אם אתם רוצים להרכיב סט בכמה גדלים באותו צבע.</p>
   <p>במזוודות בגודל 81 ס״מ, ה־Upscape קלה ב־200 גרם, אך עמוקה בסנטימטר אחד. טבלת המידות למטה משווה גם את גרסאות Easy Access.</p>
   <ul>
-    <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 בשחור, מחיר וזמינות בחנות</a></li>
+    <IntuoLink href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001"><li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 בשחור, מחיר וזמינות בחנות</a></li></IntuoLink>
     <li><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">Upscape 55 בשחור, מחיר וזמינות בחנות</a></li>
   </ul>
   <h2>מידות, משקל ונפח של Intuo ו־Upscape</h2>
@@ -51,7 +52,7 @@ const intuoUpscapeContent = <>
 
 const hardSoftContent = <>
   <p>כאשר משווים בין מזוודה קשיחה למזוודה רכה בתוך קטלוג סמסונייט, שתי הסדרות המקבילות המלאות בגלריה הן Intuo, בעלת מעטפת פוליפרופילן קשיחה, ו־Urbify, בעלת מעטפת בד מפוליאסטר ממוחזר. שתיהן כוללות ארבעה גלגלים כפולים, מנעול TSA ואפשרות הרחבה בכל המידות.</p>
-  <p>משווים בין שני דגמי ה־55 ס״מ? בדקו מחיר ומלאי בעמודי הדגמים: <a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 הקשיחה בשחור (KL909001)</a> או <a href="https://www.toptik.co.il/products/samsonite-urbify-55-black-ko709005?variant=50148825989370">Urbify 55 הרכה בשחור (KO709005)</a>.</p>
+  <p>משווים בין שני דגמי ה־55 ס״מ? הדגמים בהשוואה: <IntuoLink href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001" fallback="Intuo 55 הקשיחה בשחור (KL909001)"><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 הקשיחה בשחור (KL909001)</a></IntuoLink> או <a href="https://www.toptik.co.il/products/samsonite-urbify-55-black-ko709005?variant=50148825989370">Urbify 55 הרכה בשחור (KO709005)</a>.</p>
   <p><strong>פותחים את המזוודה בחדר קטן?</strong> ל־Urbify יש תא עמוק ומכסה קדמי, ולכן לא צריך לפרוס שני חצאים על הרצפה. מחפשים טרולי בעומק 20 ס״מ? בדגם Intuo 55 הרגיל זה העומק כשההרחבה סגורה; ל־Urbify 55 עומק 23 ס״מ.</p>
   <h2>מזוודות קשיחות ורכות של סמסונייט: מידות ומשקל</h2>
   <Table label="השוואת Intuo הקשיחה מול Urbify הרכה" headings={["קטגוריית גודל", "דגם ומק״ט", "חומר", "מידות סגור / מורחב", "נפח", "משקל"]} rows={[

@@ -1,3 +1,4 @@
+import { IntuoLink } from "./IntuoLink";
 import { buildRelatedIndex } from "./related-articles";
 import { fieldGuides } from "./field-guides";
 import { readerGuides } from "./reader-guides";
@@ -98,7 +99,7 @@ const carryOnSizesContent: ReactNode = <>
       <caption>דגמים בעומק 20 ס״מ כשההרחבה סגורה</caption>
       <thead><tr><th scope="col">דגם ומק״ט</th><th scope="col">מידות סגורות</th><th scope="col">מידות בהרחבה</th><th scope="col">בחנות</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Intuo 55 שחור <bdi>KL909001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">מחיר ומלאי של Intuo 55</a></td></tr>
+        <tr><th scope="row">Intuo 55 שחור <bdi>KL909001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td><IntuoLink href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001" fallback="אין כרגע קישור לדגם זה"><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">מחיר ומלאי של Intuo 55</a></IntuoLink></td></tr>
         <tr><th scope="row">Upscape 55 שחור <bdi>KJ109001</bdi></th><td><bdi>55×40×20</bdi> ס״מ</td><td><bdi>55×40×23</bdi> ס״מ</td><td><a href="https://www.toptik.co.il/products/samsonite-upscape-55-black-kj109001">מחיר ומלאי של Upscape 55</a></td></tr>
       </tbody>
     </table>
@@ -120,8 +121,8 @@ const intuoContent: ReactNode = <>
   <p><strong>אם מגבלת העומק בכרטיס שלכם היא 20 ס״מ, בחרו ב־Intuo 55 הרגילה והשאירו את ההרחבה סגורה.</strong> העומק שלה הוא 20 ס״מ כשהיא סגורה ו־23 ס״מ בהרחבה. בדקו גם את הגובה, הרוחב והמשקל המותרים לפני הטיסה.</p>
   <p><strong>אם חשוב לכם לשלוף את המחשב בלי לפתוח את תא הבגדים, בדקו את Easy Access.</strong> יש לה תא קדמי למחשב נייד עד 15.6 אינץ׳. עומק הדגם הוא 23 ס״מ כשהוא סגור ו־26 ס״מ בהרחבה, ולכן הוא לא עומד במגבלת עומק של 20 ס״מ גם כשההרחבה סגורה.</p>
   <ul>
-    <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 רגילה בשחור, מק״ט KL909001</a></li>
-    <li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-easy-access-black-kl909005">Intuo 55 Easy Access בשחור, מק״ט KL909005</a></li>
+    <IntuoLink href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001"><li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-black-kl909001">Intuo 55 רגילה בשחור, מק״ט KL909001</a></li></IntuoLink>
+    <IntuoLink href="https://www.toptik.co.il/products/samsonite-intuo-55-easy-access-black-kl909005"><li><a href="https://www.toptik.co.il/products/samsonite-intuo-55-easy-access-black-kl909005">Intuo 55 Easy Access בשחור, מק״ט KL909005</a></li></IntuoLink>
   </ul>
   <h2>Intuo 55 מול Easy Access: מידות ונפח</h2>
   <div className="journal-table-scroll" role="region" aria-label="השוואת Intuo 55 ו-Easy Access" tabIndex={0}>
