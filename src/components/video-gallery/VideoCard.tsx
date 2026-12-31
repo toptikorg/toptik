@@ -1,3 +1,4 @@
+import { IntuoLink } from "@/lib/editorial/IntuoLink";
 import Link from "next/link";
 import type { GalleryVideo } from "@/lib/video-gallery";
 import { VideoPlayer } from "./VideoPlayer";
@@ -25,9 +26,11 @@ export function VideoCard({ video, detail = false }: { video: GalleryVideo; deta
           {listingCollection ? (
             <a href={listingCollection.url} className={styles.buy}>{listingCollection.name}</a>
           ) : video.products.map((product) => (
-            <a key={product.url} href={product.url} data-product-name={product.name} data-video-id={video.slug} className={styles.buy}>
-              לרכישת {product.name}
-            </a>
+            <IntuoLink key={product.url} href={product.url}>
+              <a href={product.url} data-product-name={product.name} data-video-id={video.slug} className={styles.buy}>
+                לרכישת {product.name}
+              </a>
+            </IntuoLink>
           ))}
         </div>
         {!detail && <Link className={styles.watch} href={`/videos/${video.slug}`}>לצפייה בסרטון</Link>}
